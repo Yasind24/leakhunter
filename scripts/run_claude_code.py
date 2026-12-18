@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -48,7 +49,9 @@ def review(day: pd.Timestamp, trigger: str, year: str, state: Path, model: str, 
            "--allowedTools", *[f"mcp__leakhunter__{t}" for t in TOOLS],
            "--disallowedTools", *BUILTINS, "--max-turns", str(MAX_TURNS), *extra]
     t0 = time.time()
-    p = subprocess.run(cmd, cwd=workdir, capture_output=True, text=True, timeout=timeout)
+    # Subscription only: never let an API key or token in the shell switch claude to API billing.
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    p = subprocess.run(cmd, cwd=workdir, capture_output=True, text=True, timeout=timeout, env=env)
     try:
         out = json.loads(p.stdout)
     except json.JSONDecodeError:
@@ -77,7 +80,9 @@ def main():
     state = ROOT / "reports" / f"state_{tag}.json"
     if not a.resume:
         state.unlink(missing_ok=True)
-    done = json.loads(run_path.read_text())["reviews"] if a.resume and run_path.exists() else []
+    prev = json.loads(run_path.read_text()) if a.resume and run_path.exists() else {}
+    done = prev.get("reviews", [])
+    a.prior_minutes = prev.get("minutes", 0.0)
     done_days = {r["date"] for r in done}
 
     box = Toolbox(year=a.year)
@@ -87,9 +92,17 @@ def main():
     reviews = list(done)
     t0 = time.time()
     with tempfile.TemporaryDirectory() as wd:
+        last_done = pd.Timestamp(max(done_days)) if done_days else None
         for day in days:
             box.load_state(state)
             box.as_of = day
+            if last_done is not None and day <= last_done:
+                # Resume: these days were reviewed already. Never replay them against the later state
+                # (that would raise alarms on past days and show the agent future work orders); only
+                # warm the 3-day alarm streak on the last few days.
+                if day > last_done - pd.Timedelta(days=3):
+                    alarm_today(box, streak)
+                continue
             trigger = None
             if alarm_today(box, streak):
                 trigger = "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days"
@@ -121,7 +134,7 @@ def _save(path: Path, a, box: Toolbox, reviews: list, t0: float):
         "work_orders": box.work_orders, "acknowledgements": box.acknowledgements, "reviews": reviews,
         "tool_log": box.log, "usage": usage,
         "notional_cost_usd": round(sum(r.get("notional_cost_usd") or 0 for r in reviews), 2),
-        "cost_usd": 0.0, "minutes": round((time.time() - t0) / 60, 1), "budget_usd": None,
+        "cost_usd": 0.0, "minutes": round(a.prior_minutes + (time.time() - t0) / 60, 1), "budget_usd": None,
         "skipped_reviews": [r["date"] for r in reviews if r["is_error"]],
         "errors": sum(r["is_error"] for r in reviews)}, default=str))
 
