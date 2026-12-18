@@ -21,7 +21,12 @@
    "start": "2019-01-01",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 6.87,
+   "total_m3": 58839.6,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p427",
@@ -29,7 +34,12 @@
    "start": "2019-01-01",
    "found": true,
    "days_to_detect": 301.0,
-   "distance_m": 147
+   "distance_m": 147,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 5.11,
+   "total_m3": 43750.1,
+   "detected_pipe": "p684",
+   "detection_id": "WO-2019-011"
   },
   {
    "pipe": "p810",
@@ -37,7 +47,12 @@
    "start": "2019-01-01",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 6.91,
+   "total_m3": 59674.2,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p654",
@@ -45,7 +60,12 @@
    "start": "2019-01-01",
    "found": true,
    "days_to_detect": 104.0,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 5.49,
+   "total_m3": 47338.8,
+   "detected_pipe": "p653",
+   "detection_id": "WO-2019-005"
   },
   {
    "pipe": "p523",
@@ -53,7 +73,12 @@
    "start": "2019-01-15",
    "found": true,
    "days_to_detect": 0.0,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2019-02-01",
+   "peak_m3_per_h": 28.39,
+   "total_m3": 11128.4,
+   "detected_pipe": "p498",
+   "detection_id": "WO-2019-001"
   },
   {
    "pipe": "p827",
@@ -61,7 +86,12 @@
    "start": "2019-01-24",
    "found": true,
    "days_to_detect": 0.2,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2019-02-07",
+   "peak_m3_per_h": 26.46,
+   "total_m3": 8560.4,
+   "detected_pipe": "p826",
+   "detection_id": "WO-2019-002"
   },
   {
    "pipe": "p280",
@@ -69,7 +99,12 @@
    "start": "2019-02-10",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 5.26,
+   "total_m3": 40388.2,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p653",
@@ -77,7 +112,12 @@
    "start": "2019-03-03",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-05-05",
+   "peak_m3_per_h": 18.28,
+   "total_m3": 13073.6,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p710",
@@ -85,7 +125,12 @@
    "start": "2019-03-24",
    "found": true,
    "days_to_detect": 8.4,
-   "distance_m": 155
+   "distance_m": 155,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 5.58,
+   "total_m3": 37060.8,
+   "detected_pipe": "p706",
+   "detection_id": "WO-2019-003"
   },
   {
    "pipe": "p514",
@@ -93,7 +138,12 @@
    "start": "2019-04-02",
    "found": true,
    "days_to_detect": 3.1,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2019-05-23",
+   "peak_m3_per_h": 15.58,
+   "total_m3": 18805.6,
+   "detected_pipe": "p513",
+   "detection_id": "WO-2019-004"
   },
   {
    "pipe": "p331",
@@ -101,7 +151,12 @@
    "start": "2019-04-20",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 10.93,
+   "total_m3": 64691.0,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p193",
@@ -109,7 +164,12 @@
    "start": "2019-05-19",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 10.36,
+   "total_m3": 44600.9,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p277",
@@ -117,7 +177,12 @@
    "start": "2019-05-30",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 7.36,
+   "total_m3": 28877.0,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p142",
@@ -125,7 +190,12 @@
    "start": "2019-06-12",
    "found": true,
    "days_to_detect": 2.2,
-   "distance_m": 42
+   "distance_m": 42,
+   "end": "2019-07-17",
+   "peak_m3_per_h": 27.04,
+   "total_m3": 22023.2,
+   "detected_pipe": "p622",
+   "detection_id": "WO-2019-007"
   },
   {
    "pipe": "p680",
@@ -133,7 +203,12 @@
    "start": "2019-07-10",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 5.37,
+   "total_m3": 22483.6,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p586",
@@ -141,7 +216,12 @@
    "start": "2019-07-26",
    "found": true,
    "days_to_detect": 20.4,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2019-09-16",
+   "peak_m3_per_h": 20.52,
+   "total_m3": 14442.3,
+   "detected_pipe": "p561",
+   "detection_id": "WO-2019-009"
   },
   {
    "pipe": "p721",
@@ -149,7 +229,12 @@
    "start": "2019-08-02",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 13.18,
+   "total_m3": 36348.4,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p800",
@@ -157,7 +242,12 @@
    "start": "2019-08-16",
    "found": true,
    "days_to_detect": 19.4,
-   "distance_m": 116
+   "distance_m": 116,
+   "end": "2019-10-01",
+   "peak_m3_per_h": 21.95,
+   "total_m3": 16260.5,
+   "detected_pipe": "p788",
+   "detection_id": "WO-2019-010"
   },
   {
    "pipe": "p123",
@@ -165,7 +255,12 @@
    "start": "2019-09-13",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 9.19,
+   "total_m3": 12507.2,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p455",
@@ -173,7 +268,12 @@
    "start": "2019-10-03",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 11.05,
+   "total_m3": 10586.0,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p762",
@@ -181,7 +281,12 @@
    "start": "2019-10-09",
    "found": true,
    "days_to_detect": 36.6,
-   "distance_m": 145
+   "distance_m": 145,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 15.71,
+   "total_m3": 17533.3,
+   "detected_pipe": "p797",
+   "detection_id": "WO-2019-012"
   },
   {
    "pipe": "p426",
@@ -189,7 +294,12 @@
    "start": "2019-10-25",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 13.56,
+   "total_m3": 21357.4,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p879",
@@ -197,7 +307,12 @@
    "start": "2019-11-20",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2019-12-31",
+   "peak_m3_per_h": 10.93,
+   "total_m3": 3627.0,
+   "detected_pipe": null,
+   "detection_id": null
   }
  ],
  "detections": [
