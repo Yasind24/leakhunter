@@ -1,0 +1,307 @@
+{
+ "year": "2018",
+ "who": "rules",
+ "leaks": 14,
+ "found": 10,
+ "recall": 0.714,
+ "false_alarms": 1,
+ "precision": 0.909,
+ "duplicates": 0,
+ "median_days_to_detect": 2.8,
+ "median_location_error_m": 20,
+ "water_lost_m3": 226639,
+ "water_saved_m3": 136329,
+ "water_saved_pct": 60.2,
+ "per_leak": [
+  {
+   "pipe": "p257",
+   "kind": "incipient",
+   "start": "2018-01-08",
+   "found": true,
+   "days_to_detect": 17.4,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p461",
+   "kind": "incipient",
+   "start": "2018-01-23",
+   "found": true,
+   "days_to_detect": 39.8,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p232",
+   "kind": "incipient",
+   "start": "2018-01-31",
+   "found": true,
+   "days_to_detect": 4.9,
+   "distance_m": 40
+  },
+  {
+   "pipe": "p427",
+   "kind": "incipient",
+   "start": "2018-02-13",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p673",
+   "kind": "abrupt",
+   "start": "2018-03-05",
+   "found": true,
+   "days_to_detect": 2.3,
+   "distance_m": 106
+  },
+  {
+   "pipe": "p810",
+   "kind": "incipient",
+   "start": "2018-07-28",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p628",
+   "kind": "incipient",
+   "start": "2018-05-02",
+   "found": true,
+   "days_to_detect": 13.4,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p538",
+   "kind": "abrupt",
+   "start": "2018-05-18",
+   "found": true,
+   "days_to_detect": 1.6,
+   "distance_m": 39
+  },
+  {
+   "pipe": "p866",
+   "kind": "abrupt",
+   "start": "2018-06-01",
+   "found": true,
+   "days_to_detect": 2.6,
+   "distance_m": 53
+  },
+  {
+   "pipe": "p31",
+   "kind": "incipient",
+   "start": "2018-06-28",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p654",
+   "kind": "incipient",
+   "start": "2018-07-05",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p183",
+   "kind": "abrupt",
+   "start": "2018-08-07",
+   "found": true,
+   "days_to_detect": 1.9,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p158",
+   "kind": "abrupt",
+   "start": "2018-10-06",
+   "found": true,
+   "days_to_detect": 1.9,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p369",
+   "kind": "abrupt",
+   "start": "2018-10-26",
+   "found": true,
+   "days_to_detect": 2.9,
+   "distance_m": 101
+  }
+ ],
+ "detections": [
+  {
+   "pipe": "p316",
+   "detected_at": "2018-01-10T00:00:00",
+   "est_leak_m3_per_h": 753.5,
+   "fit": 0.982,
+   "candidates": [
+    "p316",
+    "p317",
+    "p239",
+    "p240",
+    "p29"
+   ],
+   "outcome": "false_alarm",
+   "nearest_active_leak": "p257",
+   "distance_m": 581.0
+  },
+  {
+   "pipe": "p257",
+   "detected_at": "2018-01-26T00:00:00",
+   "est_leak_m3_per_h": 3.0,
+   "fit": 0.972,
+   "candidates": [
+    "p257",
+    "p11",
+    "p256",
+    "p269",
+    "p255"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p257",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p610",
+   "detected_at": "2018-02-05T00:00:00",
+   "est_leak_m3_per_h": 26.9,
+   "fit": 0.967,
+   "candidates": [
+    "p610",
+    "p205",
+    "p232",
+    "p608",
+    "p139"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p232",
+   "distance_m": 40.0
+  },
+  {
+   "pipe": "p99",
+   "detected_at": "2018-03-04T00:00:00",
+   "est_leak_m3_per_h": 8.5,
+   "fit": 0.988,
+   "candidates": [
+    "p99",
+    "p452",
+    "p461",
+    "p453",
+    "p97"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p461",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p75",
+   "detected_at": "2018-03-08T00:00:00",
+   "est_leak_m3_per_h": 33.9,
+   "fit": 0.982,
+   "candidates": [
+    "p75",
+    "p157",
+    "p145",
+    "p159",
+    "p74"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p673",
+   "distance_m": 106.0
+  },
+  {
+   "pipe": "p143",
+   "detected_at": "2018-05-16T00:00:00",
+   "est_leak_m3_per_h": 17.8,
+   "fit": 0.887,
+   "candidates": [
+    "p143",
+    "p628",
+    "p647",
+    "p652",
+    "p648"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p628",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p122",
+   "detected_at": "2018-05-20T00:00:00",
+   "est_leak_m3_per_h": 48.1,
+   "fit": 0.939,
+   "candidates": [
+    "p122",
+    "p87",
+    "p200",
+    "p121",
+    "p124"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p538",
+   "distance_m": 39.0
+  },
+  {
+   "pipe": "p804",
+   "detected_at": "2018-06-04T00:00:00",
+   "est_leak_m3_per_h": 42.9,
+   "fit": 0.951,
+   "candidates": [
+    "p804",
+    "p803",
+    "p802",
+    "p186",
+    "p172"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p866",
+   "distance_m": 53.0
+  },
+  {
+   "pipe": "p183",
+   "detected_at": "2018-08-09T00:00:00",
+   "est_leak_m3_per_h": 17.3,
+   "fit": 0.969,
+   "candidates": [
+    "p183",
+    "p843",
+    "p221",
+    "p185",
+    "p844"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p183",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p53",
+   "detected_at": "2018-10-08T00:00:00",
+   "est_leak_m3_per_h": 31.2,
+   "fit": 0.976,
+   "candidates": [
+    "p53",
+    "p713",
+    "p712",
+    "p156",
+    "p709"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p158",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p408",
+   "detected_at": "2018-10-29T00:00:00",
+   "est_leak_m3_per_h": 17.2,
+   "fit": 0.952,
+   "candidates": [
+    "p408",
+    "p369",
+    "p368",
+    "p370",
+    "p367"
+   ],
+   "outcome": "true_positive",
+   "nearest_active_leak": "p369",
+   "distance_m": 101.0
+  }
+ ]
+}
