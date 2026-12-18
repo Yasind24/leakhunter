@@ -42,7 +42,7 @@ false alarms in Nov-Dec would not show. `evaluate.py --budget` now enforces a ca
 
 ## Exam year (2019, held out)
 
-Pending. The agent and the baseline are frozen first, then both run once on 2019.
+The agent and the baseline were frozen on 2018, then each ran once on 2019.
 
 The 2019 agent runs use Claude Code in headless mode (`scripts/run_claude_code.py`) on a Claude subscription
 instead of the API. The replay, triggers, system prompt and tools are identical to the 2018 API runs. The model
@@ -50,13 +50,49 @@ reaches the tools through the LeakHunter MCP server, with a state file carrying 
 between reviews. Claude Code chooses its own effort level, and "cost" is the notional API price it reports, not
 money spent.
 
-| System | Found | False alarms | Days to detect | Location error | Water saved | Grounded WOs | Cost |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Rules baseline | | | | | | n/a | $0 |
-| Agent, Claude Haiku 5.5 | | | | | | | |
-| Agent, Claude Sonnet 5.5 | | | | | | | |
-| Agent, Claude Opus 5.5 | | | | | | | |
+| System | Found | False alarms | Duplicates | Days to detect | Location error | Water saved | Grounded WOs | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Rules baseline | 6 / 23 | 1 | 0 | 27.4 | 112 m | 13.0% | n/a | $0 |
+| Agent, Claude Opus 5.5 (Claude Code) | 10 / 23 | 1 | 2 | 13.9 | 21 m | 27.1% | 13 / 13 | $0 (about $40 at API prices) |
+
+122 reviews, 0 errors, 82 minutes. To keep the project lean, the Sonnet and Haiku runs were not done.
+
+The run was interrupted once, when the machine slept, and resumed from 2019-10-20. The first resume had a bug:
+it re-ran February to April against the October state. Those 11 reviews were thrown away, the run and state files
+were restored to 2019-10-20 exactly, and the driver was fixed so a resume never replays days already reviewed.
+The prompt was not changed.
+
+### Per leak (agent)
+
+| Pipe | Type | Start | Peak m³/h | Found | Days to detect | Error |
+| --- | --- | --- | --- | --- | --- | --- |
+| p523 | burst | 01-15 | 28.4 | yes | 0.0 | 0 m |
+| p827 | burst | 01-24 | 26.5 | yes | 0.2 | 0 m |
+| p514 | burst | 04-02 | 15.6 | yes | 3.1 | 0 m |
+| p142 | burst | 06-12 | 27.0 | yes | 2.2 | 42 m |
+| p710 | burst | 03-24 | 5.6 | yes | 8.4 | 155 m |
+| p586 | slow | 07-26 | 20.5 | yes | 20.4 | 0 m |
+| p800 | slow | 08-16 | 22.0 | yes | 19.4 | 116 m |
+| p762 | slow | 10-09 | 15.7 | yes | 36.6 | 145 m |
+| p654 | slow, from 2018 | 01-01 | 5.5 | yes | 104 | 0 m |
+| p427 | slow, from 2018 | 01-01 | 5.1 | yes | 301 | 147 m |
+| p331, p426 | burst | 04-20, 10-25 | 10.9, 13.6 | no | | |
+| p280, p680 | burst | 02-10, 07-10 | 5.3, 5.4 | no | | |
+| p653, p193, p277, p721, p123, p455, p879 | slow | various | 7 to 18 | no | | |
+| p257, p810 | slow, from 2018 | 01-01 | 6.9 | no | | |
 
 ## Where it fails
 
-To be written from the 2019 per-leak table.
+- **Small leaks are below the noise.** Every miss but two peaks at 5 to 13 m³/h, about 1% of town demand. They shift
+  night pressure by millimetres, so the sensors can't separate them from normal drift. The rules miss them too.
+- **Leaks pile up.** By autumn 2019 more than ten leaks run at once. Each new one is a small change on top of many
+  others, and localisation gets less precise (p762: 37 days, 145 m).
+- **Duplicates.** Two work orders (p79, p163) were second orders for leaks already reported (p710, p762). A slow
+  leak keeps drifting after its work order, and the agent read the drift as a new leak.
+- **The single false alarm is a near miss.** On 25 April the agent caught the p331 burst, 5 days after it began, but
+  sent the crew to p321. That pipe is 304 m away along the network, 4 m beyond the 300 m match radius. So the
+  burst counts as missed and the work order counts as a false alarm. Under a 350 m radius the score would be
+  11 of 23 with no false alarms. The radius was fixed before the exam, so the official score stays at 10 of 23.
+- **Very late detections count as found.** p427 was flagged after 301 days. It counts as a hit under the
+  benchmark's rule, but it saved almost no water. That's why the water-saved column matters more than the
+  leak count.

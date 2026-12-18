@@ -7,6 +7,8 @@ engineer reading night-flow charts and a crew walking pipes with listening stick
 work into an agent. It reasons over sensor data with real hydraulic tools. When the evidence is thin, it abstains,
 so nobody digs a dry hole.
 
+**[Explore the interactive results →](https://yasind24.github.io/leakhunter/)** (network map, every leak, every work order)
+
 ![2018 night flow vs the known leaks](reports/2018_night_flow_vs_leaks.png)
 
 *Night flow rises during the big leaks and falls back after repairs. It tells you **when** and **how much** water is
@@ -65,16 +67,22 @@ hidden, just like at a utility.
 
 ## Results
 
-See [EVALS.md](EVALS.md) for the full table, method and failure analysis.
+On **2019, a year the agent never saw** (the prompt was tuned on 2018 and then frozen), against a rules baseline that
+uses the same hydraulic tools:
 
-Rules-only baseline (same tools, no LLM) on the 2018 development year:
+| 2019, held out | Leaks found | False alarms | Water saved | Days to detect (median) | Location error (median) |
+| --- | --- | --- | --- | --- | --- |
+| Rules baseline | 6 / 23 | 1 | 13.0% | 27.4 | 112 m |
+| **Claude agent (Opus 5.5)** | **10 / 23** | 1 | **27.1%** | **13.9** | **21 m** |
 
-- found 10 of 14 leaks, with 1 false alarm
-- found all 6 bursts in a median of 2 days
-- median location error of 20 m
-- would have saved 60% of the leaked water
+- Claude found 67% more leaks and saved twice as much water, with the same single false alarm.
+- It caught the big bursts within 0 to 3 days, often on the exact pipe.
+- All 13 of its work orders passed the grounding check: every number traces back to a tool result.
+- On the 2018 practice year the two tie on leaks found (10 of 14), and Claude saves more water (63.7% vs 60.2%).
+- Most misses are slow leaks of 5 to 11 m³/h, which barely move the pressure sensors.
 
-It misses the slow, small leaks (5 to 16 m³/h). That is the bar the agent has to beat.
+The 2019 exam ran through Claude Code in headless mode on a Claude subscription: 122 reviews in 82 minutes.
+[EVALS.md](EVALS.md) has the method, the per-leak table and the failure analysis.
 
 ## Quickstart
 
