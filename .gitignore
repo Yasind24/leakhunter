@@ -1,0 +1,8 @@
+data/raw/*.inp
+data/scada/
+data/locked/
+data/answers/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
