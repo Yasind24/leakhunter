@@ -27,6 +27,7 @@ def main():
     ap.add_argument("--effort", default="medium")
     ap.add_argument("--start")
     ap.add_argument("--end")
+    ap.add_argument("--budget", type=float, help="stop calling the model once this many USD are spent")
     a = ap.parse_args()
 
     extra = {}
@@ -35,7 +36,7 @@ def main():
         tag = f"{a.year}_rules"
     else:
         from leakhunter.agent import run_year
-        run = run_year(a.year, model=a.model, effort=a.effort, start=a.start, end=a.end)
+        run = run_year(a.year, model=a.model, effort=a.effort, start=a.start, end=a.end, budget_usd=a.budget)
         detections = [{"pipe": w["pipe"], "detected_at": w["issued"], "id": w["id"], "confidence": w["confidence"]}
                       for w in run["work_orders"]]
         log = run["tool_log"]
@@ -44,7 +45,7 @@ def main():
             prior = [e for e in log if e["as_of"] <= w["issued"]]
             grounding.append({"id": w["id"], **grounding_check(w, prior)})
         extra = {"cost_usd": run["cost_usd"], "usage": run["usage"], "minutes": run["minutes"],
-                 "reviews": len(run["reviews"]),
+                 "reviews": len(run["reviews"]), "budget_usd": run["budget_usd"], "skipped_reviews": run["skipped_reviews"],
                  "grounded_work_orders": sum(g["grounded"] for g in grounding), "grounding": grounding,
                  "work_orders": run["work_orders"], "review_log": run["reviews"],
                  "acknowledgements": run["acknowledgements"]}

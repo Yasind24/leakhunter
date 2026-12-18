@@ -47,8 +47,13 @@ How to work a review:
 2. If nothing stands out (no recent |z| above about 6, no 14-day drift beyond about -8, no night-flow rise),
    say so in one line and stop. Quiet weeks are the norm.
 3. If something stands out, find when it started (find_changepoints), check it against night flow, and localise it
-   with an 'after' window that starts after the change. Check network_context and open work orders so you
+   with an 'after' window that starts after the change. Always pass an explicit 'before' window too: the
+   3-7 days just before the change, after any earlier repair or step. The default baseline can be weeks old
+   and still contain a repaired or ongoing leak, which drags the location towards the old site.
+   Check network_context and open work orders so you
    do not send a crew twice for the same leak (a slow leak keeps drifting after its work order).
+   If the top pipe is at or near an earlier work order whose leak has since been repaired, or the top-5 spread
+   is over about 300 m, re-localise with a cleaner before window before deciding where to send the crew.
 4. Issue a work order only when the evidence is coherent: a clear pressure drop, a localisation with good fit
    (above about 0.8), and ideally a night-flow rise. Otherwise either acknowledge the shift with a reason
    (repairs, harmless changes) or leave it and watch it next week.
@@ -175,13 +180,15 @@ def alarm_today(box: Toolbox, streak: dict) -> bool:
 
 
 def run_year(year: str, model: str = DEFAULT_MODEL, effort: str = "medium", start: str | None = None,
-             end: str | None = None, sweep_weekday: int = 6, progress=print) -> dict:
+             end: str | None = None, sweep_weekday: int = 6, budget_usd: float | None = None,
+             progress=print) -> dict:
     """Replay a year day by day: reactive reviews on alarms, proactive sweeps weekly."""
     box = Toolbox(year=year)
     agent = Agent(model=model, effort=effort)
     days = box.D.index
     days = days[(days >= pd.Timestamp(start or days[7])) & (days <= pd.Timestamp(end or days[-1]))]
     streak: dict = {}
+    skipped: list[str] = []
     t0 = time.time()
     for day in days:
         box.as_of = day
@@ -190,10 +197,14 @@ def run_year(year: str, model: str = DEFAULT_MODEL, effort: str = "medium", star
             trigger = "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days"
         elif day.weekday() == sweep_weekday:
             trigger = "proactive weekly sweep"
+        if trigger and budget_usd is not None and agent.usage.cost(model) >= budget_usd:
+            skipped.append(str(day.date()))  # budget spent: keep replaying alarms, but no more model calls
+            continue
         if trigger:
             r = agent.review(box, trigger)
             progress(f"{day.date()} {trigger.split(':')[0]:<22} -> {len(r['work_orders'])} WO | {r['verdict'][:110]}")
     return {"year": year, "model": model, "effort": effort, "work_orders": box.work_orders,
             "acknowledgements": box.acknowledgements, "reviews": agent.transcripts, "tool_log": box.log,
             "usage": agent.usage.__dict__, "cost_usd": round(agent.usage.cost(model), 2),
-            "minutes": round((time.time() - t0) / 60, 1)}
+            "minutes": round((time.time() - t0) / 60, 1), "budget_usd": budget_usd,
+            "skipped_reviews": skipped}
