@@ -1,0 +1,1202 @@
+{
+ "year": "2018",
+ "who": "agent",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "leaks": 14,
+ "found": 10,
+ "recall": 0.714,
+ "false_alarms": 1,
+ "precision": 0.909,
+ "duplicates": 0,
+ "median_days_to_detect": 4.2,
+ "median_location_error_m": 104,
+ "water_lost_m3": 226639,
+ "water_saved_m3": 144358,
+ "water_saved_pct": 63.7,
+ "per_leak": [
+  {
+   "pipe": "p257",
+   "kind": "incipient",
+   "start": "2018-01-08",
+   "found": true,
+   "days_to_detect": 17.4,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p461",
+   "kind": "incipient",
+   "start": "2018-01-23",
+   "found": true,
+   "days_to_detect": 32.8,
+   "distance_m": 0
+  },
+  {
+   "pipe": "p232",
+   "kind": "incipient",
+   "start": "2018-01-31",
+   "found": true,
+   "days_to_detect": 3.9,
+   "distance_m": 40
+  },
+  {
+   "pipe": "p427",
+   "kind": "incipient",
+   "start": "2018-02-13",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p673",
+   "kind": "abrupt",
+   "start": "2018-03-05",
+   "found": true,
+   "days_to_detect": 2.3,
+   "distance_m": 106
+  },
+  {
+   "pipe": "p810",
+   "kind": "incipient",
+   "start": "2018-07-28",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p628",
+   "kind": "incipient",
+   "start": "2018-05-02",
+   "found": true,
+   "days_to_detect": 9.4,
+   "distance_m": 114
+  },
+  {
+   "pipe": "p538",
+   "kind": "abrupt",
+   "start": "2018-05-18",
+   "found": true,
+   "days_to_detect": 4.6,
+   "distance_m": 39
+  },
+  {
+   "pipe": "p866",
+   "kind": "abrupt",
+   "start": "2018-06-01",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p31",
+   "kind": "incipient",
+   "start": "2018-06-28",
+   "found": true,
+   "days_to_detect": 9.6,
+   "distance_m": 205
+  },
+  {
+   "pipe": "p654",
+   "kind": "incipient",
+   "start": "2018-07-05",
+   "found": false,
+   "days_to_detect": null,
+   "distance_m": null
+  },
+  {
+   "pipe": "p183",
+   "kind": "abrupt",
+   "start": "2018-08-07",
+   "found": true,
+   "days_to_detect": 0.9,
+   "distance_m": 281
+  },
+  {
+   "pipe": "p158",
+   "kind": "abrupt",
+   "start": "2018-10-06",
+   "found": true,
+   "days_to_detect": 0.9,
+   "distance_m": 117
+  },
+  {
+   "pipe": "p369",
+   "kind": "abrupt",
+   "start": "2018-10-26",
+   "found": true,
+   "days_to_detect": 1.9,
+   "distance_m": 101
+  }
+ ],
+ "detections": [
+  {
+   "pipe": "p257",
+   "detected_at": "2018-01-26",
+   "id": "WO-2018-001",
+   "confidence": "medium",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p257",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p610",
+   "detected_at": "2018-02-04",
+   "id": "WO-2018-002",
+   "confidence": "high",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p232",
+   "distance_m": 40.0
+  },
+  {
+   "pipe": "p99",
+   "detected_at": "2018-02-25",
+   "id": "WO-2018-003",
+   "confidence": "medium",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p461",
+   "distance_m": 0.0
+  },
+  {
+   "pipe": "p75",
+   "detected_at": "2018-03-08",
+   "id": "WO-2018-004",
+   "confidence": "high",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p673",
+   "distance_m": 106.0
+  },
+  {
+   "pipe": "p94",
+   "detected_at": "2018-05-12",
+   "id": "WO-2018-005",
+   "confidence": "high",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p628",
+   "distance_m": 114.0
+  },
+  {
+   "pipe": "p122",
+   "detected_at": "2018-05-23",
+   "id": "WO-2018-006",
+   "confidence": "high",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p538",
+   "distance_m": 39.0
+  },
+  {
+   "pipe": "p171",
+   "detected_at": "2018-06-03",
+   "id": "WO-2018-007",
+   "confidence": "medium",
+   "outcome": "false_alarm",
+   "nearest_active_leak": "p866",
+   "distance_m": 356.0
+  },
+  {
+   "pipe": "p312",
+   "detected_at": "2018-07-08",
+   "id": "WO-2018-008",
+   "confidence": "medium",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p31",
+   "distance_m": 205.0
+  },
+  {
+   "pipe": "p221",
+   "detected_at": "2018-08-08",
+   "id": "WO-2018-009",
+   "confidence": "high",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p183",
+   "distance_m": 281.0
+  },
+  {
+   "pipe": "p709",
+   "detected_at": "2018-10-07",
+   "id": "WO-2018-010",
+   "confidence": "high",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p158",
+   "distance_m": 117.0
+  },
+  {
+   "pipe": "p408",
+   "detected_at": "2018-10-28",
+   "id": "WO-2018-011",
+   "confidence": "medium",
+   "outcome": "true_positive",
+   "nearest_active_leak": "p369",
+   "distance_m": 101.0
+  }
+ ],
+ "cost_usd": 7.51,
+ "usage": {
+  "input": 930,
+  "output": 168685,
+  "cache_read": 2120091,
+  "cache_write": 740955,
+  "requests": 393
+ },
+ "minutes": 33.3,
+ "reviews": 94,
+ "grounded_work_orders": 11,
+ "grounding": [
+  {
+   "id": "WO-2018-001",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-002",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-003",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-004",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-005",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-006",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-007",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-008",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-009",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-010",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  },
+  {
+   "id": "WO-2018-011",
+   "grounded": true,
+   "checks": {
+    "pipe_from_tools": true,
+    "size_from_tools": true,
+    "start_date_from_tools": true,
+    "evidence_numbers_from_tools": true
+   },
+   "ungrounded_numbers": []
+  }
+ ],
+ "work_orders": [
+  {
+   "id": "WO-2018-001",
+   "pipe": "p257",
+   "issued": "2018-01-26",
+   "suspected_start": "2018-01-24",
+   "est_leak_m3_per_h": 2.2,
+   "confidence": "medium",
+   "urgency": "this_week",
+   "evidence": [
+    "find_changepoints n1: step of -0.089 m on 2018-01-24; pressure_residuals 01-23..01-26 vs 01-15..01-21: n1 -0.082 m (z -14.3), every other sensor within |z| 0.6 except n31/n4 rising",
+    "localise_leak (before 01-19..01-23, after 01-24..01-26): p257 fit 0.969, top-5 spread 110 m (p257, p11, p256, p255, p269)",
+    "night_flow_check 01-24..01-26: 69.5 vs 65.1 m3/h baseline (+4.5 m3/h)",
+    "T1 level kept its normal 2.6-3.8 m cycle; no open work orders within 500 m"
+   ],
+   "summary": "Probable small leak on 100 mm main p257 (n350-n351), about 214 m from sensor n1, starting around 24 Jan; please survey p257 and the neighbouring pipes p256, p255, p11 and p269."
+  },
+  {
+   "id": "WO-2018-002",
+   "pipe": "p610",
+   "issued": "2018-02-04",
+   "suspected_start": "2018-02-02",
+   "est_leak_m3_per_h": 21.1,
+   "confidence": "high",
+   "urgency": "immediate",
+   "evidence": [
+    "find_changepoints n613: step of -0.077 m on 2018-02-02 (-7.4 noise units); night_flow step on same date 66.4 -> 96.8 m3/h",
+    "pressure_residuals 02-02..02-04 vs 01-27..02-01: n613 -0.077 m (z -13.3), n458 -0.060 (z -10.3), n342 -0.057, n188 -0.057, n163 -0.054 (z -9.4)",
+    "localise_leak (before 01-27..02-01, after 02-02..02-04): p610 fit 0.961, ~21.1 m3/h, top-5 spread 75 m (p610, p232, p205, p608, p139)",
+    "night_flow_check 02-02..02-04: 96.8 vs 69.3 m3/h baseline (+27.5 m3/h); no open work orders within 500 m of p610"
+   ],
+   "summary": "Probable sizeable burst on 100 mm main p610 (n182-n579) starting around 2 Feb, roughly 21 m3/h; please survey p610 and neighbouring pipes p232, p205, p608 and p139 urgently."
+  },
+  {
+   "id": "WO-2018-003",
+   "pipe": "p99",
+   "issued": "2018-02-25",
+   "suspected_start": "2018-02-16",
+   "est_leak_m3_per_h": 3.8,
+   "confidence": "medium",
+   "urgency": "this_week",
+   "evidence": [
+    "find_changepoints n114: step of -0.025 m on 2018-02-16 (-8.0 noise units)",
+    "pressure_residuals 02-17..02-25 vs 02-11..02-15: n114 -0.025 m (z -7.4), n516 -0.015 (z -4.6), n469 -0.014 (z -4.1), n105 -0.011 (z -3.2)",
+    "localise_leak (before 02-11..02-15, after 02-17..02-25): p99 fit 0.809, ~3.8 m3/h, top-5 spread 218 m (p99, p461, p452, p453, p462)",
+    "night_flow_check 02-16..02-25: 80.4 vs 72.4 m3/h baseline (+8.0 m3/h); no open work orders within 500 m of p99"
+   ],
+   "summary": "Probable small leak on 100 mm main p99 (n102-n106), about 110 m from sensor n105, starting around 16 Feb; please survey p99 and the neighbouring pipes p461, p462, p452 and p453."
+  },
+  {
+   "id": "WO-2018-004",
+   "pipe": "p75",
+   "issued": "2018-03-08",
+   "suspected_start": "2018-03-06",
+   "est_leak_m3_per_h": 34.0,
+   "confidence": "high",
+   "urgency": "immediate",
+   "evidence": [
+    "find_changepoints n229: step of -0.718 m on 2018-03-06 (0.018 -> -0.701 m); night_flow step on same date 81.5 -> 112.1 m3/h",
+    "pressure_residuals 03-06..03-08 vs 02-28..03-05: n229 -0.72 m (z -124.8), n215 -0.075 (z -11.0), n644 -0.050, n636 -0.049, n342 -0.048",
+    "localise_leak (before 02-28..03-05, after 03-06..03-08): p75 fit 0.979, ~34.0 m3/h, top-5 spread 150 m (p75, p157, p673, p145, p159)",
+    "night_flow_check 03-06..03-08: 112.1 vs 77.0 m3/h baseline (+35.2 m3/h); no open work orders within 500 m of p75"
+   ],
+   "summary": "Probable large burst on 150 mm main p75 (n231-n233), about 63 m from sensor n229, starting around 6 Mar at roughly 34 m3/h; please survey p75 and neighbouring pipes p157, p159, p673 and p145 urgently."
+  },
+  {
+   "id": "WO-2018-005",
+   "pipe": "p94",
+   "issued": "2018-05-12",
+   "suspected_start": "2018-05-10",
+   "est_leak_m3_per_h": 16.2,
+   "confidence": "high",
+   "urgency": "immediate",
+   "evidence": [
+    "find_changepoints n613: step of -0.08 m on 2018-05-10 (-13.3 noise units); night_flow step on same date 82.1 -> 110.8 m3/h",
+    "pressure_residuals 05-10..05-12 vs 05-03..05-09: n613 -0.067 m (z -11.6), n188 -0.059 (z -10.2), n458 -0.045, n163 -0.044, n342 -0.035",
+    "localise_leak (before 05-03..05-09, after 05-10..05-12): p94 fit 0.943, ~16.2 m3/h, top-5 spread 69 m (p94, p85, p624, p612, p626)",
+    "WO-2018-002 (p610) is within 500 m but its leak was repaired: n613 stepped up +0.108 m on 2018-02-11; p610 is not in the new top 5"
+   ],
+   "summary": "Probable new burst on 100 mm main p94 (n194-n193), about 350 m from sensor n188, starting around 10 May at roughly 16 m3/h; please survey p94 and neighbouring pipes p85, p624, p612 and p626 urgently."
+  },
+  {
+   "id": "WO-2018-006",
+   "pipe": "p122",
+   "issued": "2018-05-23",
+   "suspected_start": "2018-05-19",
+   "est_leak_m3_per_h": 65.0,
+   "confidence": "high",
+   "urgency": "immediate",
+   "evidence": [
+    "find_changepoints n506: step of -0.167 m on 2018-05-19 (-7.0 noise units); night_flow step on 2018-05-18 from 91.8 to 149.9 m3/h",
+    "pressure_residuals 05-19..05-23 vs 05-13..05-17: n506 -0.177 m (z -39.6), n516 -0.173, n549 -0.162, n332 -0.147, n114 -0.142",
+    "localise_leak (before 05-13..05-17, after 05-19..05-23): p122 fit 0.979, ~65.0 m3/h, top-5 spread 78 m (p122, p121, p553, p114, p549)",
+    "WO-2018-003 (p99) is within 500 m but its leak was repaired: n114 stepped up +0.125 m on 2018-04-03; p99 is not in the new top 5"
+   ],
+   "summary": "Probable large burst on 150 mm main p122 (n148-n151), about 123 m from sensor n332, starting around 19 May at roughly 65 m3/h; please survey p122 and neighbouring pipes p121, p553, p114 and p549 urgently."
+  },
+  {
+   "id": "WO-2018-007",
+   "pipe": "p171",
+   "issued": "2018-06-03",
+   "suspected_start": "2018-06-01",
+   "est_leak_m3_per_h": 26.1,
+   "confidence": "medium",
+   "urgency": "this_week",
+   "evidence": [
+    "find_changepoints n296: step of -0.256 m on 2018-06-01 (0.163 -> -0.093 m); pressure_residuals 06-01..06-03 vs 05-30..05-31: n296 -0.173 m (z -30.0), n722 -0.105 (z -18.2), n726 -0.082, n752 -0.073",
+    "localise_leak (before 05-30..05-31, after 06-01..06-03): p171 fit 0.98, ~26.1 m3/h, top-5 spread 373 m (p171, p172, p804, p803, p186); re-run with after 06-02..06-03 vs 05-31: p172/p171 fit 0.98, spread 317 m",
+    "night_flow_check: 108.7 m3/h on 05-31 (after the 05-30 repair) vs 134.9 m3/h mean 06-01..06-03, roughly matching the model size",
+    "network_context p171: 100 mm, 49 m, 216 m from n296; no open work orders within 500 m"
+   ],
+   "summary": "Probable new leak of roughly 26 m3/h on 100 mm main p171 (n271-n274), about 216 m from sensor n296, starting around 1 June; please survey p171 and p172 first, then p803, p804 and p186."
+  },
+  {
+   "id": "WO-2018-008",
+   "pipe": "p312",
+   "issued": "2018-07-08",
+   "suspected_start": "2018-07-04",
+   "est_leak_m3_per_h": 34.5,
+   "confidence": "medium",
+   "urgency": "this_week",
+   "evidence": [
+    "find_changepoints n1: step of -0.05 m on 2018-07-04 (-0.111 -> -0.162)",
+    "pressure_residuals 07-05..07-08 vs 06-28..07-03: n1 -0.06 m (z -10.4), n31 -0.045 m (z -6.1), n4 -0.045 m (z -4.2); all other sensors flat",
+    "localise_leak (before 06-28..07-03): p312 top, fit 0.856, top-5 spread 209 m, no open work orders within 500 m",
+    "find_changepoints night_flow: +11.5 m3/h on 2018-07-05 (weak, 1.1 noise units); PUMP_1 running longer since 07-04"
+   ],
+   "summary": "Pressure near n31/n1/n4 dropped from 4 July, which looks like a new leak. Survey the 100 mm main p312 (n34\u2013n385) and nearby pipes p240/p239/p316/p317 within about 200 m, starting with acoustic checks."
+  },
+  {
+   "id": "WO-2018-009",
+   "pipe": "p221",
+   "issued": "2018-08-08",
+   "suspected_start": "2018-08-06",
+   "est_leak_m3_per_h": 15.3,
+   "confidence": "high",
+   "urgency": "this_week",
+   "evidence": [
+    "find_changepoints n752: step of -0.085 m on 2018-08-06; system_overview 3-day z = -15.8 (n752), -10.9 (n726), -10.3 (n288)",
+    "localise_leak (before 08-01..08-05, after 08-07..08-08): p221 fit 0.976, top-5 spread 300 m (p192 is 48 m away)",
+    "night_flow_check: 112.2 m3/h since 2018-08-06 vs 106.1 m3/h for 07-30..08-05",
+    "network_context: no open work orders within 500 m of p221 (nearest sensor n752, 194 m)"
+   ],
+   "summary": "New leak, roughly 15 m3/h, that started around 6 August: survey 100 mm main p221 (n323-n324) and the next-door pipe p192, then the p843-p845 run if nothing turns up there."
+  },
+  {
+   "id": "WO-2018-010",
+   "pipe": "p709",
+   "issued": "2018-10-07",
+   "suspected_start": "2018-10-05",
+   "est_leak_m3_per_h": 19.5,
+   "confidence": "high",
+   "urgency": "immediate",
+   "evidence": [
+    "find_changepoints: n644 stepped down -0.175 m on 2018-10-05 (z -31.5 over last 3 days in overview)",
+    "night_flow_check: night flow 94.7 -> 122.3 m3/h (+27.6) from 2018-10-05",
+    "localise_leak (before 2018-09-28..10-04, after 10-05..10-07): p709 top, fit 0.971, top-5 spread 281 m",
+    "network_context: n644 is 170 m from p709; no open work orders within 500 m"
+   ],
+   "summary": "A sudden leak of roughly 20 m3/h started on 5 October near pipe p709 (100 mm, between n647 and n648); please search p709 and the neighbouring p708 first."
+  },
+  {
+   "id": "WO-2018-011",
+   "pipe": "p408",
+   "issued": "2018-10-28",
+   "suspected_start": "2018-10-26",
+   "est_leak_m3_per_h": 14.4,
+   "confidence": "medium",
+   "urgency": "this_week",
+   "evidence": [
+    "find_changepoints n410: step of -0.131 m on 2018-10-26",
+    "pressure_residuals 10-26..10-28 vs 10-24..10-25: n410 -0.149 m (z -22.3), n429 -0.072 m (z -12.4)",
+    "night_flow_check 10-26..10-28: 130.2 vs 115.8 m3/h baseline (+14.4)",
+    "localise_leak (before 10-24..10-25): p408 top, fit 0.787, top-5 spread 252 m (p368/p369/p367/p370)"
+   ],
+   "summary": "New leak, likely around 15-20 m3/h, began on 2018-10-26 near pipe p408 (100 mm, junction n449); if p408 is dry, check neighbouring pipes p370, p369, p368 and p367, all within about 250 m."
+  }
+ ],
+ "review_log": [
+  {
+   "date": "2018-01-10",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't send a crew. The alarm comes from a change in how the tank fills, not from a leak, so I accepted it as the new baseline.\n\n- **What fired:** sensors n1, n31 and n4 dropped about 0.16\u20130.17 m at night (z \u221224, \u221220 and \u221214). The change started on 2018-01-07 for both n1 and n31. No other sensor moved by more than 0.006 m.\n- **These three sensors just follow the tank:** n1's pressure stayed about 25.4 m above tank T1's water level every 6 hours from 2018-01-01 to 01-10, including after the change. n31 and n4 move the same way as n1. Before 01-07 the tank peaked around midnight; since then it peaks around 06:00 or later. That leaves the tank lower during the 02:00\u201304:00 window, which shows up as a night-time pressure \"drop.\"\n- **Night flow didn't rise:** it dropped 11.6 m\u00b3/h at the 2018-01-07 change. For 01-07 to 01-10 it averaged 55.6 m\u00b3/h, against 56.6 for the 6 days before.\n- **The leak location tool doesn't hold up here:** it matched the change well (p316, fit 0.97, top 5 within 97 m). But the leak sizes it needed to explain it were 458\u20132128 m\u00b3/h, many times the whole network's night inflow. So the good match comes from the tank effect, not a burst.\n\nI accepted the current state as the new baseline. The reason I logged wrongly says the tank fill shifted \"earlier\"; the data shows it shifted later. The conclusion doesn't change.\n\nThere are no open work orders. If the tank goes back to its old schedule, these three sensors will look like they've jumped up, which isn't a repair either. It's worth asking operations whether the tank or pump schedule was changed on 2018-01-07.\n\n**Verdict:** No leak. The alarm came from tank T1 changing its fill timing; baseline updated and no work order issued.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-01-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "This alarm is not a leak, so I sent no crew. The three sensors that tripped it (n1, n31, n4) went up, but a leak pulls pressure down.\n\n- **The alarm:** n1, n31 and n4 are 0.16\u20130.18 m above baseline (z = 24.5, 21.5 and 14.8). That baseline was set on 2018-01-10, after we decided their drop from 2018-01-07 was caused by tank T1 filling earlier in the day.\n- **Why they rose:** T1's level data shows its daily fill cycle moving back towards its early-January timing. So these sensors are returning to normal, not drifting away from it.\n- **Check against the week before the tank shift:** compared with 2018-01-01 to 01-06, n1, n31 and n4 are only 0.03\u20130.035 m off (n1 z = -6.1, the others under 5). No other sensor shows a drop that looks like a leak.\n- **Night flow:** 64.9 m3/h this week against a baseline of 63.5, a rise of only 1.4 m3/h. Nothing is escaping overnight on any scale that matters.\n- **What I changed:** I accepted today's pressures as the new normal, with the tank cycle as the reason. Since the 01-10 baseline was set while the tank shift was still happening, those three sensors would keep alarming against it if I didn't.\n- **To watch:** n429 and n410 have drifted down 0.016\u20130.018 m over 14 days (z = -5.8). That's within the normal range (beyond -8 would be a concern), and against early January they're actually higher. Re-check them next week.\n\nVerdict: false alarm caused by tank T1's fill cycle shifting back; baseline reset, no crew sent, watch n429 and n410 next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-01-21",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I didn't issue a work order or acknowledge anything this week. There are two early signals, but they don't point at the same place, so I'm watching both and re-checking mid-week.\n\n**What stands out**\n- **Pressure drop at n54:** down 0.052 m since the Jan 14 baseline (z -8.0), starting around 2018-01-14. Nearby n429 (z -5.4) and n410 (z -4.5) also dropped a little.\n- **Night flow rise:** 73.9 m3/h for Jan 19\u201321, against a 14-day baseline of 58.4 (+15.5). The most likely change date is 2018-01-19, but the step is only 1.1 noise units and three days old. The 7-day average (64.3) is still slightly below the previous 28 days (65.4).\n- **The 14-day drops at n1/n31/n4 (z up to -14.9)** are mostly the tank T1 fill-cycle shift that was already acknowledged on Jan 10 and reversed on Jan 14. Nothing at those three sensors has moved much since Jan 14.\n\n**Why I'm not sending a crew**\n- **The n54 drop doesn't localise well.** With Jan 9\u201313 as the before window, the best match is around p340/p37 (fit 0.60, about 20.8 m3/h). With a cleaner Jan 2\u20136 window, the best match moves to p256 (fit 0.54). Both fits are well below the 0.8 needed.\n- **The one good fit doesn't match the size.** Comparing Jan 19\u201321 with Jan 2\u20136 gives p253 at junction n1 (fit 0.82, top five within 214 m). But the model puts that leak at only 0.3 m3/h, far below the night-flow rise. It also sits right on the n1 sensor in the T1 area that has been swinging for weeks.\n- **The tank doesn't explain it either.** T1 is still cycling normally between about 2.6 and 3.8 m. Pump flow around midnight was higher on Jan 20\u201321 (31.8 and 44.1 m3/h). That may be adding to the night-flow number, but I can't confirm it.\n\nI deliberately didn't acknowledge the shift. That would reset the baseline and could hide a leak that's just starting.\n\n**Next check:** if night flow is still about 10 m3/h or more above baseline in 3\u20134 days, re-run the localisation with Jan 15\u201318 as the before window and Jan 19 onward as the after window. Send a crew if the fit is above 0.8 and the estimated size roughly matches the night-flow rise.\n\nVerdict: no work order \u2014 watch the n54 drop and the Jan 19 night-flow rise, re-check mid-week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-01-26",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I've issued work order WO-2018-001 for pipe p257 (medium confidence, this week). The alarm looks like a new small leak about 214 m from sensor n1, starting around 24 January. It doesn't look like another tank cycle effect.\n\n**What I found**\n- **Pressure drop:** sensor n1 stepped down 0.089 m on 2018-01-24. Over the last four days it's 0.082 m below the week before (z \u221214.3). None of the other 32 sensors dropped by more than z 0.6.\n- **Not the tank:** earlier tank-related shifts (7 and 14 January) moved n1, n31 and n4 together. This time n1 fell alone: n31's rise happened earlier, on 01-19, and n4 went up rather than down. Tank T1 kept its normal 2.6\u20133.8 m daily fill cycle throughout.\n- **Location:** comparing 01-19..01-23 with 01-24..01-26, p257 explains 97% of the pressure change (fit 0.969). The top five candidates (p257, p11, p256, p255, p269) are all within 110 m of each other. Estimated size is 1.2\u20134.9 m\u00b3/h, 2.2 for p257 itself.\n- **Night flow:** 69.5 m\u00b3/h since 01-24 against 65.1 the week before, a rise of 4.5 m\u00b3/h. That fits a leak of that size.\n- **No duplicates:** there are no open work orders anywhere, so none within 500 m.\n\n**Why medium confidence and not high:** n1 has moved with tank behaviour twice this month already, and only one sensor clearly felt this drop.\n\n**Still watching: sensors n54, n429 and n410.** They showed a drop after about 14 January, and night flow rose by roughly 6 m\u00b3/h around 12 January. Measured against the clean early-January baseline, that drop shrinks to z \u22123.8. The best match for it explains under half the change (fit 0.49) and points at a negligible leak, so it isn't strong enough to send a crew. Issuing the work order also reset the baseline to today, which hides that earlier drop. Next week, recheck those three sensors against early January (01-01..01-06), not the new baseline.\n\n**Verdict:** I've sent a crew this week to survey p257 and the nearby pipes p256, p255, p11 and p269. The n54 area stays on watch.",
+   "work_orders": [
+    "WO-2018-001"
+   ]
+  },
+  {
+   "date": "2018-01-28",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Nothing new this week. No crew needed, and no action today.\n\n- **Pressure:** Nothing unusual since the baseline was reset on 26 Jan, after work order WO-2018-001 was issued. The biggest drop in the last 3 days is n1 at \u22120.018 m, which is only 2.7 times normal day-to-day noise; I'd expect at least 6 times for a real problem. Over 14 days, the largest drift is n31 at \u22120.022 m (5.6 times noise), which is also under the level I'd act on. That 14-day window still includes the days before the 26 Jan reset.\n- **Night flow:** The 7-day average is 70.6 m\u00b3/h, up 5.6 m\u00b3/h on the previous 28 days. The flow series shows a step on 25 Jan, from about 64.6 to 77.3 m\u00b3/h. That date matches the known leak on pipe p257 (WO-2018-001, suspected start 24 Jan, issued 26 Jan). The step is small next to normal nightly swings (1.4 times noise), so it isn't a separate signal.\n- **One gap:** The step after 25 Jan (about +12.7 m\u00b3/h) is much bigger than WO-2018-001's estimate of 2.2 m\u00b3/h. With so much nightly noise and only a few days of data, the figures may be unreliable, but it's also possible the p257 leak was underestimated.\n\n**Watch next week:** Night flow should drop back to about 65 m\u00b3/h once p257 is repaired. If it doesn't, treat it as a second leak or a larger p257 leak, and re-check n1 and n31.\n\n**Verdict:** quiet week. The night-flow rise is the p257 leak we already know about, so no new work order and no change to the baseline.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-02-04",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I found a large new leak that started on 2 Feb and issued work order **WO-2018-002** for an immediate crew visit to pipe p610.\n\n**What I found**\n- **Pressure:** five neighbouring sensors dropped sharply together on 2 Feb. They were n613 (-0.077 m, z -13.3), n458, n342, n188 and n163, each between -0.054 and -0.060 m. Every other sensor was within z \u00b16.\n- **Night flow:** it jumped on the same day, from 66.4 to 96.8 m\u00b3/h. Against the 7 days before, that's 96.8 vs 69.3 m\u00b3/h, a rise of 27.5 m\u00b3/h.\n- **Location:** I compared 2\u20134 Feb against a clean before window of 27 Jan \u2013 1 Feb, which starts after the last work order. The best match is p610, a 40 m stretch of 100 mm main between junctions n182 and n579. The match explains 96% of the pressure change (fit 0.961). It puts the leak at about 21.1 m\u00b3/h.\n- **Neighbouring pipes:** the top five matches (p610, p232, p205, p608, p139) all lie within 75 m of each other. I've asked the crew to check all of them.\n- **No duplicates:** there are no open work orders within 500 m of p610. The only open one, WO-2018-001 on p257, is a separate site.\n\n**Things to watch**\n- The 27.5 m\u00b3/h rise in night flow is bigger than the 21.1 m\u00b3/h leak size the model gives. The difference may be the earlier p257 leak (WO-2018-001, about 2.2 m\u00b3/h) still running, or just a rough model estimate.\n- Sensor n1, near p257, rose 0.033 m (z 5.0) over the same period. That could mean the p257 leak has been fixed, but n1 could just be reacting to the new leak. Please confirm with the field team whether WO-2018-001 is closed.\n\n**Verdict:** Large new leak (about 21\u201327 m\u00b3/h) since 2 Feb near p610. Immediate crew dispatched under WO-2018-002.",
+   "work_orders": [
+    "WO-2018-002"
+   ]
+  },
+  {
+   "date": "2018-02-11",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not sending a crew this week. There's no sign of a new leak.\n\n- **Night flow:** The night-time inflow rose by about 29 m\u00b3/h on 2018-02-02, from 66.0 to 94.9 m\u00b3/h. That rise is two days before work order WO-2018-002 was issued for pipe p610 (estimated at 21.1 m\u00b3/h). Night flow this week has stayed flat at 94.1 m\u00b3/h, so the rise looks like the known p610 leak, which hasn't been fixed yet. It isn't a second leak.\n- **Pressure:** Compared with the baseline set on 2018-02-04, the biggest recent drop is n1 at z \u22123.7, and the biggest 14-day drift is n215 at z \u22124.7. Both are below the alert levels (about 6 for recent drops, about 8 for 14-day drift).\n- **Open work orders:** WO-2018-001 (p257) and WO-2018-002 (p610) are still open. I didn't issue a duplicate or change the baseline.\n\n**Follow-up:** The p610 leak is still losing about 25\u201329 m\u00b3/h every night, so it's worth checking with the field team when that repair is scheduled. Once it's fixed, night flow should drop back to about 66\u201369 m\u00b3/h. If it doesn't, something else is leaking.\n\n**Verdict:** No new leak. The night-flow rise is the p610 leak already covered by WO-2018-002, and it's still waiting for repair.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-02-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "The alarm is good news: the p610 burst (WO-2018-002) appears to have been repaired, not a new leak.\n\n**What set it off:** pressure *rose* at n613 (z +13.7), n342 (+10.8) and n458 (+10.7). These are the same sensors that dropped when the burst started on 2 Feb. The raw data shows them climbing back from about 9\u201310 Feb.\n\n**Night flow agrees:** it averaged 68.2 m\u00b3/h over 11\u201314 Feb, down from 96.5 m\u00b3/h the week before. That's close to the 66.4 m\u00b3/h it ran at before the burst. The 7-day figure in the overview (84.9) is higher only because it still includes burst days.\n\n**Nothing new is hiding behind it:** I compared 11\u201314 Feb with the week just before the burst (27 Jan\u20131 Feb). Every sensor is within |z| 2.9 of that week. The small drops at n215, n740 and n54 (|z| about 5.7 or less) disappear on that comparison. They only showed up because the overview's baseline, set on 4 Feb, was taken while the burst was running.\n\n**Action:** I accepted the current pressures as the new baseline, recording the repair as the reason. I didn't issue a work order.\n\n**Still open:** WO-2018-001 on p257. That small leak (about 2.2 m\u00b3/h, near sensor n1) began on 24 Jan, before the comparison week, so this check can't tell whether it has been fixed. Night flow is still about 1.8 m\u00b3/h above where it was before the burst, which is consistent with it still leaking. Please confirm with the field crew whether p257 has been repaired.\n\n**Verdict:** The p610 burst looks fixed and no new leak shows. I reset the baseline, no crew needs to go out, and p257 needs a status check.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-02-18",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week. Nothing new needs a crew. The big drops in the overview come from last week's p610 burst, not a new leak.\n\n- **Where the 14-day drops come from:** The overview shows big 14-day pressure drops: n613 at z \u221217.4, then n188, n458, n342 and n163 at about z \u221212. The change-point check puts the n188 drop on 2018-02-02. Night flow stepped up on the same day, from 68.5 to 86.3 m\u00b3/h. That is the p610 burst, which already has a work order (WO-2018-002). The 14-day window still includes the burst days, so they show up there.\n- **Since the burst baseline was accepted (2018-02-14 to 02-18):** All 33 sensors are within \u00b13.4 noise units of that baseline. The largest drop is n114 at \u22120.01 m (z \u22122.2). There is nothing leak-like. Three sensors read slightly higher (n1, n215, n740, z +3.1 to +3.4), which is not a leak sign.\n- **Night flow:** The repair worked. Night flow fell 13.2 m\u00b3/h, from 87.2 to 73.9 m\u00b3/h (7 days against the previous 14). It is still about 2 m\u00b3/h above the 28-day comparison level of 71.8 m\u00b3/h, and above the 68.5 before the burst. That small gap could be the slow leak on p257 (WO-2018-001, estimated 2.2 m\u00b3/h, still open) or normal variation. I'm not treating it as a new leak.\n\nI didn't re-accept the baseline, because the current one is only four days old. Next week, keep an eye on whether night flow settles back towards 68\u201372 m\u00b3/h.\n\n**Verdict:** No new leak and no new work order. Pressure has been stable since the p610 repair; keep watching night flow and the open p257 job.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-02-25",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I've issued work order WO-2018-003 for a probable small leak (about 3.8 m\u00b3/h) on pipe p99. Confidence is medium and the crew should go this week.\n\n**What I found**\n- **Pressure drop:** sensor n114 was the only alert in the overview (z -6.5). Its pressure stepped down by 0.025 m on 2018-02-16, which is 8 times its normal noise.\n- **Nearby sensors:** n516, n469 and n105 dropped too, with z between -3.2 and -4.6. For this I compared 17\u201325 Feb against 11\u201315 Feb, a window after the p610 burst (WO-2018-002) was fixed. A group of sensors dropping together looks like a real leak, not one faulty sensor.\n- **Location:** the best match is p99, with a fit of 0.809. The top five pipes (p99, p461, p462, p452, p453) are within 218 m of each other. p99 is a 100 mm main, 61 m long, about 110 m from sensor n105. There are no open work orders within 500 m, so this isn't the p257 or p610 leak again.\n- **Night flow:** from 16 Feb it's up 8.0 m\u00b3/h against the 5 days before (80.4 vs 72.4 m\u00b3/h). That's about what a leak of this size would add.\n\n**Why only medium confidence**\n- The 0.809 fit only just clears the 0.8 bar.\n- Night flow is noisy. The overview's 7-day vs 28-day comparison shows only +0.5 m\u00b3/h. The night-flow change-point (2018-02-23) is too weak to rely on, at 1.2 times the noise.\n- n215 and n740 are rising (z about +5.6). They fit the same pattern, but nothing explains them yet.\n\nI asked the crew to survey all five candidate pipes, not just p99. If they find nothing, it's worth checking night flow and n114 again next week before sending anyone back.\n\n**Verdict:** a small leak most likely started near p99 around 16 Feb; WO-2018-003 is issued for this week, and no other action is needed.",
+   "work_orders": [
+    "WO-2018-003"
+   ]
+  },
+  {
+   "date": "2018-03-04",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not sending a crew this week. Nothing in the network is over the line that would justify a dig.\n\n- **Pressure:** The biggest moves in the last 3 days are sensor n114 dropping 0.031 m (z \u22125.4) and sensor n1 rising 0.037 m (z +5.6). Both are just under the |z| \u2248 6 level that would count as unusual, so I'm treating them as noise for now.\n- **Slow leaks:** The largest 14-day drift is n215 at \u22120.010 m (z \u22123.2), well short of the \u22128 threshold. Nothing looks like a slow leak building up.\n- **Night flow:** It averaged 83.4 m\u00b3/h over the last 7 days, against 81.2 m\u00b3/h over the previous 28. That's up 2.2 m\u00b3/h, about 3%, which is too small to count as a clear sign of a new leak on its own.\n- **Open work orders:** Three are still open: WO-2018-001 (pipe p257), WO-2018-002 (p610) and WO-2018-003 (p99). The current pressure baseline was reset after WO-2018-003 on 2018-02-25. I haven't checked whether any of them have been repaired yet.\n\nI've left the baseline as it is so these shifts stay visible. Next week I'll check whether n114 keeps falling, especially if n516 and n469 next to it fall too, and whether night flow keeps climbing. If it does, the next steps are to pin down when it started and localise it.\n\n**Verdict:** Quiet week, no action. Watch n114 and night flow next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-08",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I've issued an immediate work order, WO-2018-004, for a probable burst on pipe p75. The pressure drop and the night-flow rise both started on 6 March and point to the same spot.\n\n**Evidence:**\n- **Pressure drop:** sensor n229 dropped 0.72 m on 6 March, which is about 125 times its normal day-to-day noise. Nearby sensors also fell, though much less: n215 by 0.075 m, and n644, n636 and n342 by about 0.05 m each. Most other sensors rose slightly.\n- **Night flow:** it jumped the same day, from 81.5 to 112.1 m\u00b3/h. Compared with the week before, it's up 35.2 m\u00b3/h.\n- **Location:** I compared 6\u20138 March against 28 February\u20135 March, which is clean because it comes after the last work order (WO-2018-003, issued 25 February). The best match is p75, a 150 mm main 22 m long, about 63 m from n229. The fit is 0.979 and the model puts the leak at roughly 34 m\u00b3/h. The five best-matching pipes (p75, p157, p673, p145, p159) lie within 150 m of each other, so the location is tight.\n- **Not a repeat:** there are no open work orders within 500 m of p75. This is a new event, separate from WO-001 (p257), WO-002 (p610) and WO-003 (p99).\n\nThe crew should survey p75 first, then p157, p159, p673 and p145. Issuing the order also set the current pressures as the new baseline.\n\n**Verdict:** a new burst of about 34 m\u00b3/h at p75 since 6 March; crew sent immediately.",
+   "work_orders": [
+    "WO-2018-004"
+   ]
+  },
+  {
+   "date": "2018-03-11",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not sending a crew this week. The one big signal is the burst on p75, and WO-2018-004 already covers it. I haven't accepted the latest small shift as normal yet, so we keep watching it.\n\n**What stood out**\n- **Sensor n229 is lower than normal (z \u221211.3 over the last 3 days).** Its big drop came on 2018-03-06, when pressure fell from 0.018 to \u22120.733 m. That's the same date and sensor as the p75 burst in WO-2018-004 (issued 2018-03-08, about 34 m\u00b3/h, roughly 63 m from n229). Since that work order, n229 has dropped only another \u22120.065 m.\n- **Night flow is flat since the work order.** It went from 130.3 to 131.2 m\u00b3/h over the last 3 days (+0.9). The weekly rise in the briefing (+32.3 m\u00b3/h) came from the 2018-03-06 step (81.5 \u2192 121.7 m\u00b3/h), which is the p75 burst.\n- **The leftover drop can't be pinned to one pipe.** Comparing 03-09..03-11 with 03-06..03-08, the best match is next to n229 (p701/p155), but it explains only 29% of the change, at about 2.8 m\u00b3/h. That's well below the 0.8 I need. It's most likely the p75 burst getting a little worse, or noise around a very large signal. It doesn't look like a new leak.\n- **The 14-day drops at n516, n549, n332, n506 and n114 are not a current trend.** Compared with 02-17..02-25, those sensors are now flat or slightly higher: n114 is \u22120.004 m and the rest are up by 0.028\u20130.052 m. The only real drops sit around n229 (n342, n636, n644, n215), which fits the p75 burst. n114 and n516 are also near the open p99 leak (WO-2018-003).\n\n**Action**\n- No new work order: the leak site already has an open one and the new localisation is weak.\n- I haven't accepted the current pressures as the new baseline. Keeping the old one means that if the p75 leak keeps growing, it will show up next week. If n229 or night flow keep sliding, WO-2018-004 should be escalated.\n- p75 still needs fixing urgently: night flow is up about 40 m\u00b3/h since 6 Mar.\n\nVerdict: no new leak, the p75 burst is already covered by WO-2018-004, and we check n229 and night flow again next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-16",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't issue a new work order. The alarm is the known slow leak at p99 (WO-2018-003, still open) getting bigger, not a new leak.\n\n**What set off the alarm:** Sensor n114 is 9.7 sigma below baseline. Nearby sensors n516 (\u22127.0), n469 and n105 have dropped too. These are the same sensors behind WO-2018-003, issued 25 Feb for a leak estimated at 3.8 m\u00b3/h.\n\n**When it started:** n114 dropped another 0.032 m on 14 Mar. Before that it had already been drifting down since the original leak started on 16 Feb.\n\n**Night flow:** Night flow is up 36.8 m\u00b3/h on the previous 28 days, but almost all of that rise started on 6 Mar. That matches the open p75 burst (WO-2018-004, about 34 m\u00b3/h, also still open). Over the 3 days since 14 Mar, night flow is up only 5.9 m\u00b3/h compared with the 5 days before. That fits a small leak growing.\n\n**Location:** I compared 14\u201316 Mar against 9\u201313 Mar. The best match is p452/p453, with p461 and p99 also in the top five. All of these were already among the candidates in WO-2018-003. The match is weak, though (fit 0.571, well below the 0.8 I'd want before moving a crew).\n\n**What I did:** I accepted the current pressures as the new baseline so the alarm stops repeating. The note on it says the drift comes from WO-003's leak. Future growth will now be measured from today.\n\n**Follow-up for dispatch:**\n- Tell the WO-2018-003 crew the leak seems to be growing. They should include p452, p453 and p461 in their survey, not just p99.\n- WO-2018-004 (the p75 burst, about 34 m\u00b3/h, marked immediate) is still open eight days after it was issued. It's driving the night-flow rise and should be chased.\n- n229, the sensor closest to p75, has crept up 0.027 m against the 0.72 m drop the burst caused. That's far too small to be a repair, but worth checking at the next review.\n\n**Verdict:** No new leak, so no new work order. The p99 leak (WO-003) is getting bigger and the p75 burst (WO-004) still isn't repaired; both need chasing.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-18",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Nothing new turned up this week. No work order issued and no baseline change. Every signal traces back to leaks that already have open work orders, and two of those need chasing.\n\n**What stood out**\n- **n229 pressure drop (z \u22128.0 over the last 3 days):** This is still the burst on p75 (WO-2018-004). n229 stepped down \u22120.741 m on 2018-03-06, and night flow rose on the same day (81.5 \u2192 122.3 m3/h). The only change in n229 since 03-08 is a small rise of +0.047 m on 03-11 (1.2 noise units), so there's no second event. The z \u22128 reflects n229 wobbling around its post-burst level.\n- **n114 cluster (n114, n516, n469, n105):** n114 dropped another \u22120.043 m on 2018-03-15 (\u22125.6 noise units). I re-checked the location using 03-09..03-13 as \"before\" and 03-15..03-18 as \"after\". It points to the same five pipes as WO-2018-003: p452, p99, p461, p453 and p462. The fit is 0.94 and the top-5 spread is 261 m. So this is the p99 leak growing: about 3.8 m3/h when the work order went out, now about 6.5 m3/h by the model's rough estimate. The 03-16 acknowledgement already covered this drift, so I'm not issuing a second order.\n- **Night flow:** 122.9 m3/h over the last 7 days, against 87.9 m3/h over the previous 28 days. The main cause is the p75 burst, estimated at about 34 m3/h. Night flow did step up a further ~13.7 m3/h on 03-16, but that change is weak (0.9 noise units). It's consistent with the p99 leak growing, but unconfirmed.\n\n**Needs follow-up (not a new crew order)**\n- **WO-2018-004 (p75):** Issued as immediate on 03-08, but the pressure drop and the extra ~35 m3/h of night flow are still there. That points to no repair yet. Please chase the crew.\n- **WO-2018-003 (p99):** Issued on 02-25 as this_week, and the leak has nearly doubled since. Tell the crew to raise its priority and check the whole p99/p452/p453/p461/p462 area, as the top match has moved from p99 to p452.\n- **WO-2018-001 (p257) and WO-2018-002 (p610):** Still open with no new signal.\n\nVerdict: no new leak, no new crew order. Chase WO-2018-004 (p75 burst, apparently unrepaired) and escalate WO-2018-003 (p99 leak growing).",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-24",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not issuing a new work order. The alarm comes from two changes on the same day, and both are on leaks that already have open work orders. I haven't acknowledged the shift either, so the alarm stays live and the next review will compare against this week.\n\n**1. The n229 alarm (+0.25 m, z +43.7, change on 22 Mar) looks like the p75 burst being partly repaired.**\n- On 6 Mar n229 dropped 0.72 m when the p75 burst started (WO-2018-004, about 34 m\u00b3/h).\n- On 22 Mar it came back up by 0.255 m, about a third of that drop. Nearby sensors n215, n636 and n644 also rose.\n- But night flow did not fall: it was 130.5 m\u00b3/h on 22\u201324 Mar against 129.8 on 17\u201321 Mar. So either the repair isn't finished, or something else is losing more water.\n\n**2. The pressure drop around n114 is the p99 leak (WO-2018-003) getting bigger.**\n- **16 Mar step:** n114 fell by 0.075 m. On the same day night flow jumped from 114.4 to 130.6 m\u00b3/h (+16.2).\n  - Localising that change (before 10\u201315 Mar, after 17\u201321 Mar) puts it on p99 with fit 0.926. The top 5 candidate pipes are within 218 m of each other: p99, p461, p452, p97, p453.\n  - That's the same pipe as WO-2018-003, now estimated at about 8.1 m\u00b3/h, up from 3.8 when the order was issued.\n  - The baseline acknowledged on 16 Mar treated this cluster as the known p99 leak. That was the right cluster, but the size has more than doubled.\n- **22 Mar step:** n114 fell another 0.071 m (z \u221212.4), along with n516, n469, n105, n549 and n506.\n  - Localising it gives a fit of only 0.30 (top pipe p111, 18 m from n114, inside the WO-2018-003 area). That's too weak to send a crew. It's probably low because the n229 recovery happened at the same time and muddies the comparison.\n  - With night flow flat, the likeliest explanation is that p75 losses went down by about as much as losses near p99/n114 went up.\n\n**What I recommend**\n- **WO-2018-003 (p99):** move it from \"this week\" to \"immediate\". I can't edit work orders, so someone needs to do this by hand. Ask the crew to survey p111, p97 and the n114 end of the cluster as well as p99, p461, p452 and p453.\n- **WO-2018-004 (p75):** check with the field team whether the repair is complete. The n229 pressure is still well below where it was before the burst.\n- **Next review:** if night flow drops back once p75 is fully fixed, the remaining gap shows how big the p99-area leak really is. If the n114 drop is still unexplained after WO-2018-003 is worked, localise it again with a clean before window and then decide on a separate order.\n\nVerdict: no new work order. The alarm comes from a partial p75 repair and a growing p99 leak, both already covered by open orders, so WO-2018-003 should be escalated to immediate and the shift stays unacknowledged.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-25",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not issuing a work order this week. The alarm comes from the p75 burst being partly repaired, not from a new leak.\n\n**What stood out**\n- **n229 jumped up 0.49 m (z +85.5) on 2018-03-23.** This is the sensor next to p75, where WO-2018-004 reported a 34 m\u00b3/h burst on 2018-03-06. Before that burst n229 sat at +0.02 m. The burst took it to about -0.70 m, and it has now recovered to -0.21 m. That fits a partial repair or a smaller leak at p75. The raw readings show the rise starting around 11:00 on 03-23. Nearby sensors n215, n644 and n636 also rose (z +8.6 to +12.1).\n- **Night flow fell by 6.1 m\u00b3/h** (122.0 vs 128.0 m\u00b3/h) over 03-23 to 03-25. It's still 23.8 m\u00b3/h above the previous 28 days, mostly because of the p75 burst that's already on WO-2018-004.\n- **The n114, n516, n469 and n105 group show apparent drops** (n114 -0.097 m, z -16.7, step on 03-23). But they changed on the same day as n229, and their raw pressures actually went up slightly: n114's daytime level went from about 53.0 to 53.4 m. A drop in these figures only means a sensor reads below what the others predict. So the \"drop\" is most likely a side effect of n229's big rise pulling the prediction up, not water escaping.\n- **The location search found nothing.** With the before window 03-17 to 03-22 and the after window 03-23 to 03-25, the best match was 0.2 (p506), far below the 0.8 needed. A real new leak would match much better.\n\n**What I'm doing**\n- No new work order: the pressure picture doesn't hang together, the location match is poor, and night flow went down.\n- I'm not accepting the current pressures as the new normal either. The p75 work looks unfinished, since n229 is still 0.2 m below where it was before the burst and night flow is still high. Accepting it now would hide whatever is left of that leak.\n- **Next week:** check whether n229 gets back to about 0 m and night flow drops further. Re-check the n114 group against a before window that starts after 03-23. That area already has WO-2018-003 open (p99, slow leak). Field ops should also confirm what work was done on p75 on 03-23.\n\nVerdict: p75 looks partly repaired, there's no new leak to send a crew to, and I'll watch n229, night flow and the n114 group next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-27",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not issuing a new work order. The pressure drop that triggered the alarm sits on the same leak as open order WO-2018-003 (p99), so a second crew would be digging the same hole. That leak has grown a lot, though, and WO-2018-003 should be bumped up to urgent.\n\n**1. The burst on p75 (WO-2018-004) looks repaired**\n- Sensor n229 jumped back up by 0.77 m on 2018-03-24, from \u22120.715 to 0.055. That reverses the \u22120.718 m drop recorded in the work order, and n229 now reads 0.041 m above its level before the burst.\n- Night flow fell by 30.6 m\u00b3/h on 2018-03-25, from 126.3 to 95.8. That matches the burst's estimated 34 m\u00b3/h.\n- This rise is what the n229 alarm is reporting, and it's good news.\n\n**2. The leak behind WO-2018-003 has got worse**\n- Compared with 28 Feb\u20135 Mar (before the p75 burst), sensors in the p99 area are down sharply over 25\u201327 Mar: n114 \u22120.159 m (z \u221227.6), n516 \u22120.094, n469 \u22120.087, n105 \u22120.076, n506 \u22120.056. The step on n114 dates to 2018-03-23.\n- Locating it with the same two windows gives p461 as the best match, with a fit of 0.994 and an estimated 21.9 m\u00b3/h. The top five pipes are p461, p453, p452, p99 and p462, spread over 258 m. These are almost exactly the pipes listed in WO-2018-003, and p461 is 39 m from p99.\n- Night flow with the burst repaired is 95.8 m\u00b3/h, against 84.2 before the burst. That leaves about 11.6 m\u00b3/h unaccounted for, on top of the leak WO-2018-003 already covered.\n- WO-2018-003 was issued on 2018-02-25 for about 3.8 m\u00b3/h at \"this week\" urgency. It's still open, and the leak now looks several times bigger. The model's 22 m\u00b3/h is only a rough size. The night-flow gap of about 12 m\u00b3/h is the more reliable guide.\n\n**One caution:** the n114 step comes one day before the p75 repair, and the n114 raw pressure didn't fall in absolute terms. Part of the drop may come from the residual model adjusting to the repair. Still, the close fit, the night-flow gap and the open leak at this spot all point the same way.\n\n**What I did and didn't do**\n- I haven't acknowledged the new pressure state. Doing so would make the bigger p99-area leak the new normal and silence the alarm on it.\n- The p75 repair should be acknowledged once the p99-area leak has been dealt with.\n\n**Next steps:**\n- Upgrade WO-2018-003 to immediate urgency and tell the crew it's grown to about 12 m\u00b3/h or more.\n- Confirm with the field team that p75 was repaired around 23\u201324 Mar.\n\n**Verdict:** p75 looks repaired. The p99/p461 leak (WO-2018-003) has grown to about 12 m\u00b3/h or more, so escalate the existing order to immediate rather than issuing a new one.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-03-30",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not issuing a new work order, because this is the same leak WO-2018-003 already covers. That leak has grown about sixfold, so the open order needs to go to the crew urgently.\n\n**Two separate things set off the alarm:**\n\n1. **n229 rose 0.77 m (z 132): this looks like the p75 burst repair, WO-2018-004.**\n   - n229 shifted up 0.612 m on 2018-03-24, back to about where it was before the burst.\n   - Night flow fell by 21.7 m\u00b3/h after the 24th (from 128.0 to 106.3).\n   - Nearby sensors n215, n644 and n636 rose with it.\n   - I haven't confirmed the repair with the field team. If it's confirmed, this part is harmless.\n\n2. **The n114 group of sensors dropped and is still dropping. This is the real problem.**\n   - n114 shifted down 0.152 m on 2018-03-23, the day before the repair.\n   - I compared now against the week before the p75 burst (02-28 to 03-05), so neither the burst nor its repair affects the comparison. The drops are n114 \u22120.173 m (z \u221242), n516 \u22120.103 m, n469 \u22120.095 m and n105 \u22120.082 m.\n   - Night flow is 106.3 m\u00b3/h now against 84.2 m\u00b3/h in that week: about 22 m\u00b3/h more water going missing.\n   - Locating the leak on that comparison gives p453 with fit 0.996, about 23 m\u00b3/h. The top five pipes are p453, p461, p452, p99 and p462, spread over 291 m. That's the exact list WO-2018-003 (p99) already sent the crew to survey.\n   - I also tried using the days just before the step (03-17 to 03-22) as the comparison. That only gave fit 0.15, because the p75 repair lands in the middle of the window, so I didn't rely on it.\n\n**What I did:**\n- **No new work order:** the leak is in the same place as open WO-2018-003, and p453 is within 500 m of it.\n- **Baseline not reset:** resetting it would hide this leak's continued growth. Leaving it means the alarm keeps firing until WO-2018-003 is closed.\n\n**What the dispatcher needs to do:**\n- Raise WO-2018-003 to **immediate**. It was issued on 02-25 as a \"this week\" job for about 3.8 m\u00b3/h. It's now about 23 m\u00b3/h, with a sharp step on 03-23.\n- Tell the crew to start with p453 and p452 (100 mm pipes, about 205 m from sensor n114), then check p99, p461 and p462.\n- Once the field team confirms the p75 repair, close WO-2018-004.\n\n**Verdict:** the n229 alarm looks like the p75 repair; the n114 alarm is the WO-2018-003 leak, now about 23 m\u00b3/h, so speed up that order rather than issuing a duplicate.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-04-01",
+   "trigger": "proactive weekly sweep",
+   "verdict": "The p75 burst (WO-2018-004) looks repaired, and I didn't find a new leak this week. I accepted the current state as the new baseline and issued no work order.\n\n- **p75 repaired:** n229 pressure jumped +0.61 m on 2018-03-24 (from -0.556 to 0.056 m), back to where it was before the burst on 2018-03-06. Night flow fell from 128.7 to 107.1 m\u00b3/h on 2018-03-25.\n- **Drops around n114 are probably a side effect of the repair:**\n  - n114, n516, n469, n105 and n506 show large drops (down to -0.19 m, z down to -33) that start the same day as the repair.\n  - The raw readings show n114 actually went *up* on 03-23 along with n229. It just rose less than the other sensors predicted, which shows up as a drop.\n  - Trying to locate a leak across the repair period gave no usable answer: best fit was 0.16, with the top-5 pipes spread over 430 m.\n- **The small drift since then is the known p99 leak:**\n  - n114 has slipped another -0.034 m since 03-30, which is minor (2.6\u00d7 normal noise).\n  - Looking only at that drift (before 03-25 to 03-28, after 03-29 to 04-01), the best matches are p453, p461, p462, p452 and p99, at about 4.5 m\u00b3/h.\n  - That's the same group of pipes as open WO-2018-003 (p99), so I didn't issue a second order. The fit was 0.71, below the 0.8 I'd need for a new order anyway.\n- **Night flow adds up:** at about 107 m\u00b3/h it's roughly 26 m\u00b3/h above the level before the burst (~81). The three leaks still open (WO-001 p257 2.2, WO-002 p610 21.1, WO-003 p99 3.8) add up to about 27 m\u00b3/h, so there's no unexplained loss.\n\n**Follow-up:** WO-001 (issued 26 Jan) and WO-002 (issued 4 Feb) are still open. Please check with the field crews whether they've been done. Next week, watch the n114 group: if it keeps drifting, the p99 leak is growing and WO-003 should be bumped up.\n\n**Verdict:** p75 repair confirmed and accepted as the new baseline; no new leak and no crew sent. Keep watching the p99/n114 group, which is still drifting.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-04-05",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I found no new leak. The alarm comes from what looks like the repair of the p99 leak (WO-2018-003), so I accepted the new pressures as the baseline and sent no crew.\n\n**What changed on 2018-04-03:**\n- **Pressure rose near p99.** n114 jumped about 0.19 m on 2018-04-03. That is the 48.8-sigma reading in the overview, and it is now close to its normal level. The three biggest rises are at the sensors closest to p99: n114 (+0.27 m, 174 m away), n105 (+0.13 m, 110 m away) and n469 (+0.15 m, 344 m away). n516 also rose (+0.16 m). The raw readings show the rise starting around midday on 2018-04-02.\n- **Night flow fell at the same time,** by 43.6 m\u00b3/h, from 113.6 to 70.0 m\u00b3/h. A leak being stopped would do this; a new leak would push it up.\n- **The other alarming sensors are not real drops.** n740, n769, n288, n215 and n722 show z around -17 to -22, but the raw pressures don't back that up. n740 stayed at about 43.6\u201343.9 m and n215 at about 39.1 m. Those values come from the comparison model being thrown off by the strong rise near p99.\n\n**Points to follow up:**\n- **The flow drop is about 11 times the estimate on WO-2018-003** (43.6 vs 3.8 m\u00b3/h). Either the p99 leak grew a lot after the order went out, or another loss was also stopped. Please confirm with the field team what was repaired on 2018-04-02/03, then close WO-2018-003. I can't close work orders myself.\n- **WO-2018-001 (p257) and WO-2018-002 (p610) are still open.** Nothing in this review suggests either has been repaired.\n\nVerdict: harmless change (most likely the p99 repair); baseline updated, no crew sent, the two open orders stay as they are.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-04-08",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week. Nothing needs a crew. The 14-day \"drops\" are left over from before the p99 repair. They are not a new leak:\n\n- **Since the new baseline (set 2018-04-05):** no sensor's pressure has moved by more than |z| 3.5. The largest drop is n229 at -0.012 m (z -2.5), which is normal noise.\n- **The 14-day drops are explained:** n114 (-0.15 m), n516, n469 and n105 have been back at normal since the step on 2018-04-03. For n516, the change-point check found a step *up* on 04-03, from -0.099 to 0.004 m. The 14-day window still includes the days before the repair, so it compares the old leak against the new baseline.\n- **Night flow is down, not up:** from 118.2 to 86.0 m\u00b3/h (-32.2), with weekly means of 86.6 and then 81.9.\n  - That fall is about the same size as WO-2018-003 (p99, 3.8 m\u00b3/h) and WO-2018-004 (p75, 34.0 m\u00b3/h) added together. My guess is the p75 leak may also have been fixed. I haven't confirmed this, so please check with field ops before closing WO-2018-004.\n\n**Verdict:** No new leak and no action taken. The baseline stays as it is, and the four existing work orders are still open.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-04-15",
+   "trigger": "proactive weekly sweep",
+   "verdict": "This week is quiet, so I'm not sending a crew.\n\n- **n114 (the 14-day drift of \u22120.018 m, z \u22126.9):** this isn't a new leak. Since the p99 repair baseline was set on 2018-04-05, the most likely change is on 2018-04-13. It's only \u22120.004 m (0.007 \u2192 0.003 m), which is about 1 unit of normal day-to-day noise. That's small compared with the +0.194 m jump from the repair.\n- **Last 3 days:** no sensor moved by more than |z| 3.9.\n- **Night flow is down, not up:** it averaged 80.0 m\u00b3/h over 8\u201315 April, against a 114.1 m\u00b3/h baseline (\u221234.1). The weekly averages are steady at 80.2 and 78.3. The drop is about the size of the p75 leak estimate (34.0 m\u00b3/h). That suggests WO-2018-004 has been repaired, but the tools don't confirm it, so it's worth checking with field ops. If it's confirmed, that work order can be closed.\n\nI didn't change the baseline, so n114 will be compared against the same reference next week.\n\n**Verdict:** no new leak found, no work order issued. Watch n114 next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-04-22",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Nothing stands out this week. The biggest recent pressure change is n215 rising by 0.029 m (z 4.2), and the biggest drop is n229 falling by 0.020 m (z -3.4). Both are well under the |z| \u2248 6 alarm level. The largest 14-day drift is also n229, at only -0.009 m (z -3.4), nowhere near the -8 slow-leak level. Night flow went down, not up: the last 7 days averaged 79.1 m\u00b3/h against 98.5 m\u00b3/h over the previous 28 days, a drop of 19.4 m\u00b3/h. That points to recent repairs taking effect, not a new leak.\n\n**Verdict:** quiet week. I'm not issuing a work order or accepting the current pressures as the new baseline. The four open work orders (WO-2018-001 to 004) stay as they are, and I'll keep an eye on the small n229 dip next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-04-29",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week. Nothing crosses the action thresholds:\n- **Pressure:** The biggest drop in the last 3 days is n229 at \u22120.023 m (z \u22124.0). The biggest 14-day drift is also n229, at \u22120.012 m (z \u22124.4). Both are well below the |z| \u2248 6 alert level.\n- **Night flow:** It fell 5.0 m\u00b3/h (82.3 over the last 7 days vs 87.3 over the previous 28), so there's no sign of new water loss.\n\nn229 is the sensor to watch next week. If its slow drift keeps going and gets close to the alert level, I'll find when it started and localise it.\n\nI didn't issue any work orders or reset the baseline.\n\n**Verdict:** No action this week; watch n229.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-05-06",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Nothing here justifies sending a crew or resetting the baseline. I'm leaving it open to re-check next week.\n\n- **Night flow:** the 7-day mean is 86.1 m\u00b3/h against 80.7 for the previous 28 days, up 5.4. It has a changepoint on 2018-05-04, but that change is only 1.7 noise units.\n- **Pressure:** no sensor reached |z| 6. The biggest 3-day drop was n229 at -0.027 m (z -4.7), and its own changepoint, also 2018-05-04, is only 1.8 noise units. Compared with 04-27 to 05-03, the drops are small (n458 -0.014 m, z -2.4; n229 -0.013 m, z -2.2). Rises of similar size elsewhere (n215 +0.022 m, n740 +0.017 m, n1 +0.017 m) look more like a change in demand or how the network is being operated than a leak.\n- **Location:** the best match is p430 with a fit of only 0.541 (we need above about 0.8), so the pipe can't be pinned down. The top-5 candidates are tight (86 m) and include p610, which already has a work order open (WO-2018-002). This may be the same area, but at this fit I can't tell whether it's a new leak or that old one.\n\nI haven't acknowledged the shift, so if this is the start of a leak it stays visible against the current baseline. Next week, re-check night flow and n229, n458 and n342. If the drop deepens or the fit goes above 0.8, look again, checking against the p610 work order.\n\n**Verdict:** a weak, inconsistent change since 2018-05-04 with a poor location fit (0.54), so no work order; watch it next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-05-12",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I've issued an immediate work order (WO-2018-005) for a probable new burst on p94, a 100 mm main, which started around 10 May.\n\n**What the data shows:**\n- **Pressure drop:** Sensor n613 dropped 0.08 m on 2018-05-10. That's 13.3 times its normal day-to-day noise. Four nearby sensors also dropped against the week before: n188, n458, n163 and n342.\n- **Night flow:** Flow between 02:00 and 04:00 jumped the same day, from 82.1 to 110.8 m\u00b3/h. That's about 29.6 m\u00b3/h above baseline.\n- **Location:** The leak-matching model puts it on p94, with a fit of 0.943. Its top five pipes are p94, p85, p624, p612 and p626, all within 69 m of each other, so the location is tight. I compared against 3\u20139 May, the week just before the drop.\n\n**Why I sent a crew despite an old work order nearby:** WO-2018-002, for an earlier burst on p610, is within 500 m. That leak looks repaired: n613 rose back 0.108 m on 2018-02-11, and p610 isn't in the new top five. So this is a separate leak, not a repeat.\n\n**One thing doesn't add up:** the model sizes the leak at about 16.2 m\u00b3/h, but night flow rose about 29.6 m\u00b3/h. The work order uses the model's figure. The extra could be model error or a second loss somewhere else. Once p94 is repaired, check whether night flow falls back to about 82 m\u00b3/h. If it doesn't, something else is leaking.\n\nIssuing the work order also set today's pressures as the new baseline.\n\n**Verdict:** new burst of about 16 m\u00b3/h on p94 since 10 May; crew sent urgently (WO-2018-005).",
+   "work_orders": [
+    "WO-2018-005"
+   ]
+  },
+  {
+   "date": "2018-05-13",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I didn't issue a new work order. Everything that stands out this week is the p94 burst, which already has a crew order (WO-2018-005, issued yesterday).\n\n- **Night flow:** The last 7 days averaged 97.6 m3/h, up 15.8 from the previous 28 days. The jump happened on 2018-05-11, from 82.9 to 115.8 m3/h. That matches the step on 2018-05-10 that WO-2018-005 was raised for.\n- **Pressure:** Over 11-13 May, compared with 3-9 May, n613 fell 0.091 m (z -15.8), n188 fell 0.077 m (z -13.4), and n163 and n458 each fell 0.059 m (z -10.3). These are the same sensors around p94.\n- **Location:** Using 3-9 May as the before window and 11-13 May as the after window, p94 is still the top pipe, with fit 0.944. The top 5 pipes are all within 57 m of each other (p94, p85, p613, p626, p624). These are the same pipes listed in WO-2018-005, so this is the same leak, not a second one.\n- **Drift at n740, n215, n769, n722 and n296:** This is not a separate leak.\n  - These sensors didn't drift in 29 Apr-9 May compared with 12-25 Apr (all z between +1.3 and +1.8), and night flow only moved +6.1 m3/h then.\n  - Since 11 May the same sensors read higher than predicted (z +6 to +7). That's the far-side mirror of the p94 drop.\n  - n215's main change point is a rise of 0.046 m on 2018-05-11, not a fall. n740's change point from 4 April is too small to act on.\n- **Leak size:** The model now puts p94 at about 21.5 m3/h, up from the 16.2 in the work order. The pressure drops are also bigger than the ones the order quoted (n613 at -0.091 m now, -0.067 m then). The leak may be growing.\n\nI didn't acknowledge anything new, because the shift is already covered by WO-2018-005. Next step: tell whoever is handling WO-2018-005 that the size estimate has gone from 16.2 to about 21.5 m3/h so they keep it at immediate priority. Next week I'll check that night flow and the p94 sensors recover once it's repaired.\n\nVerdict: the only issue is the p94 burst, already ordered under WO-2018-005 and possibly growing, so no new order.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-05-16",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't issue a new work order. The alarm looks like the leak already covered by WO-2018-005 (p94, started 2018-05-10), not a second leak, but that work order has the location and size slightly wrong.\n\n**Why it looks like the same leak:**\n- **Same sensors:** n613 is down about 0.087 m (z -17.5), followed by n188, n163, n458 and n342. These are the sensors cited in WO-2018-005.\n- **Same start date:** n613's pressure stepped down on 2018-05-11, the same day night flow jumped from 84.8 to 113.0 m3/h. That's the WO-005 event.\n- **No new water loss:** night flow has stayed flat since WO-005 was issued (109.0 vs 106.7 m3/h, +2.3). The drop has kept deepening even so, which I can't fully explain from the data. My best guess is that WO-005 was based on only the first day or two of the leak.\n- **One leak explains the whole event:** treating everything from 05-10 onwards as a single leak (comparing 05-03..05-09 with 05-12..05-16) points to p143 (160 mm, n197\u2013n199). The match is very good (fit 0.986), the leak comes out at about 29 m3/h, and the top 5 pipes are within 114 m of each other. The other four are p627, p629, p626 and p635.\n\n**Where WO-005 is wrong:**\n- **Size:** the leak is about 29 m3/h, not the 16.2 m3/h on the work order. 29 matches the +28 m3/h night-flow jump.\n- **Location:** WO-005 points at p94, which isn't in the new top 5. The new cluster centres on p143, which is 180 m from n188, and it includes p626 from WO-005's list.\n\n**What I did:** I accepted the current pressures as the new baseline, so the alarm won't keep firing on this leak. That also means a second leak growing in the same area could be harder to spot from pressure alone, so night flow is the main thing to watch.\n\n**What needs doing:**\n- Tell the WO-005 crew lead to widen the survey to p143, p627, p629 and p635 and expect about 29 m3/h.\n- Watch night flow. Another rise, or no step up in pressure at n613/n188 after the repair, would point to a separate leak.\n\nVerdict: one leak at about 29 m3/h, already under WO-2018-005; no new crew sent, but that crew should search around p143.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-05-20",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "**Verdict: no crew sent and the shift is not acknowledged.** Something changed on 2018-05-18, but it looks like water being rerouted through the network, not a new leak. I'll watch it next week and ask operations to confirm the cause.\n\n**What tripped the alarm**\n- On 2018-05-18 a group of about 14 sensors dropped by up to 0.13 m: n516 \u22120.126 m (z \u221221.8), n549 and n506 \u22120.119, n114 and n332 \u22120.099, plus the n613, n188 and n458 group.\n- On the same day a second group of about 14 sensors rose by a similar amount: n740 +0.125 m (z +21.7), n769 +0.122, n215 +0.130, n288 +0.115. The change-point tool puts n740's step on 2018-05-18 as well (+0.157 m).\n\n**Why I don't think it's a leak**\n1. **Pressure went up as well as down.** A leak only pulls pressure down near it. Half the network rising by as much as the other half fell points to a valve, boundary or operating change.\n2. **Night flow barely moved.** The leak-location tool's best match is p87 (fit 0.937, top 5 within 83 m), but it sizes that leak at about 50 m3/h. Night flow only rose 4.9 m3/h (150.6 vs 145.7, 05-18 to 05-20 vs the 5 days before). For comparison, the 34 m3/h burst under WO-2018-004 raised night flow by about 35 m3/h. A leak of 50 m3/h can't hide like that.\n3. **The two inlets changed their share at the same moment.** From the morning of 05-18, inlet p235 runs about 25\u201330 m3/h above inlet p227, up from about 10\u201312 before. The tank kept its normal 2.4\u20133.9 m daily cycle.\n4. **p87 would be a repeat visit.** It is within 500 m of WO-2018-002, and the dropping group includes the sensors already explained by the open WO-2018-005 leak at p94.\n\n**Why I didn't accept it as the new normal**\nI can't confirm the change is harmless until we know what caused it. If I accepted it now, it would reset the comparison point and could hide a small leak inside the 4.9 m3/h rise. Night flow has also been about 41 m3/h above its earlier level since 05-11, which is still the open WO-2018-005 (p94) leak.\n\n**Next steps**\n- Operations should check for any valve, inlet setpoint or pressure-reducing valve change on 2018-05-18, especially anything affecting inlet p235.\n- If they confirm one, acknowledge the shift with that reason.\n- If they don't, re-check night flow and run the leak location again next week, comparing against 05-13 to 05-17.\n\nVerdict: the 05-18 pressure step looks like an operating change (rises match drops, inlet split changed, night flow up only 4.9 m3/h), not a leak; no crew sent, operations to confirm the cause.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-05-23",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I've issued work order **WO-2018-006**, marked immediate, for a likely burst on pipe p122, a 150 mm main between n148 and n151.\n\n**Why I think it's a new leak:**\n- **Pressure drop:** sensor n506 dropped 0.167 m on 19 May. Comparing 19\u201323 May with 13\u201317 May, a group of nearby sensors all fell together: n506 \u22120.177 m (z \u221239.6), n516 \u22120.173, n549 \u22120.162, n332 \u22120.147, n114 \u22120.142.\n- **Night flow:** it jumped on 18 May, from about 91.8 to 149.9 m\u00b3/h. Over 19\u201323 May it averaged 153.0 m\u00b3/h, 40.6 above the previous 7 days.\n- **Location:** p122 is the best match (fit 0.979). The top five pipes are within 78 m of each other (p122, p121, p553, p114, p549), so the location is tight. p122 is about 123 m from sensor n332.\n\n**Why this isn't a repeat order:** WO-2018-003 (pipe p99) is within 500 m, but that leak looks repaired: sensor n114 rose back up 0.125 m on 3 April. p99 isn't in the new top five either. This is a sudden jump on 18\u201319 May, not a small leak slowly getting worse.\n\n**How big it is:** the model puts it at about 65 m\u00b3/h. The night-flow rise is smaller, about 41\u201358 m\u00b3/h depending on the comparison, so it's probably somewhere in the 40\u201365 m\u00b3/h range. Even at the low end it's the biggest leak this year, so it needs urgent attention. Sensors on the opposite side of the network (n288, n769, n752 and others) rose by about 0.15 m. That's most likely flow being redistributed around the burst, not a separate event, but it's worth a look.\n\n**Verdict:** likely burst of roughly 40\u201365 m\u00b3/h on p122 starting 18\u201319 May; crew sent immediately to survey p122 and the neighbouring pipes p121, p553, p114 and p549.",
+   "work_orders": [
+    "WO-2018-006"
+   ]
+  },
+  {
+   "date": "2018-05-27",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not sending a crew this week. The big jump in night flow is the p122 burst we already have a work order for (WO-2018-006), and nothing new is clear enough to justify a dig.\n\n**What stood out**\n- **Night flow is up 59.3 m\u00b3/h:** 157.8 m\u00b3/h over the last 7 days against 98.5 over the previous 28. It stepped up on 2018-05-18, from 96.9 to 155.6 m\u00b3/h. That matches the p122 burst: WO-2018-006 was issued 2018-05-23 with a suspected start of 05-19 and an estimated 65 m\u00b3/h.\n- **14-day pressure drops are large (n288 z -17.3, n752 -16.6 and others):** n288's step is also dated 2018-05-19. These drops are measured against the older baseline, so they most likely come from the p122 burst too.\n\n**What has changed since WO-2018-006 (05-24 to 05-27, compared with 05-19 to 05-23)**\n- **Night flow:** up 5.7 m\u00b3/h (164.3 against 158.6). That's small.\n- **Pressure drops:** n458, n342, n163, n613 and n188 dropped slightly, -0.019 to -0.026 m, with z no stronger than -5.3. That's under the alarm level of about 6. n458's step is dated 05-18, the same day as the p122 burst, so it isn't a new event.\n- **Pressure rises:** n215 rose +0.041 m (z 7.0) and n740 +0.035 m (z 6.9). I can't explain these yet. Rises usually mean a repair or a valve change, not a leak.\n- **Location check:** the best match is p124 with a fit of 0.676, below the 0.8 needed to trust it. It's a rough size of 6.7 m\u00b3/h, and the top five candidates are within 110 m of each other. p124 is about 154 m from sensor n332 and within 500 m of the WO-2018-006 area, so this is most likely the p122 burst still settling or growing slightly, not a separate leak.\n\n**Actions**\n- No work order, because the location fit is weak and the night-flow rise is small.\n- I deliberately left the pressure baseline as it is. Accepting the current state as normal would hide a small new leak near p122/p124 if it's slowly developing.\n- Next week, check whether the p122 repair has happened (night flow should fall about 60 m\u00b3/h and nearby sensors should step back up). Also re-check whether a pocket near p124 keeps sinking and whether the n215/n740 rises last.\n\nVerdict: no new crew. The night-flow rise is the p122 leak already under WO-2018-006, and a weak possible pocket near p124 (fit 0.676, about 6.7 m\u00b3/h) is on the watch list for next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-01",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't send a crew. The alarm was caused by a repair on 2018-05-30, not a new leak, so I accepted the current pressures as the new baseline.\n\n**Why it's a repair:**\n- **Night flow fell:** the change-point for the night-flow series is 2018-05-30. The average over the last three nights was 115.5 m\u00b3/h, against 147.6 m\u00b3/h the week before (\u221232.1 m\u00b3/h).\n- **Pressure came back up on the same day:** n613 rose 0.235 m and n188 rose 0.208 m. That's the opposite of what a leak does, and those two sensors caused the alarm (z +40.8 and +34.7).\n- **The drops don't hold together as a leak:** n288, n752, n726, n769 and n722 each fell about 0.1 m on the same date. When I matched that change against simulated leaks, the best fit was only 0.43, far below the 0.8 needed for a confident location. Most likely the other sensors' predictions shifted after the repair, rather than water escaping near them.\n\n**Not confirmed:** the data doesn't show which work order this repair closed. Please check field records and close the right one (possibly WO-2018-006 on p122, or an older one).\n\n**To watch next week:**\n- Night flow is still about 18 m\u00b3/h above where it was before 2018-05-18 (115.5 vs 96.9 m\u00b3/h). WO-2018-006 (estimated 65 m\u00b3/h) may be only partly fixed, or another open work order may still be leaking.\n- There's a slow 14-day pressure drift at n752, n288, n726, n229 and n644 (z about \u22126 to \u22126.8). That's close to the \u22128 level where I'd act, but not past it.\n\n**Verdict:** a repair on 2018-05-30 caused the alarm, not a new leak. I set a new baseline, issued no work order, and will watch the leftover night flow and the slow drift.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-03",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I've issued work order **WO-2018-007** for pipe **p171** (100 mm, 49 m long, between junctions n271 and n274). I rated it medium confidence and this-week urgency. It looks like a new leak of about 26 m\u00b3/h that started around 1 June.\n\n**What I found**\n- **Pressure drop:** Sensor n296 stepped down by 0.256 m on 2018-06-01. Compared with the two days after the 30 May repair, it is 0.173 m low, about 30 times normal day-to-day noise. Nearby sensors n722 (z -18.2), n726 and n752 also dropped.\n- **Location:** The leak-matching tool puts it at p171 with a 0.98 fit (share of the change explained) and a model size of about 26.1 m\u00b3/h. A second run on different dates gave the same area, p172/p171, again with a 0.98 fit. The five candidate pipes are spread over 317\u2013373 m, a bit wider than the ~300 m I'd call tight. That's why the crew should start at p171 and p172 and then check p803, p804 and p186.\n- **Night flow:** It was 108.7 m\u00b3/h on 31 May (just after the repair) and averaged 134.9 m\u00b3/h over 1\u20133 June. That rise of about 26 m\u00b3/h matches the model's estimate. But night flow is noisy from day to day, and baselines of a week or more still include nights from before the repair. So this is supporting evidence, not proof.\n- **No duplicate:** There are no open work orders within 500 m of p171.\n\n**Why medium, not high, confidence**\n- The candidate pipes are spread slightly wider than ideal.\n- Pressure rose at the same time around the p122 repair area (n506, n516, n114). That could be that area still recovering after the repair. A localisation using only 1 June fit poorly (0.674) and pointed into that area, so that day is muddied by the recovery. The other two runs are consistent.\n\n**Other items**\n- The 14-day drops at n613, n188, n163, n458 and n342 are in the p94/p610 area, which open order WO-2018-005 already covers. I didn't open a second order there.\n- Issuing the order reset the pressure baseline to today. Next week, check whether the p122-area rise has levelled off and whether night flow stays around 130 m\u00b3/h.\n\n**Verdict:** New leak of about 26 m\u00b3/h near p171/p172, crew sent this week (WO-2018-007).",
+   "work_orders": [
+    "WO-2018-007"
+   ]
+  },
+  {
+   "date": "2018-06-04",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a new crew. The alarm comes from a leak we've already reported, and the one new signal from today is too weak to act on.\n\n**1. The alarm (sensor n296) is the leak already covered by WO-2018-007.**\n- The system overview shows n296 at -0.109 m over the last 3 days (z -18.9), with nearby sensors n722, n726, n752 and n288 also down.\n- Pressure at n296 stepped down by 0.288 m on 2018-06-02. That's the same step WO-2018-007 cites at 2018-06-01, and it's the leak on pipe p171 that the work order sent crews to yesterday (2018-06-03, about 26.1 m3/h).\n- Issuing another order would send a second crew to the same leak.\n\n**2. The 14-day drift near sensors n613, n188 and n163 is also covered.**\n- n613 has dropped 0.157 m over 14 days (z -58.7). Its pressure stepped down by 0.149 m on 2018-05-12.\n- That's the same area as the leak on pipe p94 (WO-2018-005, issued 2018-05-12), which is still open and still drifting.\n\n**3. One new day of change on 2018-06-04 isn't enough to act on.**\n- Compared with 06-02 to 06-03, sensors n215 (-0.100 m, z -8.5), n740 (z -7.7) and n769 (z -6.6) dropped on 06-04.\n- The leak location check fits poorly: 0.555, against the 0.8 I need before sending a crew. The best match is pipe p850, with p849, p851, p852 and p188 close behind.\n- Sensors n516, n506, n549 and n114 rose at the same time (by up to +0.074 m). They're near pipe p122 (WO-2018-006), so a repair there may be shifting pressures, which would also explain the poor fit.\n- Night flow for 06-02 to 06-04 averaged 123.4 m3/h, against 99.3 m3/h for the 3 days before. Those 3 days include a repair on 05-30, so the comparison doesn't help.\n\nI haven't accepted the 06-04 change as the new normal, so if it's a real leak it will still show up next time. Next review, I'll re-run the location check with 2\u20133 days of data after the change. If sensor n215 is still low and the fit is above 0.8, I'll issue an order.\n\n**Verdict:** No new work order. The n296 alarm is WO-2018-007's leak (pipe p171). Watch the possible new drop near sensors n215, n740 and n769 at the next review.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-07",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a crew today. The alarm is real, but it shows two overlapping changes, mostly from leaks we already know about. The evidence doesn't hold together well enough for a new work order.\n\n**What changed**\n1. **The p122 burst (WO-2018-006) appears to have been repaired around 3 June.** Sensors near p122 jumped up on that date: n506 by +0.215 m and n516 by +0.224 m. Compared with 2\u20133 June, n516, n506, n549, n114 and n332 are all up 0.05\u20130.07 m (z +10 to +14.5).\n   - Night flow fell at the same time: the best change date is 3 June (147.1 \u2192 102.0 m\u00b3/h). Last week averaged 102.7 m\u00b3/h, against 129.7 the week before.\n   - A new leak would push night flow up, so this pattern is a repair, not a leak.\n2. **There is a pressure drop in the n296/n740 area.**\n   - n296 dropped on 2 June (\u22120.371 m). That fits the p171 leak already covered by WO-2018-007 (issued 3 June, about 26 m\u00b3/h).\n   - n740 dropped later, on 3 June (\u22120.196 m). Other sensors there have kept falling since 2\u20133 June: n215 \u22120.096 m, n740 \u22120.074, n769 \u22120.065, n288 \u22120.056 (z \u221211 to \u221216).\n   - This could be the p171 leak still settling, or a second small leak hidden by the p122 repair.\n\n**Why no work order**\n- **Locating it with 27 May\u20131 June as the \"before\" window put p69 top (fit 0.858, about 65.6 m\u00b3/h).** But that window still contains the p122 burst, which also ran at about 65 m\u00b3/h. So the result is mostly the repair seen in reverse. The top 5 also spread over 325 m, and p69 is within 500 m of WO-2018-007.\n- **Locating it with the cleaner 2\u20133 June \"before\" window gave a poor fit: 0.566** (best match p850, top-5 spread 127 m). That's well below the 0.8 we need.\n- **Night flow is falling, not rising.** At 102.7 m\u00b3/h there's little room left for a sizeable new leak on top of p171.\n\n**What I did and didn't do**\n- I didn't reset the pressure baseline. Resetting it would make the n740/n215/n769 drop look normal and hide it from future checks.\n- I recommend confirming with field records that p122 was repaired on about 3 June. If it was, the rise there can be accepted as normal next week.\n- Next review: re-check n740, n215 and n769 with 4 June onwards as the \"before\" window. If the drop keeps growing and the leak can be located with fit above 0.8 away from p171, send a crew.\n\n**Verdict:** No new work order. The alarm comes from the p122 repair overlapping the known p171 leak; I'm watching the n740/n215 drop next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-10",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I found no new leak. The alarm comes from two events we already know about, so I accepted the current pressures as the new baseline and sent no crew.\n\n- **n296 drop (z -24.4, with n722, n726, n752 and n288):** this is the leak WO-2018-007 already covers (p171, about 26 m\u00b3/h). The pressure step is dated 2018-06-02, matching that work order. The baseline was reset on 06-03, but the 3-day window still reaches back across that step. After 06-03 there's no new step: the largest one (06-05) is only -0.027 m, about 1.4 times normal noise. n296 is still around 0.2 m low, so **the p171 leak doesn't look repaired yet**. Please chase WO-2018-007 rather than issuing a new order.\n- **n506, n516 and n114 rising (z up to +21.6):** this looks like the p122 burst (WO-2018-006) being repaired. n506 stepped up on 2018-06-03.\n- **Night flow (water entering the network at 2-4am) has fallen, not risen.** It stepped down from 153.9 to 114.2 m\u00b3/h on 05-30, and the last 7 days average 107.3 m\u00b3/h against 131.9 the week before. That fits the large p122 leak being fixed while the smaller p171 leak continues.\n- **Wider pressure dips (n215, n740, n769, around -0.03 to -0.08 m):** these only show up when compared with 06-02 to 06-03, while the repair was still in progress, so they're probably side effects of the repair rather than a leak. To check, I compared the settled days (06-04 to 06-05 against 06-07 to 06-10). The best match explained only 0.225 of the change, well below the 0.8 needed to locate a leak.\n\n**Verdict:** No new work order. The alarm is the known p171 leak plus the p122 repair, and the baseline has been reset; follow up WO-2018-007 because n296 is still low.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a crew. The alarm is the leak on pipe p171 (work order WO-2018-007) being repaired, not a new leak, so I've accepted the current pressures as the new baseline.\n\n- **Which sensors moved:** n296, n722 and n726 jumped up (z +33.4, +18.5, +14.0). Their recent level shifted on 2018-06-12 (n296 +0.185 m). The rises of +0.193, +0.107 and +0.081 m almost exactly reverse the drops of -0.173, -0.105 and -0.082 m that led to WO-2018-007 on 1 June.\n- **Night flow:** it went down, not up. The 7-day average is 99.0 m3/h against 130.9 m3/h for the 28 days before. Since 11 June it has averaged 88.1 m3/h, 10.8 below the week before. That's the pattern of a repair; a leak would push it up.\n- **The other sensors:** n495, n215, n506, n332 and n105 drifted down slightly (-0.06 to -0.09 m). I checked them with localise_leak (6\u201311 June vs 12\u201314 June), but nothing matched well. The best fit was 0.577 on pipe p228, well below the ~0.8 I'd want before sending a crew. It looks like a knock-on effect of n296 recovering rather than a real leak. The 14-day drift on n506, n332, n114, n516 and n105 is the same group of sensors.\n\nOne thing to watch: those sensors sit around the area of WO-2018-006 (pipe p122). I'm fairly confident the small drift is just the knock-on effect, but if it keeps going down at next week's review, I'll re-check it with a clean before window.\n\n**Verdict:** The alarm is explained by the p171 repair. Baseline updated, no work order issued.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-17",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I accepted the current pressures as the new normal; I did not issue a work order.\n\n- **Which sensor and which direction:** The alarm sensor is n296. Its pressure rose by 0.049 m (z 9.8) compared with the 2018-06-14 baseline, which was set after the WO-2018-007 repair on pipe p171. Nearby sensors n722, n740 and n726 also rose. Rising pressure there means the area is still recovering after the repair, not losing water.\n- **Timing:** The changepoint check puts n296's drop on 2018-06-02, the day before WO-2018-007 was issued. So that drop was the p171 leak itself, not something new. The big 14-day drops in the briefing (n296 z \u221235.5, n722 z \u221219.3) still include that leak.\n- **Night flow:** It fell by 34.9 m\u00b3/h, to 94.9 against a 129.9 baseline. That's what you'd expect after a repair, and it rules out a new leak.\n- **Drops:** The few sensors that fell did so only slightly (at most \u22120.016 m, |z| \u2264 3.1). They're spread across the network rather than grouped around one spot, and all are well under the alarm level.\n\nFuture comparisons will use today's pressures as the baseline, so this alarm should stop. If a slow leak starts, it will show against a clean baseline.\n\n**Verdict:** No crew needed: the alarm is n296 recovering after the p171 repair, and night flow is down by about 35 m\u00b3/h.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-06-24",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Nothing new needs a crew this week. The one alarm in the overview turns out to be an effect of when the baseline was set, not a new leak.\n\n- **Why n296 looked alarming:** the overview shows it drifting down by 0.03 m over 14 days (z \u221211.3), along with its neighbours n722 and n740. The latest step in n296 was on 2018-06-02, a drop of 0.248 m. That is the p171 leak we already sent a crew to (WO-2018-007, issued 2018-06-03). The 14-day window runs back to before the 2018-06-17 baseline, while these sensors were still recovering from that repair. So it compares today with older, lower readings and looks like a drop when it isn't.\n- **Since the 2018-06-17 baseline:** no sensor has moved much. The biggest drops are n215 (\u22120.017 m, z \u22123.9) and n740 (z \u22123.3), both well under the level of about 6 that would worry me. The last 3 days are quiet too (largest |z| is 1.7).\n- **Night flow:** it fell by about 20 m\u00b3/h around 2018-06-10, which fits the repair. The overview has the last 7 days at 86.6 m\u00b3/h against 122.4 m\u00b3/h for the previous 28. One weekly average came in higher, 97.9 against 87.5 the week before. But the tools give two different figures for the latest week (86.6 and 97.9), and the rise is still within the night-to-night noise, so I'm not treating it as a leak yet.\n\nI didn't acknowledge anything, so the current baseline stays in place and any slow drift will still show up.\n\n**Next week:** watch night flow, plus n215 and n740 in the same area. If night flow keeps rising and those two keep dropping, find when it started and localise it.\n\nVerdict: quiet week. The n296 drift is left over from the p171 repair; no work order issued, watching n215/n740 and night flow.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-01",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week, so no action is needed. Night flow went down, not up: 89.2 m\u00b3/h over the last 7 days against 104.6 m\u00b3/h over the previous 28. The biggest 3-day pressure drop is small (n516, z \u22120.8). The largest 14-day drift is n215 at z \u22125.0 (\u22120.016 m), which is inside the \u22128 threshold. I'll check n215 again next week in case the slow drift continues.\n\n**Verdict:** No leak signal. No work order and no baseline change this week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-08",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I've issued work order WO-2018-008 for pipe p312 (medium confidence, this week). Three nearby pressure sensors dropped together and the location fits well, but night flow doesn't clearly confirm a leak.\n\n**What triggered it:** sensor n1 dropped 0.05 m on 2018-07-04, which is the alarm. Comparing 07-05 to 07-08 with the six days before (06-28 to 07-03), three sensors moved together:\n- n1: \u22120.06 m (z \u221210.4)\n- n31: \u22120.045 m (z \u22126.1)\n- n4: \u22120.045 m (z \u22124.2)\n\nThe other 30 sensors stayed flat.\n\n**Location:** the pressure change best matches a leak on p312, a 38 m, 100 mm pipe between n34 and n385. The match is good (fit 0.856), and the top five candidate pipes all lie within 209 m of each other. There are no open work orders within 500 m, so this isn't a known leak, and nothing has been repaired nearby that could skew the location.\n\n**What doesn't fit:**\n- **Night flow is mixed.** It rose 11.5 m\u00b3/h on 2018-07-05, but that's weak against normal noise. The last 7 days' average (91.7 m\u00b3/h) is actually lower than the previous 28 days.\n- **The pump schedule changed at the same time.** Since 07-04, PUMP_1 has been running in the early morning when it used to be off. That could be the system making up for water lost to a leak, or a deliberate operating change that explains some of the pressure drop.\n- **The leak size is uncertain.** The 34.5 m\u00b3/h on the work order is the model's estimate for p312 only. Estimates for the nearby candidate pipes ranged from 171 to 645 m\u00b3/h.\n\nI chose \"this week\" rather than \"immediate\" for that reason. I asked the crew to survey p312 and the neighbouring pipes p240, p239, p316 and p317, starting with acoustic checks. Issuing the order also set today's pressures as the new baseline. Before the crew digs, it's worth asking operations whether they changed the pump schedule on 07-04. If they did, the order may be a false alarm.\n\n**Verdict:** a new leak near p312 since about 2018-07-04 is likely but not confirmed; crew sent this week.",
+   "work_orders": [
+    "WO-2018-008"
+   ]
+  },
+  {
+   "date": "2018-07-11",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a crew today. The alarm is real, but the pressure pattern doesn't match a single new leak and can't be pinned to a pipe.\n\n**What tripped the alarm:** pressure *rose* at n429 (+0.044 m, z 7.7) and n410 (+0.049 m, z 7.4), and n54 went up too (+0.046 m). The rise started on 9 July (changepoints for n429 and n410). A rise is what we see after a repair or valve change, not what a leak does.\n\n**What I found:**\n- **Pressure drops:** since 9 July, compared with 5\u20138 July, n31 fell 0.048 m (z -5.7) and n4 fell 0.055 m (z -4.4). Both sensors are already covered by WO-2018-008 on p312, which was issued on 8 July. n31 is 97 m from p312.\n- **Location:** I compared 9\u201311 July with 5\u20138 July to look for a new leak site. Nothing fits well: the best pipe, p17, explains only 0.39 of the change (I'd want above 0.8), and the top 5 pipes are spread over 295 m. The mix of rises and drops points to a change in how the network is running (valve, pump or tank), not one new break.\n- **Raw pressure:** n54, n410 and n429 move together, and their high points late on 10 July were higher than usual (about 38.2 m at n54). I see no step down at those sensors. That also looks like an operating change, but I didn't check tank level or valve logs to confirm it.\n- **Night flow:** 90.3 m\u00b3/h on 9\u201311 July, against 85.0 over the 4 days before (+5.3). That's small and consistent with the p312 leak still running. Over the last 7 days it was 96.3 against 83.5 over the 14 days before, a rise that began around the time of the 4 July leak.\n- **Slow drift at n215, n740 and n495:** these show a 14-day drift of about -0.02 m (z down to -6.4), above the usual alert threshold. But comparing 1\u201311 July with 14\u201324 June, all three are flat (z about -0.1 to 0.1), so I'm not treating it as a new leak yet.\n\n**Why I didn't accept the new pressures as normal:** if I did, the extra drop at n31 and n4 would become the new baseline. It may mean the p312 leak is growing, and it shouldn't be hidden while WO-2018-008 is still open.\n\n**Next steps:**\n- Ask operations whether valves, pumps or tank settings changed on 9 July.\n- Keep watching n31 and n4. If they keep falling after the p312 repair, re-localise.\n- Keep watching the n215/n740/n495 drift for another week.\n\n**Verdict:** No new work order. The rise at n410, n429 and n54 looks like an operating change, the location fit is poor (0.39), and the n31/n4 drop is the leak WO-2018-008 already covers. Leaving the alarm open and watching it.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-15",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week. No work order this time, and I'm leaving the baseline as it is.\n\n- **Night flow:** The 5.3 m3/h rise in the overview doesn't hold up. Measured against the 7 days before the window, the past week is only 2.1 m3/h higher (95.0 vs 92.9). The latest weekly mean has already dropped back to 92.9. The only real step since 1 June is a fall of about 25.8 m3/h on 2018-06-10, which looks like a repair.\n- **Pressure, last 3 days:** All shifts are small (|z| \u2264 1.5).\n- **Pressure, 14-day drift:** n215 has the biggest drop (-0.018 m, z -5.7), with n740 (z -4.9) and n495 (z -4.3) next. None passes the alert threshold. The change-point check puts n215's main step on 2018-06-12, which is well before this period, and it's weak (-2.9 noise units). With no matching rise in night flow, there's not enough here to send a crew.\n- **Baseline left alone:** If I accepted the current state as the new normal, it would hide a slow leak around n215/n740/n495 if one is starting. Next week, if those three keep drifting or night flow climbs, I'll date the change and localise it against a clean before window.\n\nVerdict: no new leak this week. Keep watching n215, n740 and n495.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-18",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a new crew. Today's pressure drop most likely comes from the open WO-2018-008 leak at p312, or from something in normal operations, rather than a new leak.\n\n**What I found**\n- **Alarm sensors:** n1 dropped 0.060 m (z \u22129.1), and n4 and n31 dropped 0.061 m and 0.042 m (both z \u22124.9). The drop started on **2018-07-16**. At the same time n410, n429 and n54 rose by 0.023 to 0.026 m. A leak usually pulls pressure down across a whole area, so this up-and-down pattern looks more like a valve or operating change. The step on n1 is also small against its normal noise (\u22121.1).\n- **Night flow:** no rise since 07-16. It averaged 92.4 m\u00b3/h over the last 3 days against 92.9 m\u00b3/h the week before (\u22120.5). No new water is escaping.\n- **Where the drop points:** comparing 07-16 to 07-18 against 07-09 to 07-15, the best match is **p312**, with a fit of **0.781**. That's below the 0.8 I'd need before sending a crew. The top five candidates are within 209 m of each other, but four of them would need leaks of 200 to 750 m\u00b3/h to explain the change, which isn't believable.\n- **Existing work order:** p312 already has WO-2018-008, issued 07-08 for about 34.5 m\u00b3/h. n31 is 97 m from it. Night flow went from about 80.6 to 96.5 m\u00b3/h on 07-05 and still hasn't come back down. So that leak probably hasn't been fixed yet, and it may be getting worse.\n\n**What I did**\n- I didn't issue a work order. The fit is too low, night flow hasn't risen, and the only clear candidate already has an open order.\n- I also didn't accept the new pressures as normal. That would hide any growth at p312 from future comparisons.\n\n**Recommended follow-up**\n- Ask operations whether any valves or pumps changed around 07-16 near n410 and n429.\n- Tell the WO-2018-008 crew to treat p312 as a priority. Night flow suggests the leak is still running and may have grown past the 34.5 m\u00b3/h estimate.\n- Check n1, n4 and n31 again next week.\n\n**Verdict:** No new work order. The alarm is most likely the existing p312 leak (WO-2018-008) or an operating change; chase the p312 repair and keep watching.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-21",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a second crew. This alarm looks like the p312 leak from open work order WO-2018-008 getting bigger, not a new leak.\n\n**What I found**\n- **Which sensors:** pressure dropped at n1 (z \u221211.9), n31 (z \u22129.4) and n4 (z \u22127.2) over the last 3 days. These are the same three sensors behind WO-2018-008.\n- **When it started:** n1 and n31 both stepped down on 2018-07-16 (n1 by \u22120.082 m, n31 by \u22120.071 m). That's a second step on top of the 07-04 drop already covered by WO-2018-008.\n- **Night flow:** it rose 13.2 m\u00b3/h for 07-16 to 07-21 compared with the 14 days before (104.1 vs 90.9 m\u00b3/h). The change-point search puts a step of +22.8 m\u00b3/h on 2018-07-19.\n- **Location:** I compared 07-17 to 07-21 against 07-10 to 07-15, which is after the WO-2018-008 baseline was set. The top match is p312 (fit 0.945, model estimate about 53 m\u00b3/h). The next four are p240, p239, p316 and p317, all within 209 m. These are exactly the pipe and neighbours already in WO-2018-008.\n- **Repair check:** there's no upward pressure step since 07-08, so nothing suggests the p312 leak has been fixed. p312 is a 100 mm main, 97 m from n31.\n\n**One thing that doesn't fit:** n54, n429 and n410 have risen (z +9.1, +9.0, +7.9). When WO-2018-008 was issued, the other sensors were flat. n54 is only 174 m from p312, so a rise there is unusual for a leak. The location fit is still good, so I don't think this changes where the crew should dig. But if the leak is fixed and these rises stay, it's worth checking for a valve change.\n\n**What I did:** I didn't issue a duplicate order. I also didn't accept the new readings as the new normal, so the alarm stays live until the repair shows up as a pressure recovery at n1, n31 and n4.\n\n**What I recommend:** a supervisor should raise WO-2018-008 from \"this week\" to immediate. There's no tool for me to update an existing order. The leak has grown (night flow +13 to +23 m\u00b3/h since 07-16), and it was already estimated at 34.5 m\u00b3/h on 07-08.\n\nVerdict: the p312 leak under open WO-2018-008 has grown in a second step from 2018-07-16; no new order, alarm left live, escalate the existing order to immediate.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-22",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not issuing a new work order this week. The pressure drop matches the leak we already sent a crew to under WO-2018-008 on pipe p312, and that order is still open.\n\n**What stood out**\n- **Pressure drift:** over 14 days, pressure fell at n31 (\u22120.041 m, z \u221210.3), n1 (\u22120.030 m, z \u22129.7) and n4 (\u22120.049 m, z \u22128.6). Those are the same three sensors behind WO-2018-008. Nothing in the last 3 days goes beyond |z| 3.7.\n- **Night flow:** the 02:00\u201304:00 inflow averaged 102.4 m\u00b3/h last week against 90.9 m\u00b3/h before, a rise of 11.5 m\u00b3/h. The best change date is 2018-07-20 (93.1 \u2192 115.1 m\u00b3/h), but that step is only 1.8 noise units, so it's weak.\n\n**Same leak, not a new one**\n- **When it started:** the most likely change date for both n31 and n1 is 2018-07-16, but each step is only about 1 noise unit. The raw readings show a drop at all three sensors around 07-19 that mostly recovered by 07-21. That looks more like a short event than a new step.\n- **Where:** comparing 07-09..07-15 with 07-16..07-22, the best match is p312 (fit 0.895, top-5 within 209 m). That's the same pipe and the same neighbours (p240, p239, p316, p317) as WO-2018-008.\n- **No repair yet:** network_context shows WO-2018-008 as the only open order within 500 m of p312. There's no rise back up at n31, n1 or n4, so there's no sign it has been fixed. The model puts the leak at about 39 m\u00b3/h, up from 34.5 m\u00b3/h in the work order. It may be slowly growing, but that's a rough model figure.\n- **Most recent days:** 07-20..07-22 compared with 07-09..07-15 shows no meaningful new drop (largest is n1 at \u22120.024 m, z \u22123.6).\n\n**What I did**\n- I didn't send a second crew, because it's the same leak.\n- I didn't reset the baseline either. Leaving it in place means a repair will show as pressure coming back up, and any further growth will stay visible.\n- Please chase the crew on WO-2018-008. It was marked \"this week\" on 07-08 and is still unrepaired two weeks later. Night flow and the model both suggest it may be getting bigger.\n\nVerdict: no new work order; the p312 leak from WO-2018-008 is still open, may be growing, and needs chasing with the field crew.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-07-29",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not issuing a new work order. The pressure drop points to the same spot as open work order WO-2018-008 (pipe p312, issued 8 July), and that leak shows no sign of being repaired. A second order would send a crew to the same hole twice.\n\n**What I found**\n- **Which sensors moved:** pressure fell at n1 (\u22120.086 m, z \u221212.9), n31 (z \u22129.0) and n4 (z \u22128.3), while n54, n429 and n410 rose. These are the same sensors WO-2018-008 cited.\n- **When it started:** the earlier change for n1 and n4 was a drop of about \u22120.05 m on 16 July. A second, sharper drop came on 26\u201327 July. On the last three days compared with 20\u201325 July, n1 is down \u22120.061 m (z \u22129.2), n31 \u22120.039 m and n4 \u22120.049 m; every other sensor moved little (z between \u22121.7 and +5.6).\n- **Night flow:** it jumped on 27 July, from 96.8 to 119.0 m\u00b3/h. The 26\u201329 July average is 113.6 m\u00b3/h against 91.8 m\u00b3/h the week before, a rise of 21.7 m\u00b3/h. Night flow has been above its 87.1 m\u00b3/h baseline since 16 July.\n- **Location:** with a before window of 20\u201325 July and an after window of 27\u201329 July, the best match is **p312**, about 39 m\u00b3/h, with a fit of 0.745. That is below the 0.8 confidence bar, though the top five candidates sit within 209 m of each other. They are the same pipes listed in WO-2018-008 (p240, p239, p316, p317).\n- **Repair status:** pressure hasn't stepped back up since WO-2018-008 was issued, so there's no sign the leak was fixed. The 8 July baseline was set when the order was issued, not after a repair.\n\n**What it means:** the p312 leak is most likely still running and has grown. The model's size estimate went from 34.5 to about 39 m\u00b3/h, and night flow is rising. The fit is a little weak, so I can't rule out a second, new leak in the same area, but the evidence doesn't support a separate order.\n\n**What I did:** I did not acknowledge this shift, so the alarm stays live and any further growth will show up against the current baseline. I issued no duplicate order.\n\n**What I recommend:** dispatch should raise WO-2018-008 to **immediate** and check whether a crew has visited p312 and the pipes near it (p240, p239, p316, p317). If they find nothing, or fix it and the pressure drop doesn't recover, re-run the location with a clean window after the repair.\n\n**Verdict:** this looks like the still-unrepaired, worsening p312 leak under WO-2018-008. No new order; WO-2018-008 should be escalated to immediate.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-01",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not issuing a new work order. The alarm is the leak already logged under **WO-2018-008 on pipe p312**, and that leak has got worse. WO-2018-008 should be raised from \"this week\" to \"immediate\".\n\n**What the tools show**\n- **Pressure:** sensors n1 (z \u221223.7), n31 (z \u221217.9) and n4 (z \u221215.9) are well below baseline. Every other sensor is within |z| 4.6, and the few sensors that rose (n410, n429, n54) moved less than 0.05 m.\n- **When it changed:** pressure at n1 and the night flow both stepped on **2018-07-27**. n1 dropped by 0.099 m, and night flow rose from 96.8 to 109.7 m\u00b3/h. n4 followed with a \u22120.144 m step on 07-30.\n- **Night flow:** 07-27 to 08-01 averaged 109.7 m\u00b3/h against a 14-day baseline of 93.4 (+16.3 m\u00b3/h).\n- **Location:** I compared 07-28 to 08-01 against 07-20 to 07-26, both after the earlier step. **p312 came out top with a fit of 0.985.** The other four candidates (p240, p239, p316, p317) are all within 209 m. That is the same pipe and the same four neighbours as WO-2018-008 (issued 07-08, suspected start 07-04).\n- **Has it been fixed?** WO-2018-008 is still open. The 6-hourly readings show no upward step at n1, n31 or n4 since 07-08, so nothing suggests a repair. Pressure is still sitting lower, and the drop deepened on 07-27.\n\n**Why I'm not sending a crew again**\nIt's the same pipe, with the leak still running and no sign of a repair, so a new order would send a second crew to the same dig. The night-flow step suggests it has grown by about 13\u201316 m\u00b3/h since 07-27. The location model's rough size for the new drop is 59.8 m\u00b3/h, but the night-flow figure is the one I'd trust. WO-2018-008 was originally estimated at 34.5 m\u00b3/h.\n\n**Next steps**\n- **Dispatch:** please raise WO-2018-008 to immediate and tell the crew the leak has grown since 27 July. They should start at p312 (100 mm, between n34 and n385, 97 m from sensor n31), then check p240, p239, p316 and p317.\n- **Alarm:** I've left this shift unacknowledged so the alarm keeps firing until the repair is done. The repair should show as pressure stepping back up at n1, n31 and n4.\n\n**Verdict:** the known, unrepaired leak at p312 (WO-2018-008) has grown since 2018-07-27, so dispatch should raise that order to immediate rather than open a new one.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-04",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "The alarm is from the leak we already know about at p312 (WO-2018-008), and that leak has got bigger. I didn't issue a new work order, because it would send a second crew to the same pipe.\n\n**What I found**\n- **Pressure:** sensors n1, n31 and n4 have dropped sharply over the last 3 days (z -17.9, -13.5 and -11.7). Everything else is flat. The drop started on 2018-07-27 at n1 and on 2018-07-30 at n31 and n4.\n- **Night flow:** it rose on 2018-07-27, from 96.8 to 111.2 m3/h. Over 07-28 to 08-04 it averaged 108.4 m3/h against a 92.4 baseline (+16.0), and the weekly average climbed from 105.6 to 127.6 m3/h.\n- **Location:** comparing 07-20..07-26 with 07-28..08-04, p312 comes out top with a fit of 0.996. The other top candidates (p240, p239, p316, p317) are all within 209 m, so the location is confident. That's the same pipe and the same set of nearby pipes as WO-2018-008. The model's size estimate is now about 62 m3/h, up from 34.5 m3/h when that order was issued.\n- **No repair yet:** between 07-09 and 07-26, n1, n31 and n4 were still about 0.08 m below where they were before the leak. They never stepped back up, so the leak WO-2018-008 was issued for is still running.\n\n**What I did**\n- I accepted the current pressures as the new baseline, recording that this is growth of the known p312 leak, so the alarm stops firing. Because of this, further growth at p312 won't trigger new alarms. A repair will still show up as pressures stepping back up, and a new leak elsewhere will still be caught.\n\n**What's needed**\n- WO-2018-008 should go from \"this_week\" to \"immediate\". It was issued 4 weeks ago, the leak is still running and growing, and night flow is now up 16\u201330 m3/h. I can't change an existing work order, so a dispatcher needs to do this.\n\n**Verdict:** this is the known p312 leak (WO-2018-008) getting bigger, not a new one. No new work order; escalate WO-2018-008 to immediate.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-05",
+   "trigger": "proactive weekly sweep",
+   "verdict": "No new leak found this week, so I'm not sending a crew and I'm not changing the baseline.\n\n- **Overview:** Nothing crosses the alert thresholds. The biggest drop in the last 3 days is n54 (z \u22121.1). The biggest 14-day drift is n215 (\u22120.018 m, z \u22125.7), short of the \u22128 trigger. The 14-day drops at n740, n495 and n769 are smaller still. The largest recent move is a pressure *rise* at n1, n31 and n4 (n1 +0.033 m, z 5.0), which is below 6.\n- **Night flow:** The last 7 days averaged 106.1 m\u00b3/h, against 98.2 m\u00b3/h over the previous 28 days, a rise of 7.9 m\u00b3/h. The most likely change date is 2018-07-20, from about 93.1 to 106.3 m\u00b3/h. That step is weak: only 1.1 times normal noise.\n- **Where the change sits:** I compared 2018-07-21 to 08-05 with the week before (07-13 to 07-19). The only clear drops are at n1 (z \u22127.2), n4 (z \u22127.1) and n31 (z \u22125.6). That's the same cluster as the p312 leak, which already has a work order (WO-2018-008) and whose growth was accepted as baseline yesterday (2018-08-04). The n1 pressure drop dates to 2018-07-27, which fits that growth. The night-flow step is a week earlier, so the match isn't exact, but no other area shows a drop. Every other sensor moved by less than z 3.1. I didn't run the leak-location tool because the only drop is already explained.\n- **n215:** Over this period it moved up (change date 2018-07-06), not down, so it doesn't look like a leak.\n- **To watch next week:**\n  - The small rise at n1, n31 and n4 since yesterday's baseline. If it keeps climbing, the p312 repair may be underway or done. Once it is confirmed, set the new baseline.\n  - n215 and n740, in case their drift keeps going the wrong way.\n  - Whether night flow comes back down after the p312 repair.\n\n**Verdict:** No action. The night-flow rise and the pressure drops at n1, n4 and n31 are best explained by the known p312 leak, which already has a work order (WO-2018-008).",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-08",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I've issued work order WO-2018-009 for pipe p221, a 100 mm main, to be checked this week. It looks like a new leak that started around 6 August.\n\n**What the tools showed:**\n- **Pressure drop:** Over the last 3 days, sensor n752 is down 0.091 m (z = -15.8). Nearby sensors n726 (z -10.9), n288 (z -10.3), n769 and n679 dropped too. The change-point tool puts a -0.085 m step at n752 on 2018-08-06, and the raw readings show the drop at all four sensors I pulled from the morning of 7 August.\n- **Location:** I compared 1\u20135 August with 7\u20138 August. p221 came out on top with a fit of 0.976 and an estimated leak of about 15.3 m\u00b3/h. The next-best pipe, p192, is only 48 m away. The top five pipes are within 300 m of each other, right at the limit for a confident location. My first try, using 31 July\u20135 August as the before window, also pointed here but less clearly (fit 0.852, spread 348 m).\n- **Night flow:** The changes are hard to separate because the growing leak at p312 (WO-2018-008) has also pushed night flow up since 27 July. Night flow was 106.1 m\u00b3/h from 30 July to 5 August and 112.2 m\u00b3/h since 6 August. That rise of about 6 m\u00b3/h fits a new leak, but it's smaller than the 15.3 m\u00b3/h the model estimates.\n- **Not a duplicate:** No open work orders within 500 m of p221 or p192.\n\nThe crew should check p221 and p192 first, then the run of pipes p843\u2013p845 nearby if nothing turns up.\n\nOne thing I left alone: sensor n1 has risen 0.061 m (z 9.1). n1 is one of the sensors that dropped with the p312 leak, so this may be a change at that leak. It's a rise, not a leak-like drop, so I didn't act on it, but it's worth checking next week.\n\n**Verdict:** New leak near p221/p192 since about 6 August, roughly 15 m\u00b3/h; WO-2018-009 issued for this week.",
+   "work_orders": [
+    "WO-2018-009"
+   ]
+  },
+  {
+   "date": "2018-08-11",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a new crew today. The alarm comes from the leak we already have a work order for (WO-2018-009), and it looks bigger than we estimated. There's also a weaker pressure drop near sensor n1 that isn't clear enough to act on yet.\n\n**Main alarm: sensors n752, n726 and n288. This is the WO-2018-009 leak.**\n- **When it started:** the change-point check on n752 puts the drop on 2018-08-07, a fall of 0.164 m. WO-2018-009 gave the start as 08-06, close enough to be the same event.\n- **How big the drop is:** comparing 08-09..08-11 with 08-01..08-05, n752 fell 0.183 m (z \u221231.7), n726 0.131 m (z \u221222.6) and n288 0.116 m (z \u221220.1). n679, n769, n722 and n644 are also down, with z between \u221211 and \u221216.\n- **Where it is:** with a clean before window (08-01..08-05), the best matches are p183, p843, p221, p844 and p185, all with fit 0.94. Those are p221 itself and the p843/p844 run that WO-2018-009 already told the crew to check.\n- **Night flow:** 137.0 m\u00b3/h for 08-09..08-11, against 109.4 m\u00b3/h in the week before.\n- **Size:** the location model now puts the leak at about 21 m\u00b3/h, not the 15.3 m\u00b3/h in the work order. WO-2018-009 was located using only 08-07..08-08, which was right at the start of the drop, so it probably caught the leak before it had fully shown up.\n- Sending another crew would mean digging twice for one leak. Instead, I recommend telling the WO-2018-009 crew directly that the leak is now about 21 m\u00b3/h. They should search p221, p843, p844, p183 and p185 together, since the candidates are spread over 347 m. If it hasn't been found by early next week, the work order should be moved up to immediate.\n\n**Second signal: n1, with n31 and n4. Watching, no action.**\n- n1 fell 0.078 m (z \u221211.7), and the change-point check puts the step at 2018-08-09. But that step is only \u22122.0 noise units. The raw readings also show this area dipping for several days and then recovering more than once in July and early August.\n- When I tried to locate the latest changes on their own (08-09..08-11 against 08-07..08-08), the best fit was only 0.50. That means no single leak explains them; it's probably two signals mixed together.\n- WO-2018-008 (p312, 97 m from n31) and WO-2018-001 are still open in this area. Nothing here is clear enough for another crew.\n- I haven't accepted the current pressures as the new normal. That would hide any new leak near n1, so the alarm may keep firing until WO-2018-009 is repaired. Check n1 again in the next review.\n\n**Verdict:** No new work order, because the alarm is the known WO-2018-009 leak. Tell that crew it's now about 21 m\u00b3/h, and keep watching n1.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-12",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not issuing a new work order this week. All of this week's pressure drops sit around the two open leaks, WO-2018-008 (pipe p312) and WO-2018-009 (pipe p221). Both seem to be getting bigger, and neither has been repaired. Night flow is up sharply, so both need chasing now.\n\n**What I found**\n- **Night flow is up.** It averaged 122.9 m\u00b3/h over the last 7 days against 101.8 m\u00b3/h for the 28 days before. It rose in steps: about 92 \u2192 108\u2013115 m\u00b3/h from 27 Jul, 116.8 m\u00b3/h on 7\u20139 Aug, then 137.0 m\u00b3/h from 10 Aug.\n- **Sensors n1, n31 and n4 (near WO-008, p312):** n1 is the biggest drop on the network (3-day z \u221218.9; 14-day drift \u22120.063 m, z \u221220.4). n1 stepped down on 4 Jul (the date WO-008 was issued for), again on 27 Jul, and again on 10 Aug (\u22120.095 m). When I located the 27 Jul step, using 21\u201326 Jul as \"before\" and 28 Jul\u20135 Aug as \"after\", **p312 came out top with fit 0.991**, the same pipe as WO-008. So the p312 leak is still running and growing in steps, not a new site.\n- **Sensors n752, n726 and n288 (near WO-009, p221):** these are the same three sensors WO-009 was raised on 8 Aug. n752 dropped a further \u22120.037 m on 10 Aug, which looks like the p221 leak growing.\n- **The 10 Aug change on its own:** comparing 10\u201312 Aug against 7\u20139 Aug gives only **fit 0.405** (top match p829 at about 4.8 m\u00b3/h). That suggests the latest change is not one new leak. It looks like a mix of both known sites growing, plus pressure rises at n215 and n495 since 8 Aug (+0.068 m at n215). Those rises look operational, but I haven't confirmed that.\n\n**Decision**\n- **No new work order.** Both pressure clusters belong to leaks that already have open work orders. The only localisation of the 10 Aug change fits poorly (0.405), so I can't point a crew at any new pipe.\n- **I'm not acknowledging the current pressures as the new normal.** I'm leaving the shift open so next week's sweep measures against the 8 Aug baseline.\n- **Recommended:** move WO-2018-008 (p312) and WO-2018-009 (p221) up to immediate. Night flow has risen about 38 m\u00b3/h since mid-July (from about 99 to 137 m\u00b3/h). WO-008 was logged on 8 Jul at 34.5 m\u00b3/h; the latest model estimate for p312 is about 70 m\u00b3/h, though the model's sizes are rough.\n- **Next week:** if a pressure drop shows up that neither known leak explains and localises cleanly, raise a new work order then. Also find out what changed at n215 and n495 on 8 Aug.\n\n**Verdict:** no new leak site and no new work order, but escalate WO-2018-008 (p312) and WO-2018-009 (p221) to immediate, because both look like they're growing and night flow is up about 20 m\u00b3/h since 10 Aug.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "No new work order today. The alarm is caused by a leak we already sent a crew to (WO-2018-009 on pipe p221), so I accepted the current pressures as the new normal.\n\n**What the alarm is**\n- **Pressure drop:** sensor n752 dropped 0.082 m over the last 3 days (z = \u221214.3), along with n726 (\u221210.0) and n288 (\u22129.1). The change-point check puts the step on **2018-08-07**: n752 fell 0.164 m.\n- **Night flow:** it rose on the same day, from about 105.9 to 118.7 m3/h (+12.8). WO-2018-009 was issued on 2018-08-08 for a 15.3 m3/h leak, so the size and timing match.\n- **Location:** I compared 2018-07-31\u201308-06 with 2018-08-08\u201308-14. All of the top five pipes fit very well (about 0.996) and estimate roughly 20 m3/h; p221 is third. n752 is also p221's nearest sensor, at 194 m.\n\n**Nothing new since the work order:** comparing 2018-08-11\u201308-14 with 2018-08-08\u201308-10 shows no new drop anywhere (largest is n54 at z = \u22121.4).\n\n**One thing to watch:** n1, n31 and n4 have risen (z = 8.6, 8.7 and 6.0). A rise suggests a repair or valve change, not a leak. It may be linked to n1's earlier slow drift (14-day z = \u22129.8), but I can't tell from this data.\n\n**One caveat for the WO-2018-009 crew:** the top match was p183, about 350 m from p221, with p843 and p844 within 100 m of it. That spread is a bit over the ~300 m I'd treat as a tight location. If p221 turns out to be dry, they should check around p183, p843 and p844 rather than assume we got it wrong. I didn't re-run the location with a different baseline.\n\n**Verdict:** The alarm is the leak already ticketed as WO-2018-009 (p221). Nothing new to dig, baseline reset, and n1, n4 and n31 go on next week's watch list.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-17",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't send a crew. The alarm is pressure going **up** near p312, not down, and it most likely means the p312 leak from work order WO-2018-008 has been fixed. I've accepted the new pressures as the baseline.\n\n- **What set off the alarm:** pressure rose at sensors n1 (z +11.2), n4 (z +6.7) and n31 (z +6.6). n1 stepped up 0.147 m on 2018-08-13. Comparing 08-14\u201308-17 with 08-09\u201308-12, n1 rose 0.229 m, n31 0.193 m and n4 0.24 m. These are the three sensors that dropped on 07-04 when the p312 leak started, which is what led to WO-2018-008, so this looks like that drop undoing itself.\n- **Night flow fits a repair:** the night-flow series shows its likeliest change on 08-13, a fall from 111.1 to 99.2 m3/h. That change is only 0.8 times normal noise, so it's weak support.\n- **n54 is not a new leak:** it shows a drop of \u22120.07 m (z \u22128) against the other sensors. But its own readings went up after 08-13, just less than its neighbours did. It sits 174 m from p312, so it's part of the same change.\n- **Leak location check:** matching the change against simulated leaks gave a fit of only 0.214, well below the 0.8 needed to act, and a rise in pressure wouldn't support sending a crew anyway.\n\n**Open item:** the past 7 days' night-flow average (121.0 m3/h) is still higher than the 28 days before. That fits the open leak on pipe p221 (WO-2018-009, about 15 m3/h), which shouldn't be reported again. If night flow doesn't come down once that leak is fixed, it needs a fresh look. Before accepting the new baseline, it would also be worth confirming with the field crew that p312 was actually repaired.\n\nVerdict: probably the WO-2018-008 (p312) repair, baseline reset, no new leak, keep watching WO-2018-009 (p221).",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-19",
+   "trigger": "proactive weekly sweep",
+   "verdict": "No new leak this week, so no crew is needed.\n\n- **The big 14-day drops on n1, n31 and n4 (z -20 to -32) are a comparison artefact, not a leak.** The baseline was reset on 2018-08-17, after pressure at those sensors rose when the WO-2018-008 (p312) leak was repaired. The 14-day window still includes the days before that repair (08-05 to 08-12), when pressure there was lower. Two checks back this up:\n  - n1's most likely change date is 2018-08-13, and it was a rise of +0.142 m.\n  - Comparing the last 3 days with 08-08 to 08-12, n1, n31 and n4 are up by +0.19 to +0.22 m.\n- **Nothing has moved since the 08-17 reset.** The largest 3-day drops are only about -0.01 m (|z| \u2264 2.0).\n- **Night flow is down.** The 08-13 to 08-19 average was 105.0 m\u00b3/h, 7.6 m\u00b3/h below the 14-day baseline of 112.6. That fits a repaired leak, not a new one.\n- **One thing to watch:** n429, n410 and n54 have slipped by -0.034 to -0.055 m (z -5.4 to -5.9) compared with 08-08 to 08-12. That's below the action threshold of about 6, and night flow isn't rising. If it's a real leak, it could be a slow one that keeps drifting after its work order, like WO-2018-009 (p221). I haven't checked where those sensors sit relative to p221. Check them again next week.\n\nI didn't change the baseline (it was already set on 08-17) and didn't issue a work order.\n\n**Verdict:** No action this week. The n1/n31/n4 \"drop\" is a leftover from the p312 repair, and n429/n410/n54 get another look next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-08-26",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I checked today's system overview and found nothing that needs a crew this week, so I've taken no action.\n\n- **Pressure drops:** the largest drop in the last 3 days is n1 at z = \u22122.7. That's well inside the usual noise; my threshold for \"unusual\" is about z = \u22126.\n- **Slow drift:** the largest 14-day drift is n1 at \u22120.010 m (z = \u22123.1). That's tiny, nowhere near the level that would suggest a slow leak.\n- **Night flow:** it's down, not up: 105.5 m\u00b3/h over the last 7 days against 109.2 over the previous 28 (\u22123.7). A new leak would push it up.\n- **Pressure rises:** the biggest is n215 at z = +3.7, also within normal noise.\n\nI didn't issue a new work order. I also didn't reset the pressure baseline, which was last reset on 2018-08-17 after the p312 repair. Nine work orders are still open, from WO-2018-001 to WO-2018-009 (p221, issued 08-08).\n\n**Verdict: quiet week. No new leak, no crew needed; I'll check again next week.**",
+   "work_orders": []
+  },
+  {
+   "date": "2018-09-02",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not sending a crew this week, and I'm leaving the baseline as it is so this stays visible next week.\n\n**What changed on 2018-08-31:**\n- **Pressure drop:** a group of sensors fell, led by n613 (\u22120.027 m, \u22125.8 noise units). n516, n188, n549, n114 and n163 each dropped by about 0.02 m (z \u22123 to \u22124).\n- **Pressure rise at the same time:** sensors near p221 went up: n752 +0.048 m (z 8.3), n726 (z 5.6), n288 (z 5.2). Since 2018-08-07, n752 has only recovered from \u22120.168 to \u22120.12 m, so the p221 leak (WO-2018-009) looks partly fixed at most.\n- **Night flow:** up 11.8 m3/h (105.6 \u2192 117.4). That's only 0.9 noise units, so it's weak. The 7-day average (108.0) is actually slightly below the previous 28 days (109.9).\n\n**Where it points:** comparing 08-24\u201308-30 with 08-31\u201309-02, the best match is p87 (fit 0.786, about 10.3 m3/h). The top 5 pipes are within 272 m of each other.\n\n**Why no work order:**\n- The fit is just under the 0.8 bar.\n- There are only 3 days of data since the change.\n- The night-flow step isn't clearly above normal noise.\n- Pressure rising in one area while it drops in another on the same day could be a valve or operating change, not a leak.\n- p87 is within 500 m of two older open work orders (WO-2018-002 on p610 and WO-2018-006 on p122), so it may not be a new leak.\n\n**To check next sweep:**\n- Re-localise p87 using the 08-24\u201308-30 before window and a longer after window.\n- Ask operations whether any valves were changed around 08-31.\n- Confirm whether the p221 repair is finished.\n\nIf the drop holds, the fit goes above 0.8 and night flow stays up, send a crew to p87.\n\n**Verdict:** possible new leak near p87 since 2018-08-31, but the evidence isn't strong enough yet; watching it, no crew this week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-09-04",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "The alarm was caused by a repair, not a new leak. I've accepted the current pressures as the new baseline and issued no work order.\n\n**What happened on 2018-09-02:**\n- **Pressures rose sharply around n752** (+0.174 m, z 30.1). n726, n288, n679, n769, n644 and n722 also rose by 0.06\u20130.12 m. n752 had been reading 0.17 m below normal. On 09-02 it jumped back to about zero.\n- **The rise is centred on the p221 leak (WO-2018-009, 15.3 m\u00b3/h).** n752 is the nearest pressure sensor to p221 (194 m), and n722 is the second nearest (220 m).\n- **Night flow fell on the same day.** The change-point tool puts the step at \u221222.9 m\u00b3/h. Over the last 3 days night flow averaged 87.0 m\u00b3/h, 13.5 m\u00b3/h below the 7 days before. That's what a repair looks like.\n\n**The pressure drops that set off the alarm** (n495, n114, n506, n332, n105, about \u22120.06 to \u22120.07 m, z around \u221211) don't look like a leak:\n- They're small and spread evenly over many sensors, with no single low point.\n- Night flow went down, not up.\n- n495 was reading 0.087 m above normal before 09-02 and is now back near 0.01 m. That's a return to normal, not a fresh drop.\n- Each sensor is scored against what the others predict, so a large rise in one area makes sensors elsewhere look lower. That explains these dips.\n\n**Follow-ups:**\n- WO-2018-009 still shows as open. Someone should confirm with the field team that p221 was fixed on or around 09-02 and close the order.\n- n613 has drifted \u22120.015 m over 14 days (z \u22125.5), just under the watch level. Keep an eye on it next week.\n\n**Verdict:** The 09-02 alarm is explained by the p221 repair. I've reset the baseline, there's no new leak, and nobody needs to be sent out.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-09-09",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week. No new leak, so I'm not sending a crew.\n\n- **Why the 14-day list looks alarming:** it shows big drops at n752 (z \u221227.9), n726 (z \u221219.8) and n288 (z \u221217.6). These aren't a new leak. The 14-day window still includes the days before 2018-09-02, when the p221 leak (WO-2018-009) was pulling pressure down. Those days are being compared with the baseline set on 09-04, after the repair. The changepoint check on n752 confirms this: one step *up* of +0.173 m on 2018-09-02 (the repair), and no drop since.\n- **Since the repair (09-05 to 09-09 vs the 09-04 baseline):** n752, n726 and n288 are flat (z about 0). The biggest drop is n1 at \u22120.015 m (z \u22123.0) and the biggest rise is n215 at +0.022 m (z 4.2). Nothing comes close to the |z| ~6 threshold.\n- **Night flow:** down 12.5 m\u00b3/h to 93.3 m\u00b3/h, compared with 105.8 m\u00b3/h in the baseline. That fits the p221 repair cutting real losses, not a new leak.\n\nI didn't acknowledge a new baseline because the current one already reflects the network after the repair. n1, n229 and n458 are drifting down slightly and are worth a look next week, but they're well within normal noise for now.\n\n**Verdict:** No action this week. The p221 repair is holding, night flow is down 12.5 m\u00b3/h and no sensor shows a new leak.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-09-16",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week, nothing to act on: night flow fell from 103.0 to 95.5 m\u00b3/h, no sensor dropped sharply in the last 3 days (biggest was n229 at z \u22123.7) and nothing drifted much over 14 days (biggest was n613 at \u22120.010 m, z \u22123.6). The largest change was a pressure rise at n215 (z 5.9). It sits just under the alert level, and a rise points to a repair or valve change rather than a leak. I'll check it again next week.\n\n**Verdict:** No action this week. No work order issued and the baseline is unchanged.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-09-23",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I'm not sending a crew this week. Nothing points to a new leak, and I've left the pressure baseline as it is.\n\n- **Night flow:** water entering the network between 02:00 and 04:00 averaged 98.2 m\u00b3/h over the last 7 days. The previous 28 days averaged 100.6, so it went down by 2.3, not up.\n- **Pressure drops:** no sensor has dropped by much. The biggest fall in the last 3 days is n613 at -0.025 m (z -4.3), with n229, n458 and n342 slightly smaller. The biggest 14-day drift is n613 at z -5.9. Both are under the action thresholds of |z| about 6 and drift about -8.\n- **Pressure rises:** n215 rose by +0.043 m (z 6.4), and n740 and n495 by about z 5. A rise means pressure went up, which suggests a repair or valve change rather than a leak. The change-point check on n215 puts the step on 2018-09-21, but it's small: +0.027 m, only 1.5 times normal noise. I haven't accepted it as the new normal because it's too small and recent to judge. I'll check it again next week.\n- **Open work orders:** nine are still open (WO-2018-001 to -009). Nothing this week calls for a new one.\n\nNext week, watch whether the small drops at n613, n458 and n229 keep growing, since that's how a slow leak would show.\n\n**Verdict:** quiet week, no action needed.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-09-30",
+   "trigger": "proactive weekly sweep",
+   "verdict": "Quiet week, so no crew and no work order.\n\n- **n215 pressure rise (z 6.6):** This is the only number that crossed a flag, and a rise points away from a leak, not towards one. The changepoint check puts it on 2018-09-28, but it's a jump of only +0.026 m (1.5 noise units), so it's weak and could just be noise or a small valve change.\n- **Night flow:** Down 1.9 m\u00b3/h on the baseline (97.0 vs 98.9 m\u00b3/h for 24\u201330 Sep). Nothing suggests new water loss.\n- **Slow pressure drift:** n613 has drifted down \u22120.017 m over 14 days (z \u22126.3). That's below the \u22128 level for acting, and night flow doesn't back it up. Nearby sensors n458, n229 and n342 are also slightly down (z \u22123 to \u22124). It's the thing to watch.\n- **Baseline:** I didn't acknowledge anything, so the 2018-09-04 baseline stays in place and next week's comparison will still pick up any further drift.\n\n**Verdict:** No action this week. Next sweep, re-check n613, n458, n229 and n342 for continued drift and n215 for whether the rise holds.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-10-07",
+   "trigger": "proactive weekly sweep",
+   "verdict": "A sudden leak started on 5 October near pipe p709. I've issued work order WO-2018-010 for an immediate crew visit.\n\n**Evidence**\n- **Pressure drop:** sensor n644 stepped down by 0.175 m on 2018-10-05. That's z \u221231.5 over the last 3 days, by far the largest drop in the network. n229, n288, n679 and n752 dropped by smaller amounts at the same time.\n- **Night flow:** it rose on the same date, from 94.7 to 122.3 m\u00b3/h (+27.6).\n- **Location:** I compared the week before the change (2018-09-28 to 10-04) with the days since (10-05 to 10-07). p709 came out top with a fit of 0.971, and the top five pipes are within 281 m of each other. The model puts the leak at about 19.5 m\u00b3/h. p709 is a 100 mm pipe, 52 m long, between n647 and n648. The nearest sensor, n644, is 170 m away.\n- **No repeat:** there are no open work orders within 500 m. The nearest older one, WO-2018-009 at p221, is in a different area.\n\n**Not looked at**\n- Three sensors rose over the same 3 days: n495 (+0.069 m, z 12.0), n215 (+0.077 m, z 11.4) and n506 (+0.054 m, z 9.4). I didn't investigate them, so I can't say what caused them. They aren't leak-like, but they're worth checking next week.\n- The crew should also check p708 next door, which fit just as well (0.971).\n- The night-flow gap (+27.6 m\u00b3/h) is somewhat larger than the 19.5 m\u00b3/h estimate. This one leak may not account for all of the extra flow, so check night flow again after the repair.\n\n**Verdict:** new leak of about 20 m\u00b3/h since 2018-10-05 at p709; crew sent immediately (WO-2018-010).",
+   "work_orders": [
+    "WO-2018-010"
+   ]
+  },
+  {
+   "date": "2018-10-08",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't issue a new work order. The alarm on sensor n644 comes from the same leak WO-2018-010 already covers (issued yesterday), and it doesn't look like a second one. Its search area does need correcting, though.\n\n**What I found**\n- **The drop:** n644 fell 0.267 m. The most likely change date is 2018-10-06. A small dip on 10-05 couldn't be pinned to any location (fit 0.37), so the main step came on 10-06. Over 10-07 to 10-08, n644 is 0.303 m below where it was on 09-30 to 10-04 (z -42.8). Nearby sensors n229, n288 and n679 are down by about 0.09 m.\n- **Night flow:** it rose about 22.7 m3/h from 2018-10-05. It averaged 112.4 m3/h on 10-07 to 10-08, against a 96.0 m3/h baseline. That's no higher than the 122.3 m3/h WO-2018-010 reported, so the leak isn't getting bigger.\n- **Location:** using 09-30 to 10-04 as the \"before\" window and 10-07 to 10-08 as \"after\", the top pipes are p53, p156, p158, p713 and p712. The best fit is 0.993, all five sit within 122 m of each other, and the estimated size is about 33 m3/h. p709 is **not** in the top five. All five pipes are within 500 m of p709 and close to n644 (p156 is 53 m from it, p53 is 114 m).\n- **Why a new order would duplicate:** the only open order within 500 m is WO-2018-010, which covers this leak. WO-2018-010's location probably came out at p709 because its \"after\" window began on 10-05, before the main step.\n\n**Actions**\n- I accepted today's pressures as the new baseline so this known leak stops triggering the alarm, and recorded the reason.\n- I can't change an existing work order with my tools. **Someone needs to tell the WO-2018-010 crew lead by hand:** search p156 and p53 first, then p158, p713 and p712, before p709 and p708. Also tell them the leak may be about 33 m3/h rather than 19.5.\n- Watch next week: n495, n215, n506, n105 and n114 have drifted down over 14 days, but over the last two days they're higher than on 09-30 to 10-04. That doesn't point to a leak right now.\n\n**Verdict:** no new work order. The alarm is the leak WO-2018-010 already covers, and its crew should be sent to p156/p53 instead of p709.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-10-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a crew. This alarm is most likely the leak we already know about at p709 (work order WO-2018-010), which may be growing slowly. I'm not accepting it as the new normal either, so it gets checked again next week.\n\n**What tripped the alarm:** sensor n644 has dropped another 0.065 m (z -11.3) since we set the baseline on 2018-10-08. That baseline was set because of the p709 leak. n644 is the closest sensor to p709, 170 m away.\n\n**Why it isn't a new leak:**\n- **When it started:** the big shift at n644 was on 2018-10-06, a drop of 0.296 m. Night flow rose about 27 m\u00b3/h from 2018-10-05. Both match WO-2018-010, issued 2018-10-07.\n- **The new part is small:** since 10-07, n644 shows only a minor further step on 2018-10-12 (-0.037 m, 2.2 noise units). The other sensors that moved in the last 3 days are all within about 5 sigma (z -4.9 to +4.6).\n- **Night flow hasn't gone up again:** it was 121.5 m\u00b3/h for the week to 10-07 and 112.9 m\u00b3/h for the week to 10-14. The 25.8 m\u00b3/h rise against the 14 days before is the leak we already know about.\n- **The location is weak:** I compared 10-07..10-10 with 10-12..10-14. The best match was p681 near the cluster around n627/n220, but the fit is only 0.645, under the 0.8 I need. The top five candidates are within 136 m of each other, but the weak fit means that spread doesn't pin anything down.\n\n**Next:** if n644 keeps falling or night flow rises again next week, I'll localise again with a clean before window. It's also worth asking the field team whether the p709 repair has happened yet.\n\n**Verdict:** this is the known p709 leak (WO-2018-010), possibly growing slowly. No new work order; check again next week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-10-21",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I'm not sending a new crew. The alarm on sensor n644 looks like the leak already covered by work order WO-2018-010 (pipe p709, issued 2018-10-07), and that leak appears to be getting bigger.\n\n**What I found**\n- **Pressure:** n644 is the only sensor clearly over the alarm level: \u22120.056 m over the last 3 days (z \u22129.7), and \u22120.042 m over 14 days (z \u221215.8). Four sensors nearby (n288, n752, n679, n726) show smaller drops (z \u22124.5 to \u22125.3).\n- **No sudden new break:** The best guess for when n644 changed since 10-08 is 2018-10-12, but it's a small step: \u22120.025 m, only \u22121.6 times normal noise. That looks like a slow slide.\n- **Night flow:** The main jump was on 2018-10-05 (about 96.8 \u2192 121.4 m\u00b3/h), which matches the start of the WO-2018-010 leak. It's still climbing: the weekly average went from 122.1 to 130.1 m\u00b3/h, which is 11.0 m\u00b3/h above the 5 days before 10-12.\n- **Location:** I compared 10-18..21 against 10-08..11. The fit is weak at 0.57, well below the 0.8 I need to issue an order. The top 5 pipes are close together (138 m), with p161 first and p722 a close second. The same tool sizes this extra loss at only about 4.3 m\u00b3/h. p722 is 248 m from n644 and within 500 m of WO-2018-010. p709 is 170 m from n644.\n\n**Why no new work order:** The pressure drop is centred on the same sensor as the open work order. Two of the top pipes I checked (p722, p709) are both within 500 m of WO-2018-010, and the location fit is too weak to point the crew anywhere new. A second order would most likely send a crew to dig for the leak we already know about.\n\n**What I did and didn't do**\n- I did **not** accept the current pressures as the new normal. Night flow is still rising, so the next review should keep comparing against today's levels. If a second leak starts nearby, we'll see it.\n- **Please tell the WO-2018-010 crew that the leak near p709 / n644 seems to be growing.** It may need to move up their list, and they should also check around p720\u2013p722 and p161 while on site.\n- Next week, look again at night flow and n644. Issue a new order only if a location fit above 0.8 points away from the WO-2018-010 area, or if night flow keeps rising after p709 is fixed.\n\nVerdict: no new work order. This is most likely the same leak under WO-2018-010 getting bigger, so ask that crew to hurry and keep watching it.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-10-24",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I didn't send a crew. The alarm is pressure going up, not down, and it looks like the repair of the leak already under work order WO-2018-010 (pipe p709).\n\n**What I found:**\n- **The alarm sensor rose.** Sensor n644 is up 0.061 m with z +10.6 over the last 3 days. Higher pressure means water stopped escaping, not a new leak. Its most likely change date is 2018-10-22.\n- **The rise is centred on p709.** Compared with 10-15 to 10-21, n644 is up 0.104 m (z 17.9). n229 is up 0.037 m (z 6.4), and n679 and n288 are each up about 0.03 m. n644, n679 and n229 are the three sensors nearest p709 (170 m, 371 m and 480 m away).\n- **Night flow fell on the same day.** It rose 22.5 m3/h when the leak started on 2018-10-05, then dropped about 14.2 m3/h from 2018-10-22. The latest weekly mean is 85.2 m3/h, against 121.6 the week before.\n- **No new leak signs.** The biggest drops are n495 and n215 at z -5.3, below the alarm level of about 6. They are probably a side effect of the rise elsewhere, because each sensor is judged against what the others predict.\n\n**What I did:** I accepted the current pressures as the new baseline, recorded as the repair of the WO-2018-010 leak. Future checks will compare against this state.\n\n**One caveat:** The recovery may not be complete. n644 has climbed back about 0.105 m of its 0.288 m drop, and night flow has given back about 14 of its 22.5 m3/h rise. The post-repair window is only about 3 days, so this may just be too early to tell. But it could also mean the repair is incomplete or a smaller second leak is nearby.\n\n**Next week:** Check whether n644 keeps recovering, and whether n495 and n215 drift lower. If n644 levels off well below its old level, re-localise around p709 using the new baseline.\n\n**Verdict:** No new leak and no work order. The alarm matches the repair of the p709 leak (WO-2018-010), and I've set the current pressures as the baseline.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-10-27",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "I haven't issued a work order or acknowledged the shift. The 10-25 change doesn't yet add up to a leak I can place on a pipe, so I'm keeping it on watch.\n\n**What I found**\n- **When it started:** n410 stepped down on 2018-10-25, from \u22120.038 m to \u22120.119 m (\u22120.081 m). Over the last 3 days, measured against 10-22 to 10-24 (just after the p709 repair), it's down 0.083 m (z \u221212.4). n516, n114, n549, n506, n469, n332 and n105 also dropped, by 0.035 to 0.046 m each (z \u22126 to \u22128).\n- **Not a clean leak signature:** on the same day, the sensors around the repaired p709 kept rising. n644 is up 0.189 m (z 32.8), and n288, n679, n752, n726, n229 and n636 are up 0.036 to 0.055 m. A wide drop on one side and a rise on the other looks more like an operational change, such as a valve setting or more work at p709, than a single burst.\n- **Localisation is weak:** the top candidate is p198 (150 mm, 69 m long; nearest sensor n495 is 92 m away). The top 5 pipes are within 146 m of each other, but the fit is only 0.48, well below the 0.8 I need to send a crew. Open work orders WO-2018-003 and WO-2018-006 are within 500 m.\n- **Night flow points to a leak but is too noisy to confirm one:** it was 122.9 m\u00b3/h for 10-25 to 10-27, 7.1 m\u00b3/h above the previous 7 days. But day-to-day noise is large (the longer-term +22.2 m\u00b3/h step on 10-05 scored only 1.9 noise units), and 3 days isn't enough.\n\n**Why I held off both ways**\n- Sending a crew to p198 on a 0.48 fit would most likely cost a wasted day of digging.\n- I didn't acknowledge the shift either, because a 7.1 m\u00b3/h night-flow rise alongside widespread pressure drops could be a real new leak. Accepting it as the new normal would hide it.\n\n**Next steps**\n- Check with operations whether a valve was changed or work was done near p709 / n644 on 10-25. If so, acknowledge the shift with that reason.\n- If not, re-run the localisation in 3\u20134 days with a longer after window (10-25 onward), and watch whether night flow stays above about 120 m\u00b3/h.\n\n**Verdict:** Pressure shifted on 2018-10-25, but it's mixed and the location fit is poor (0.48), so no crew yet. Ask operations about 10-25 and recheck within the week.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-10-28",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I've issued work order WO-2018-011 for a new leak near pipe p408, which probably started on 2018-10-26. The location is less certain than usual: the fit is 0.787, just under our 0.8 bar.\n\n**New leak near p408**\n- **When it started:** sensor n410 dropped by 0.131 m on 2018-10-26.\n- **Pressure drop:** comparing 26\u201328 Oct with 24\u201325 Oct, n410 fell 0.149 m (z \u221222.3) and n429 fell 0.072 m (z \u221212.4). Those two sensors are the closest to p408, about 290\u2013310 m away.\n- **Night flow:** it rose to 130.2 m\u00b3/h from a baseline of 115.8, up 14.4 m\u00b3/h since the drop.\n- **Location:** p408 (100 mm, 50 m long, near junction n449) ranked first. The next four candidates (p370, p369, p368, p367) are all within 252 m, and there are no open work orders within 500 m.\n- **Why I acted below the 0.8 bar:** the pressure drop and the night-flow rise both point the same way, and a leak of roughly 15\u201320 m\u00b3/h is costly to leave running.\n- **Order details:** medium confidence, to be dug this week, with the size set at 14.4 m\u00b3/h from the night-flow rise. The model put it at about 20.8.\n- **Limits of the evidence:** the \"before\" window is only 24\u201325 Oct, because the p709 repair was still settling before that. When I tried 23\u201325 Oct instead, the fit fell to 0.48 and pointed at unrelated pipes. If the crew finds p408 dry, they should check p370, p369, p368 and p367. I'd also re-run the location with more days of data later this week.\n\n**Pressure rise at n644**\nn644 rose 0.296 m on 2018-10-24. This looks like the repair of the p709 leak (work order WO-2018-010) finishing. It isn't a new problem, so I've taken no action. The rise came after the baseline was reset on 10-24, so the next sweep will still flag it.\n\nVerdict: one new leak found and work order WO-2018-011 issued for p408 (medium confidence); n644 looks like the p709 repair and needs no action.",
+   "work_orders": [
+    "WO-2018-011"
+   ]
+  },
+  {
+   "date": "2018-11-04",
+   "trigger": "proactive weekly sweep",
+   "verdict": "I found nothing that needs a new crew this week. The movement in the network looks like the leak already logged under WO-2018-011 (pipe p408), which hasn't been fixed yet.\n\n- **n644, the biggest 14-day drop (z -14.3), isn't a new leak.** Its pressure jumped up 0.224 m on 2018-10-24, which looks like the repair of the WO-2018-010 leak on p709. It has been flat since: the only change after that is -0.006 m, -1.1 noise units. The large 14-day figure probably comes from the window spanning that repair date. I can't explain why it shows as a drop rather than a rise.\n- **n410 and n429 are still falling.** Since 10-25 to 10-28 they are down 0.058 m (z -10.1) and 0.034 m (z -6.8). The latest step on n410 was -0.029 m on 2018-11-02, a weak one (-2.1 noise units). Both sensors are about 300 m from p408, the pipe on WO-2018-011, whose leak started 10-26 and is still open.\n- **Night flow is up slightly:** 119.1 m\u00b3/h this week against 113.9 the week before (+5.2). That fits a leak that is slowly getting worse.\n- **The location for the extra drop is weak.** It points at p426, p427 and p425, with a fit of only 0.53 (the threshold is about 0.8) and a rough size of about 3.5 m\u00b3/h. That isn't good enough to send a crew anywhere new. The most likely explanation is that the p408 leak is growing or was placed slightly off. Telling the WO-2018-011 crew about the nearby p425\u2013p427 pipes could help if p408 turns out to be dry.\n\nI haven't marked the drop as the new normal, so it will still show up as a change next week. If n410/n429 keep falling once p408 is repaired, or a location comes back with a fit above 0.8, that would justify a separate work order.\n\nVerdict: no new work order; the n410/n429 drop is probably the still-open WO-2018-011 leak growing, so keep watching it.",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-11",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-17",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-18",
+   "trigger": "proactive weekly sweep",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-20",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-23",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-25",
+   "trigger": "proactive weekly sweep",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-26",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-11-29",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-02",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-05",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-08",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-09",
+   "trigger": "proactive weekly sweep",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-11",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-14",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-16",
+   "trigger": "proactive weekly sweep",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-17",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-20",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-23",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-26",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-29",
+   "trigger": "reactive alarm: a pressure sensor has been more than 6 sigma off baseline for 3 days",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  },
+  {
+   "date": "2018-12-30",
+   "trigger": "proactive weekly sweep",
+   "verdict": "(skipped: budget)",
+   "work_orders": []
+  }
+ ],
+ "acknowledgements": [
+  {
+   "date": "2018-01-10",
+   "reason": "n1/n31/n4 night-pressure drop from 2018-01-07 is caused by tank T1's daily fill cycle shifting earlier, not a leak: n1 minus T1 level stays at ~25.4 m all through 2018-01-01..10, night flow did not rise (changepoint -11.6 m3/h; 55.6 vs 56.6 baseline), and the localisation's leak sizes (458-2128 m3/h) are far larger than total night inflow, so they can't be real."
+  },
+  {
+   "date": "2018-01-14",
+   "reason": "n1/n31/n4 rise (z 14.8-24.5) is the reverse of the 2018-01-07 tank T1 fill-cycle shift acknowledged on 2018-01-10. T1 level shows the daily cycle drifting back to its early-January timing. Compared with 2018-01-01..06, n1/n31/n4 are within -0.035 m and no sensor shows a leak-like drop. Night flow is up only 1.4 m3/h (63.5 to 64.9). Not a leak."
+  },
+  {
+   "date": "2018-02-14",
+   "reason": "The p610 burst (WO-2018-002) looks repaired. Pressure at n613, n342 and n458 came back up from about 2018-02-09/10, the same sensors that dropped on 2018-02-02. Night flow for 02-11 to 02-14 averaged 68.2 m3/h against 96.5 m3/h the week before, close to the 66.4 m3/h level before the burst. Comparing 02-11 to 02-14 against the pre-burst window 01-27 to 02-01, all residuals are within |z| 2.9. The small drops at n215, n740 and n54 vanish against that window: they only appeared because the baseline was taken during the burst."
+  },
+  {
+   "date": "2018-03-16",
+   "reason": "n114/n516/n469/n105 drift (n114 step -0.032 m on 2018-03-14) belongs to the same cluster as open WO-2018-003 (p99): it's the known slow leak growing, not a new leak. Re-localisation (before 03-09..03-13, after 03-14..03-16) points to p452/p453/p461/p99 (all in WO-003's top-5), fit only 0.571. Night-flow rise since 03-06 is explained by the open WO-2018-004 burst (p75, ~34 m3/h). Not re-issuing; WO-003 crew should be told the leak looks to be growing."
+  },
+  {
+   "date": "2018-04-01",
+   "reason": "Repair of p75 (WO-2018-004): n229 stepped back +0.612 m on 2018-03-24 (-0.556 -> 0.056 m, back to its level before the leak), and night flow stepped down 128.7 -> 107.1 m3/h on 2018-03-25. The negative residuals at n114/n516/n469/n105/n506 coincide with the repair (raw n114 rose on 03-23 alongside n229, just less than the model predicted). The small drift after the repair (n114 -0.034 m from 03-30) localises to the p99 cluster (p453/p461/p462/p452/p99, fit 0.71), so it is the same slow leak as open WO-2018-003. Remaining night flow (~107 m3/h) is consistent with the open leaks WO-001/002/003 (~27 m3/h combined) still unrepaired."
+  },
+  {
+   "date": "2018-04-05",
+   "reason": "Apparent repair of p99 (WO-2018-003): on 2018-04-03, n114 stepped up +0.194 m (-0.187 -> 0.007 m). n114, n105 and n469, the three sensors nearest p99, show the biggest residual rises (+0.269, +0.129, +0.150 m vs 03-27..04-01). Night flow fell 43.6 m3/h on the same date (113.6 -> 70.0). The negative residuals at n740/n769/n288/n215 are a side effect of the residual model. Raw n740 pressure did not drop. No new leak."
+  },
+  {
+   "date": "2018-05-16",
+   "reason": "The 3-day drop at n613/n188/n163/n458/n342 matches the sensors in the WO-2018-005 leak (started 2018-05-10). Night flow has stayed flat since that work order: 109.0 vs 106.7 m3/h over 05-13..05-16 (+2.3), so no new water is being lost. Localising the whole event (before 05-03..05-09, after 05-12..05-16) gives p143 with fit 0.986, about 29.0 m3/h, top-5 spread 114 m including p626, which was also in WO-005's top 5. That size matches the total night-flow step of +28.2 m3/h on 2018-05-11. Reading: the same leak, now showing in full, not a second leak. WO-005 crew should widen the search to p143/p627/p629/p635."
+  },
+  {
+   "date": "2018-06-01",
+   "reason": "Step on 2018-05-30 is a repair signature, not a new leak: night flow fell 32.1 m3/h (147.6 -> 115.5, night_flow_check), n613 +0.235 m and n188 +0.208 m pressure recovery (find_changepoints 2018-05-30). The drops at n288/n752/n726 (~-0.12 m) happened on the same date and are residual redistribution; leak localisation of them fits poorly (best fit 0.429). Accepting post-repair state as new baseline."
+  },
+  {
+   "date": "2018-06-10",
+   "reason": "Alarm explained by known events: n296/n722 drop is the WO-2018-007 leak (p171), with its changepoint on 2018-06-02 and no new step after it (06-05 step only -0.027 m, -1.4 noise units). The n506/n516/n114 rise starting 2018-06-03 is the p122 repair (WO-2018-006). Night flow fell from 153.9 to 114.2 m3/h on 05-30, and the last 7 days average 107.3 vs 131.9 m3/h. Re-localising after things settled (06-07..06-10 vs 06-04..06-05) gives best fit 0.225, so there is no new leak."
+  },
+  {
+   "date": "2018-06-14",
+   "reason": "WO-2018-007 (p171) repair: n296/n722/n726 rose on 2018-06-12 by +0.193/+0.107/+0.081 m, almost the mirror of their June 1 drop (-0.173/-0.105/-0.082). Night flow fell at the same time (88.1 vs 99.0 m3/h baseline, -10.8). The small drops at n495/n215/n506/n332/n105 (-0.06 to -0.09 m) come from residual rebalancing, not a leak. localise_leak 06-05..06-11 vs 06-12..06-14 gives fit of only 0.577 (p228), and night flow did not rise."
+  },
+  {
+   "date": "2018-06-17",
+   "reason": "Post-repair settling after WO-2018-007 (p171): n296/n722/n740/n726 kept rising after the 2018-06-14 baseline (n296 +0.049 m, z 9.8). Night flow is down 34.9 m3/h to 94.9 vs 129.9 baseline. The only drops are small and spread across the network (max -0.016 m, |z| \u2264 3.1), with no leak-like cluster."
+  },
+  {
+   "date": "2018-08-04",
+   "reason": "The pressure drop at n1/n31/n4 from 2018-07-27/30 is the leak at p312 (WO-2018-008, issued 2018-07-08) getting bigger. It has not been repaired: residuals for 07-09..07-26 vs 06-28..07-03 were still n1 -0.08 m, n31 -0.08 m, n4 -0.086 m, with no recovery. The re-localisation (before 07-20..07-26, after 07-28..08-04) again puts it at p312, fit 0.996, top-5 spread 209 m. Night flow is up +16.0 m3/h (108.4 vs 92.4). Not issuing a duplicate order. WO-2018-008 needs escalating from this_week to immediate."
+  },
+  {
+   "date": "2018-08-14",
+   "reason": "The n752/n726/n288 drop started on 2018-08-07 and is the leak already ticketed as WO-2018-009 (p221). Localisation fits 0.996 with p221 in the top 5, and the night-flow rise of +12.8 m3/h on 2018-08-07 matches it. Residuals since 2018-08-08 show no new drop (all |z| at or below 1.4). The only change since then is a pressure rise at n1/n4/n31 (z up to 8.7), which looks like a repair or valve change, not a leak."
+  },
+  {
+   "date": "2018-08-17",
+   "reason": "The n1/n31/n4 pressure rise that started 2018-08-13 looks like the WO-2018-008 (p312) leak being repaired. The 07-04 drop at those same sensors reversed (n1 changepoint +0.147 m on 08-13; residuals vs 08-09..08-12: n1 +0.229, n31 +0.193, n4 +0.24 m). Night flow changepoint on 08-13 shows a fall of 11.955 m3/h. The negative residual at n54 (174 m from p312) is a side effect of the model, not a leak: its raw pressure also rose after 08-13. Localisation fit is only 0.214, as expected for a rise. WO-2018-009 (p221) leak is still open."
+  },
+  {
+   "date": "2018-09-04",
+   "reason": "2018-09-02 step: pressure rise centred on n752 (+0.174 m, z 30.1; nearest sensor to p221, 194 m) with n726/n288/n722 also up, and night flow down 13.5 m3/h vs prior 7 days (changepoint -22.9 m3/h on 2018-09-02). Consistent with repair of WO-2018-009 (p221). Concurrent ~-0.06 m residual dips at n495/n114/n506/n332 etc. are spread uniformly with no night-flow rise, read as residual rebalancing, not a new leak."
+  },
+  {
+   "date": "2018-10-08",
+   "reason": "n644 drop (-0.303 m, z -42.8, 10-07..08 vs 09-30..10-04) is the same leak already under WO-2018-010 (issued 2018-10-07). Clean localisation puts it at p53/p156/p158/p713/p712 (fit 0.993, spread 122 m), all within 500 m of p709 and next to n644. Night flow 112.4 m3/h on 10-07..08, no further rise beyond the +27.6 m3/h WO-010 already reported. Model size ~33 m3/h vs WO's 19.5. Not a new leak; no duplicate WO. Pass refined search area to the WO-010 crew."
+  },
+  {
+   "date": "2018-10-24",
+   "reason": "Pressure rose from 2018-10-22 at the sensors around p709 (n644 +0.104 m, z 17.9; n229 +0.037 m, z 6.4; n679 and n288 +0.028 to +0.029 m). Over the same days night flow fell by about 14.2 m3/h (changepoint 2018-10-22). This fits the repair of the WO-2018-010 leak (est. 19.5 m3/h). The small drops at n495 and n215 (z -5.3) are below the alarm threshold and probably side effects of the rise in the residual model. Watch them next week."
+  }
+ ]
+}
