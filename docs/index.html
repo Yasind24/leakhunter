@@ -3,403 +3,399 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LeakHunter: a Claude agent that finds leaks in a water network</title>
-<meta name="description" content="A Claude agent watches a simulated city water network, finds leaks, and writes work orders. Scored against a rules baseline on a held-out year of the BattLeDIM benchmark.">
+<title>LeakHunter</title>
+<meta name="claude:search" content="Project page for LeakHunter, a Claude agent that finds leaks in a simulated city water network and writes repair work orders. It opens with the result on a held-out year compared with a rules baseline, then shows a map of the network with every leak marked, a sample work order, a leak-by-leak timeline and a method section. Styled like a survey map, in sea blue, map paper and magenta.">
+<meta name="description" content="A Claude agent found 10 of 23 hidden leaks in a year of water network data it had never seen, saving twice as much water as a rules-based detector.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #14212b; --muted: #5b6b78; --line: #dfe5ea; --bg: #f6f8fa; --card: #ffffff;
-    --pipe: #b9c4cc; --both: #12936e; --agent: #2a64d6; --rules: #d98a1c; --missed: #d14343; --fa: #7a3fc0;
-    --water: #0e6ba8;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         color: var(--ink); background: var(--bg); }
-  a { color: var(--water); }
-  header { background: linear-gradient(135deg, #0b3a5c, #0e6ba8); color: #fff; padding: 40px 24px 32px; }
-  header .wrap, main { max-width: 1180px; margin: 0 auto; }
-  header h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: -0.5px; }
-  header p { margin: 0; max-width: 760px; font-size: 17px; opacity: 0.92; }
-  header .links { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; }
-  header .links a { color: #fff; border: 1px solid rgba(255,255,255,0.5); padding: 6px 12px; border-radius: 999px;
-                    text-decoration: none; font-size: 14px; }
-  header .links a:hover { background: rgba(255,255,255,0.12); }
-  main { padding: 20px 24px 60px; }
-  .tabs { display: flex; gap: 8px; margin: 4px 0 16px; flex-wrap: wrap; align-items: center; }
-  .tabs button { font: inherit; border: 1px solid var(--line); background: var(--card); padding: 8px 16px;
-                 border-radius: 999px; cursor: pointer; color: var(--ink); }
-  .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .tabs .note { color: var(--muted); font-size: 14px; margin-left: 6px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
-  h2 { font-size: 20px; margin: 28px 0 10px; }
-  .score { display: grid; grid-template-columns: 1.3fr repeat(5, 1fr); gap: 0; overflow-x: auto; }
-  .score > div { padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-  .score .h { font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
-  .score .sys { font-weight: 600; display: flex; align-items: center; gap: 8px; }
-  .score .num { font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600; }
-  .score .sub { font-size: 12px; color: var(--muted); font-weight: 400; display: block; }
-  .score .best { color: var(--both); }
-  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-  .grid2 { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 16px; }
-  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } .score { grid-template-columns: 1.2fr repeat(5, 110px); } }
-  #map { width: 100%; height: auto; display: block; background: #fbfcfd; border-radius: 8px; touch-action: none; }
-  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 10px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  #panel h3 { margin: 0 0 4px; font-size: 18px; }
-  #panel .meta { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
-  #panel .pill { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-right: 4px;
-                 color: #fff; }
-  #panel .wo { border-left: 3px solid var(--agent); padding: 8px 12px; background: #f3f7fe; border-radius: 0 8px 8px 0;
-               margin: 10px 0; }
-  #panel .wo.fa { border-color: var(--fa); background: #f7f2fd; }
-  #panel .wo b { display: block; margin-bottom: 4px; }
-  #panel .wo > div:not(.meta) { font-size: 14px; }
-  #panel ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
-  #panel li { margin-bottom: 4px; }
-  #panel .rules { border-left: 3px solid var(--rules); padding: 8px 12px; background: #fdf7ee; border-radius: 0 8px 8px 0;
-                  margin: 10px 0; font-size: 14px; }
-  .empty { color: var(--muted); }
-  #timeline { width: 100%; display: block; }
-  .tl-row { cursor: pointer; }
-  .tl-row:hover rect.bg, .tl-row.sel rect.bg { fill: #eef3f7; }
-  .how { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  .how .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-  .how .step b { display: block; margin-bottom: 4px; }
-  .how .step p { margin: 0; color: var(--muted); font-size: 14px; }
-  @media (max-width: 900px) { .how { grid-template-columns: 1fr 1fr; } }
-  .fine { color: var(--muted); font-size: 13px; }
-  footer { max-width: 1180px; margin: 0 auto; padding: 0 24px 40px; color: var(--muted); font-size: 13px; }
-  .tip { position: fixed; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px;
-         border-radius: 6px; opacity: 0; transition: opacity 0.1s; max-width: 260px; z-index: 10; }
+:root{color-scheme:light dark;
+  --sea:light-dark(#bfe3ee,#0f2a36);--land:light-dark(#fbfbf2,#0d1c24);--paper:light-dark(#ffffff,#13262f);
+  --ink:light-dark(#13242e,#e8f1f3);--muted:light-dark(#4d626e,#9fb4bd);--line:light-dark(#d9e3e3,#24404c);
+  --pipe:light-dark(#9fb2b8,#3d5a66);--brown:light-dark(#a8551b,#e08a4c);--mag:light-dark(#d6127e,#ff4fa8);
+  --deep:#0b3a4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--land);color:var(--ink);font:16.5px/1.55 Overpass,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.2vw,38px);max-width:24ch}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--muted);max-width:62ch;margin:12px 0 0}
+.mag{color:var(--mag);white-space:nowrap}
+.hero{background:var(--sea);padding-top:clamp(20px,3vw,36px)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
+.brand{font-weight:800;font-size:20px;display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.nav a:hover,.nav a:focus-visible{border-color:var(--ink);outline:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,3vw,48px);align-items:center}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}}
+.kicker{font-weight:600;color:var(--brown);margin:0 0 12px}
+.hero h1{font-size:clamp(32px,4.4vw,52px);max-width:16ch}
+.problem{margin:18px 0 0;max-width:50ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+@media(max-width:480px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--paper);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1;color:var(--mag);font-weight:800}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.3}
+.stat i{font-style:normal;color:var(--ink);font-weight:600}
+.mapcard{background:var(--land);border-radius:18px;padding:12px;box-shadow:0 18px 40px -24px rgba(11,58,77,.55)}
+.mapcard svg{width:100%;height:auto;display:block}
+.key{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted);padding:8px 6px 2px}
+.key span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block}
+.cap{font-size:14px;color:var(--muted);margin:10px 0 0}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:28px}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+.metric h3{font-size:19px;margin-bottom:4px}
+.metric p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.bar{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;gap:10px;margin:6px 0}
+.bar label{font-size:14px;font-weight:600}
+.bar div{height:32px;border-radius:6px;display:flex;align-items:center;padding:0 10px;font-weight:800;color:#fff;white-space:nowrap}
+.bar .c{background:var(--mag)}.bar .r{background:var(--brown)}
+.how{background:var(--deep);color:#e8f1f3}
+.how .lede{color:#a9c4cf}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{margin:0;color:#c3d6de;font-size:15px}
+.step .ic{height:40px;margin-bottom:10px;display:block}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;margin-top:28px}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
+.ticket{background:var(--paper);border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:0 14px 30px -22px rgba(19,36,46,.6)}
+.thead{background:var(--mag);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800}
+.tbody{padding:18px}
+.tmeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tmeta div{font-size:13px;color:var(--muted)}
+.tmeta b{display:block;color:var(--ink);font-size:16px}
+.tbody .sum{font-size:17px;font-weight:600;margin:0 0 12px}
+.tbody ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted)}
+.tbody li{margin-bottom:6px}
+.tfoot{border-top:1px dashed var(--line);padding:12px 18px;font-size:14px;color:var(--muted)}
+.quote{border-left:4px solid var(--brown);padding:4px 0 4px 16px;margin:0 0 18px}
+.quote p{margin:0 0 6px;font-size:17px}
+.quote cite{font-style:normal;font-size:13px;color:var(--muted)}
+.points{margin:0;padding:0;list-style:none}
+.points li{padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
+.points b{display:block;color:var(--ink)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 16px}
+.tabs button{font:inherit;font-weight:600;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--land);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.xgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.xgrid{grid-template-columns:1fr}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel h3{font-size:21px;margin-bottom:6px}
+.panel .m{font-size:14px;color:var(--muted);margin:0 0 10px}
+.panel .wo{border-left:4px solid var(--mag);padding:8px 12px;margin:10px 0;background:color-mix(in srgb,var(--mag) 6%,transparent);border-radius:0 8px 8px 0;font-size:14px}
+.panel .wo b{display:block;font-size:15px}
+.panel .wo ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+.panel .rl{border-left:4px solid var(--brown);padding:8px 12px;font-size:14px;background:color-mix(in srgb,var(--brown) 7%,transparent);border-radius:0 8px 8px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;margin-bottom:8px}
+.score{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}
+.score th,.score td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.score th{font-size:13px;color:var(--muted);font-weight:600}
+.score td:first-child{font-weight:700}
+.scroll{overflow-x:auto}
+.tl{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+.tlh,.tlr{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;align-items:center}
+.tlh .mo{position:relative;height:18px;font-size:12px;color:var(--muted)}
+.tlh .mo span{position:absolute;top:0}
+.tlr{min-height:30px;cursor:pointer;border-radius:6px;padding:0 4px;background:none;border:0;font:inherit;color:inherit;width:100%;text-align:left}
+.tlr:hover,.tlr:focus-visible,.tlr.sel{background:color-mix(in srgb,var(--sea) 60%,transparent);outline:none}
+.tlr .nm{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:22px;display:block}
+.run{position:absolute;top:8px;height:6px;border-radius:3px;background:var(--pipe)}
+.run.miss{background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.pin{position:absolute;top:4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--mag);border:2px solid var(--paper)}
+.tri{position:absolute;top:3px;margin-left:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid var(--brown)}
+.fails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+@media(max-width:860px){.fails{grid-template-columns:1fr}}
+.fails div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.fails b{display:block;margin-bottom:4px;font-size:18px}
+.fails p{margin:0;font-size:15px;color:var(--muted)}
+footer{background:var(--deep);color:#a9c4cf;font-size:14px}
+footer a{color:#fff}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--land);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;z-index:9;max-width:260px}
+@media(prefers-reduced-motion:no-preference){.nav a,.tabs button{transition:border-color .15s,background .15s}}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>LeakHunter</h1>
-    <p>A Claude agent watches a city water network through its sensors, finds leaks, and writes the work order for the
-       repair crew. It is scored against a rules-based detector on a year of data it never saw during development.</p>
-    <div class="links">
-      <a href="https://github.com/Yasind24/leakhunter">Code on GitHub</a>
-      <a href="https://github.com/Yasind24/leakhunter/blob/main/EVALS.md">Evaluation method</a>
-      <a href="#how">How it works</a>
+
+<section class="band hero">
+  <div class="in">
+    <div class="top">
+      <div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3C10 9 6 13 6 17.5a8 8 0 0 0 16 0C22 13 18 9 14 3Z" fill="#0b3a4d"/><circle cx="17.5" cy="17" r="3.2" fill="none" stroke="#d6127e" stroke-width="2"/><path d="M19.8 19.3l3 3" stroke="#d6127e" stroke-width="2.2" stroke-linecap="round"/></svg>LeakHunter</div>
+      <nav class="nav"><a href="#how">How it works</a><a href="#explore">Explore every leak</a><a href="https://github.com/Yasind24/leakhunter">Code on GitHub</a></nav>
     </div>
-  </div>
-</header>
-<main>
-  <div class="tabs" id="years"></div>
-
-  <div class="card"><div class="score" id="score"></div></div>
-  <p class="fine" id="scorenote"></p>
-
-  <h2>Where the leaks were</h2>
-  <div class="grid2">
-    <div class="card">
-      <svg id="map" role="img" aria-label="Map of the L-Town water network with leaks"></svg>
-      <div class="legend">
-        <span><i class="dot" style="background:var(--both)"></i>Found by both</span>
-        <span><i class="dot" style="background:var(--agent)"></i>Claude only</span>
-        <span><i class="dot" style="background:var(--rules)"></i>Rules only</span>
-        <span><i class="dot" style="border:2px solid var(--missed);background:#fff"></i>Missed by both</span>
-        <span><svg width="12" height="12"><path d="M2 2L10 10M10 2L2 10" stroke="var(--fa)" stroke-width="2.4"/></svg>Claude false alarm</span>
-        <span><i class="dot" style="background:#26323b;width:6px;height:6px"></i>Pressure sensor</span>
+    <div class="hgrid">
+      <div>
+        <p class="kicker">A Claude agent for leak detection in water networks</p>
+        <h1>Claude found <span class="mag" id="hFound">10 of 23</span> hidden leaks in a year of data it had never seen</h1>
+        <p class="problem">Cities lose a large share of their treated water to leaking pipes before it reaches a tap, about 126 billion m³ a year worldwide (World Bank estimate). LeakHunter watches a town's pressure and flow sensors, works out which pipe is leaking, and writes the work order for the repair crew.</p>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div>
+        <div class="mapcard">
+          <svg id="hero" role="img" aria-label="Map of the L-Town network with the 2019 leaks marked"></svg>
+          <div class="key"><span><i class="sw" style="background:var(--mag)"></i>Found by Claude</span><span><i class="sw" style="background:var(--brown)"></i>Found by rules only</span><span><i class="sw" style="border:2px solid var(--ink);opacity:.45"></i>Missed</span><span><i class="sw" style="background:var(--ink);width:6px;height:6px"></i>Pressure sensor</span></div>
+        </div>
+        <p class="cap">L-Town: 782 junctions, 33 pressure sensors, and all 23 leaks of 2019.</p>
       </div>
     </div>
-    <div class="card" id="panel"><p class="empty">Click a leak on the map or the timeline to see what happened, and
-      the work order Claude wrote.</p></div>
   </div>
+</section>
 
-  <h2>The year, leak by leak</h2>
-  <div class="card"><svg id="timeline" role="img" aria-label="Timeline of leaks and detections"></svg>
-    <div class="legend">
-      <span><svg width="14" height="10"><rect y="2" width="14" height="6" rx="3" fill="#cfd8df"/></svg>Leak running</span>
-      <span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--agent)"/></svg>Claude work order</span>
-      <span><svg width="12" height="12"><path d="M6 1L11 11H1Z" fill="var(--rules)"/></svg>Rules alarm</span>
+<section class="band">
+  <div class="in">
+    <h2>Against a rules-based detector with the same tools, Claude did better on every measure</h2>
+    <p class="lede">2019 was held out. The prompt was tuned on 2018 and frozen, then the agent replayed 2019 once, day by day, never seeing the future. The rules baseline gets the same sensors and the same hydraulic localiser.</p>
+    <div class="cmp" id="cmp"></div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="in">
+    <h2>How LeakHunter works</h2>
+    <p class="lede">The loop a control-room engineer runs, turned into an agent with real hydraulic tools.</p>
+    <div class="flow">
+      <div class="step"><svg class="ic" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 30h52" stroke="#4fa8c4" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="30" r="6" fill="#e8f1f3"/><circle cx="42" cy="30" r="6" fill="#e8f1f3"/><path d="M18 22V8M42 22V12" stroke="#e8f1f3" stroke-width="2"/></svg><h3>1. Sensors</h3><p>33 pressure sensors, 3 flow meters and a tank level, every 5 minutes, from the BattLeDIM L-Town benchmark.</p></div>
+      <div class="step"><svg class="ic" viewBox="0 0 60 40" aria-hidden="true"><rect x="6" y="6" width="22" height="28" rx="4" fill="#4fa8c4"/><rect x="32" y="6" width="22" height="13" rx="4" fill="#e8f1f3"/><rect x="32" y="21" width="22" height="13" rx="4" fill="#e8f1f3" opacity=".6"/></svg><h3>2. Tools</h3><p>Night-flow checks, pressure residuals, change points and a hydraulic model that ranks pipes. Served as an MCP server.</p></div>
+      <div class="step"><svg class="ic" viewBox="0 0 60 40" aria-hidden="true"><circle cx="30" cy="20" r="15" fill="#ff4fa8"/><path d="M23 20h14M30 13v14" stroke="#0b3a4d" stroke-width="3" stroke-linecap="round"/></svg><h3>3. Claude decides</h3><p>Woken by an alarm or a weekly sweep, it investigates and chooses: send a crew, accept the change, or keep watching.</p></div>
+      <div class="step"><svg class="ic" viewBox="0 0 60 40" aria-hidden="true"><rect x="12" y="4" width="36" height="32" rx="4" fill="#e8f1f3"/><path d="M19 14h22M19 21h22M19 28h12" stroke="#0b3a4d" stroke-width="2.5" stroke-linecap="round"/></svg><h3>4. Work order</h3><p>A ticket a crew lead can act on. Every number in it must trace back to a tool result, or it fails the grounding check.</p></div>
     </div>
   </div>
+</section>
 
-  <h2 id="how">How it works</h2>
-  <div class="how">
-    <div class="step"><b>1. Sensors</b><p>L-Town, a 782-junction town from the BattLeDIM benchmark: 33 pressure sensors,
-      3 flow meters and a tank level, every 5 minutes for two years, with every leak recorded.</p></div>
-    <div class="step"><b>2. Tools</b><p>Night-flow checks, pressure residuals, change-point search and a hydraulic
-      model that ranks which pipe best explains a pressure drop. Served as an MCP server.</p></div>
-    <div class="step"><b>3. Agent</b><p>Claude is woken by an alarm or a weekly sweep, investigates with the tools,
-      and decides: issue a work order, accept the change, or keep watching. It never sees the future.</p></div>
-    <div class="step"><b>4. Exam</b><p>Prompt tuned on 2018 only, then frozen. 2019 was scored once. Every number in a
-      work order must trace back to a tool result, or the work order fails the grounding check.</p></div>
+<section class="band">
+  <div class="in">
+    <h2>What Claude hands the repair crew</h2>
+    <p class="lede">A real work order from the 2019 run, unedited, and what Claude did when the same leak raised the alarm again three days later.</p>
+    <div class="tgrid">
+      <div class="ticket" id="ticket"></div>
+      <div>
+        <blockquote class="quote"><p>“No new work order. One would send a second crew to the same 200 m stretch. … WO-2019-001 should be raised from ‘this week’ to immediate. The leak is now about 32 m³/h, more than three times the original estimate.”</p><cite>Claude's review on 19 January 2019, when the alarm fired again</cite></blockquote>
+        <ul class="points">
+          <li><b>It holds back when the evidence is thin.</b>Quiet weeks get a one-line verdict. A crew is sent only when pressure, location fit and night flow agree.</li>
+          <li><b>It remembers what it has reported.</b>Open work orders are one of its tools, so a growing leak gets escalated instead of reported twice.</li>
+          <li><b>It shows its working.</b>All <span id="ground">13 of 13</span> work orders in 2019 passed the automatic check that every figure comes from a tool result.</li>
+        </ul>
+      </div>
+    </div>
   </div>
-  <p class="fine">A detection counts if the leak is running and the work order names a pipe within 300 m of it along
-    the network. Water saved is the share of leaked water that would not have been lost had the crew repaired the
-    leak on the day of detection.</p>
-</main>
-<footer>
-  Data: BattLeDIM 2020, L-Town (Vrachimis et al., KIOS Research Center, CC BY 4.0), regenerated with WNTR.
-  LeakHunter is a clean-room personal project on public data. Code MIT.
+</section>
+
+<section class="band" id="explore" style="background:var(--sea)">
+  <div class="in">
+    <h2>Explore every leak, in both years</h2>
+    <p class="lede">2018 is the practice year the prompt was tuned on, and 2019 is the exam. Click a leak on the map or a row in the timeline.</p>
+    <div class="tabs" id="tabs"></div>
+    <div class="xgrid">
+      <div class="mapcard"><svg id="map" role="img" aria-label="Interactive map of leaks"></svg>
+        <div class="key"><span><i class="sw" style="background:var(--mag)"></i>Found by Claude</span><span><i class="sw" style="background:var(--brown)"></i>Rules only</span><span><i class="sw" style="border:2px solid var(--ink);opacity:.45"></i>Missed</span><span><svg width="12" height="12" aria-hidden="true"><path d="M2 2L10 10M10 2L2 10" stroke="var(--mag)" stroke-width="2.6"/></svg>Claude false alarm</span></div>
+      </div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="tl" id="tl"></div>
+    <p class="cap">Grey bar: leak running. <span style="color:var(--mag);font-weight:800">●</span> Claude's work order. <span style="color:var(--brown);font-weight:800">▲</span> Rules alarm.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="in">
+    <h2>Where it still falls short</h2>
+    <div class="fails">
+      <div><b>Small, slow leaks</b><p>Most misses leak 5 to 11 m³/h, about 1% of the town's demand. They move night pressure by millimetres, too little for either system to tell apart from normal drift.</p></div>
+      <div><b>Many leaks at once</b><p>By autumn 2019 more than ten leaks run together. Each new one is a small change on a crowded signal, so locations get fuzzier.</p></div>
+      <div><b>One near miss</b><p>The single false alarm was a real burst placed 304 m from the leaking pipe, 4 m outside the 300 m scoring radius fixed before the exam.</p></div>
+    </div>
+    <p class="cap" style="margin-top:20px">Method, per-leak tables and the full failure analysis: <a href="https://github.com/Yasind24/leakhunter/blob/main/EVALS.md">EVALS.md</a>.</p>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="in">
+    Data: BattLeDIM 2020, L-Town (Vrachimis et al., KIOS Research Center, CC BY 4.0), regenerated with WNTR. The 2019 exam ran on Claude Opus 5.5 through Claude Code. LeakHunter is a clean-room personal project on public data, MIT licensed. <a href="https://github.com/Yasind24/leakhunter">github.com/Yasind24/leakhunter</a>
+  </div>
 </footer>
 <div class="tip" id="tip"></div>
 
 <script>
-"use strict";
-const $ = (id) => document.getElementById(id);
-const NS = "http://www.w3.org/2000/svg";
-const COLORS = { both: "var(--both)", agent: "var(--agent)", rules: "var(--rules)", missed: "var(--missed)" };
-const LABEL = { both: "Found by both", agent: "Found by Claude only", rules: "Found by the rules only",
-                missed: "Missed by both" };
-let NET, RES, YEAR, SEL = null, leakEls = {};
-
-function el(tag, attrs = {}, parent) {
-  const e = document.createElementNS(NS, tag);
-  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
-  if (parent) parent.appendChild(e);
-  return e;
-}
-function h(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
-const fmt = (n, d = 0) => n == null ? "–" : Number(n).toLocaleString("en-GB", { maximumFractionDigits: d, minimumFractionDigits: d });
-const day = (s) => new Date(String(s).slice(0, 10) + "T00:00:00Z");
-const addDays = (s, d) => new Date(day(s).getTime() + d * 864e5).toISOString().slice(0, 10);
+{
+const $ = id => document.getElementById(id);
+const SVGNS = "http://www.w3.org/2000/svg";
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n, d = 0) => n == null ? "–" : Number(n).toLocaleString("en-GB", {maximumFractionDigits: d, minimumFractionDigits: d});
+const dayMs = s => Date.parse(String(s).slice(0, 10) + "T00:00:00Z");
+const addDays = (s, d) => new Date(dayMs(s) + d * 864e5).toISOString().slice(0, 10);
+const col = {claude: "var(--mag)", rules: "var(--brown)"};
 const tip = $("tip");
-function showTip(ev, text) { tip.textContent = text; tip.style.opacity = 1; tip.style.left = (ev.clientX + 12) + "px"; tip.style.top = (ev.clientY + 12) + "px"; }
-function hideTip() { tip.style.opacity = 0; }
+const showTip = (e, t) => { tip.textContent = t; tip.style.opacity = 1; tip.style.left = e.clientX + 12 + "px"; tip.style.top = e.clientY + 12 + "px"; };
+const hideTip = () => { tip.style.opacity = 0; };
+let NET, RES, LINKS, BOX, MAPG, YEAR = "2019", SEL = null;
 
-Promise.all([fetch("data/network.json").then(r => r.json()), fetch("data/results.json").then(r => r.json())])
-  .then(([net, res]) => { NET = net; RES = res; init(); })
-  .catch(() => { $("score").textContent = "Could not load the results data."; });
-
-function init() {
-  const years = Object.keys(RES).sort();
-  const tabs = $("years");
-  years.forEach(y => {
-    const b = h("button", y + (RES[y].held_out ? " · exam (held out)" : " · practice"));
-    b.addEventListener("click", () => setYear(y));
-    b.dataset.y = y; tabs.appendChild(b);
-  });
-  const note = h("span", "", "note"); note.id = "yearnote"; tabs.appendChild(note);
-  drawNetwork();
-  setYear(years.includes("2019") ? "2019" : years[0]);
-}
+function el(tag, a, parent) { const e = document.createElementNS(SVGNS, tag); for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; }
+const xy = n => { const c = NET.nodes[n]; return [c[0], -c[1]]; };
+const mid = p => { const l = LINKS[p]; if (!l) return null; const a = xy(l[1]), b = xy(l[2]); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; };
 
 function leaks(y) {
   const A = RES[y].agent.per_leak, R = RES[y].rules.per_leak;
-  return A.map((a, i) => {
-    const r = R[i] || {};
-    const status = a.found && r.found ? "both" : a.found ? "agent" : r.found ? "rules" : "missed";
-    return { ...a, rules: r, status, i };
-  });
+  return A.map((a, i) => ({...a, i, rules: R[i] || {}, status: a.found ? "claude" : (R[i] || {}).found ? "rules" : "missed"}));
 }
 
-function setYear(y) {
-  YEAR = y; SEL = null;
-  document.querySelectorAll("#years button").forEach(b => b.classList.toggle("on", b.dataset.y === y));
-  $("yearnote").textContent = RES[y].held_out
-    ? "The agent was frozen before this year was opened."
-    : "The year the prompt was tuned on.";
-  drawScore(); drawLeaks(); drawTimeline();
-  $("panel").replaceChildren(h("p", "Click a leak on the map or the timeline to see what happened, and the work order Claude wrote.", "empty"));
-}
-
-function drawScore() {
-  const { rules, agent } = RES[YEAR];
-  const box = $("score"); box.replaceChildren();
-  ["", "Leaks found", "False alarms", "Water saved", "Days to detect", "Location error"].forEach(t => box.appendChild(h("div", t, "h")));
-  const rows = [
-    ["Rules baseline", "var(--rules)", rules, "z-score alarms + the same hydraulic localiser"],
-    ["Claude agent", "var(--agent)", agent, agentSub(agent)],
-  ];
-  const better = {
-    found: Math.max(rules.found, agent.found), false_alarms: Math.min(rules.false_alarms, agent.false_alarms),
-    water_saved_pct: Math.max(rules.water_saved_pct, agent.water_saved_pct),
-    median_days_to_detect: Math.min(rules.median_days_to_detect ?? 1e9, agent.median_days_to_detect ?? 1e9),
-    median_location_error_m: Math.min(rules.median_location_error_m ?? 1e9, agent.median_location_error_m ?? 1e9),
-  };
-  for (const [name, color, s, sub] of rows) {
-    const c = h("div", "", "sys"); const d = h("i", "", "dot"); d.style.background = color; c.append(d, h("span", name));
-    const wrap = h("div"); wrap.append(c, h("span", sub, "sub")); box.appendChild(wrap);
-    const cell = (v, key, text, subt) => {
-      const e = h("div", "", "num" + (v === better[key] && rules[key] !== agent[key] ? " best" : ""));
-      e.append(document.createTextNode(text)); if (subt) e.append(h("span", subt, "sub")); box.appendChild(e);
-    };
-    cell(s.found, "found", `${s.found} / ${s.leaks}`, `${fmt(s.recall * 100)}% of leaks`);
-    cell(s.false_alarms, "false_alarms", fmt(s.false_alarms), s.duplicates ? `+${s.duplicates} duplicate` : "crews sent for nothing");
-    cell(s.water_saved_pct, "water_saved_pct", fmt(s.water_saved_pct, 1) + "%", `${fmt(s.water_saved_m3 / 1000)}k of ${fmt(s.water_lost_m3 / 1000)}k m³`);
-    cell(s.median_days_to_detect, "median_days_to_detect", fmt(s.median_days_to_detect, 1), "median, after start");
-    cell(s.median_location_error_m, "median_location_error_m", fmt(s.median_location_error_m) + " m", "median, along pipes");
-  }
-  const a = agent;
-  const cost = a.cost_usd ? `$${fmt(a.cost_usd, 2)} of API usage` : a.notional_cost_usd ? `run on a Claude subscription via Claude Code (about $${fmt(a.notional_cost_usd, 0)} at API prices)` : "";
-  $("scorenote").textContent = `Claude: ${a.reviews} reviews over the year, ${a.grounded_work_orders} of ${a.work_orders.length} work orders fully grounded in tool results${cost ? ", " + cost : ""}. Green marks the better number.`;
-}
-function agentSub(a) {
-  const m = String(a.model || "");
-  const name = m.includes("opus") ? "Claude Opus 5.5" : m.includes("sonnet") ? "Claude Sonnet 5.5" : m.includes("haiku") ? "Claude Haiku 5.5" : m;
-  return name + (m.startsWith("claude-code") ? ", via Claude Code" : ", via the API");
-}
-
-// ---------------- map ----------------
-let VIEW, G;
-function xy(n) { const c = NET.nodes[n]; return [c[0], -c[1]]; }
-function pipeMid(p) {
-  const l = NET.links.find(l => l[0] === p); if (!l) return null;
-  const a = xy(l[1]), b = xy(l[2]); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-}
-function drawNetwork() {
-  const svg = $("map");
+function baseMap(svg) {
   const xs = Object.values(NET.nodes).map(c => c[0]), ys = Object.values(NET.nodes).map(c => -c[1]);
-  const pad = 80, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad;
-  const w = Math.max(...xs) - x0 + pad, hgt = Math.max(...ys) - y0 + pad;
-  VIEW = { x0, y0, w, h: hgt, s: w / 900 };
-  svg.setAttribute("viewBox", `${x0} ${y0} ${w} ${hgt}`);
-  G = el("g", {}, svg);
-  const pipes = el("g", { stroke: "var(--pipe)", "stroke-linecap": "round", fill: "none" }, G);
-  for (const [id, a, b, dia, kind] of NET.links) {
+  const pad = 70, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
+  BOX = {s: w / 800};
+  svg.setAttribute("viewBox", `${x0} ${y0} ${w} ${h}`);
+  const g = el("g", {stroke: "var(--pipe)", "stroke-linecap": "round", fill: "none"}, svg);
+  for (const [id, a, b, dia] of NET.links) {
     const [x1, y1] = xy(a), [x2, y2] = xy(b);
-    const sw = VIEW.s * (dia >= 300 ? 2.6 : dia >= 150 ? 1.6 : 1);
-    el("line", { x1, y1, x2, y2, "stroke-width": sw, ...(kind !== "Pipe" ? { stroke: "#7d8b96" } : {}) }, pipes);
+    el("line", {x1, y1, x2, y2, "stroke-width": BOX.s * (dia >= 300 ? 3.2 : dia >= 150 ? 2 : 1.2)}, g);
   }
   for (const n of [...NET.reservoirs, ...NET.tanks]) {
-    const [x, y] = xy(n);
-    el("rect", { x: x - 9 * VIEW.s, y: y - 9 * VIEW.s, width: 18 * VIEW.s, height: 18 * VIEW.s, rx: 3 * VIEW.s, fill: "var(--water)" }, G)
-      .addEventListener("mousemove", ev => showTip(ev, n.startsWith("T") ? `Tank ${n}` : `Reservoir ${n}`));
+    const [x, y] = xy(n), r = 11 * BOX.s;
+    el("rect", {x: x - r, y: y - r, width: 2 * r, height: 2 * r, rx: 3 * BOX.s, fill: "#2b7fa3"}, svg);
   }
-  const sens = el("g", {}, G);
-  for (const n of NET.sensors) {
-    const [x, y] = xy(n);
-    const c = el("circle", { cx: x, cy: y, r: 3.2 * VIEW.s, fill: "#26323b" }, sens);
-    c.addEventListener("mousemove", ev => showTip(ev, `Pressure sensor ${n}`)); c.addEventListener("mouseleave", hideTip);
-  }
-  el("g", { id: "leaks" }, G);
-  // zoom and pan
-  let drag = null;
-  svg.addEventListener("wheel", ev => {
-    ev.preventDefault();
-    const vb = svg.viewBox.baseVal, k = ev.deltaY > 0 ? 1.15 : 1 / 1.15;
-    const r = svg.getBoundingClientRect();
-    const mx = vb.x + (ev.clientX - r.left) / r.width * vb.width, my = vb.y + (ev.clientY - r.top) / r.height * vb.height;
-    const nw = Math.min(VIEW.w, vb.width * k), nh = nw * VIEW.h / VIEW.w;
-    svg.setAttribute("viewBox", `${mx - (mx - vb.x) * nw / vb.width} ${my - (my - vb.y) * nh / vb.height} ${nw} ${nh}`);
-  }, { passive: false });
-  svg.addEventListener("pointerdown", ev => { drag = { x: ev.clientX, y: ev.clientY, vb: { ...svg.viewBox.baseVal } }; });
-  window.addEventListener("pointerup", () => drag = null);
-  svg.addEventListener("pointermove", ev => {
-    if (!drag) return;
-    const r = svg.getBoundingClientRect(), vb = drag.vb;
-    const dx = (ev.clientX - drag.x) / r.width * vb.width, dy = (ev.clientY - drag.y) / r.height * vb.height;
-    svg.setAttribute("viewBox", `${vb.x - dx} ${vb.y - dy} ${vb.width} ${vb.height}`);
-  });
-  svg.addEventListener("dblclick", () => svg.setAttribute("viewBox", `${VIEW.x0} ${VIEW.y0} ${VIEW.w} ${VIEW.h}`));
+  for (const n of NET.sensors) { const [x, y] = xy(n); el("circle", {cx: x, cy: y, r: 3.4 * BOX.s, fill: "var(--ink)", opacity: .7}, svg); }
+  return el("g", {}, svg);
 }
 
-function drawLeaks() {
-  const g = $("leaks"); g.replaceChildren(); leakEls = {};
-  const s = VIEW.s;
-  // agent false alarms
-  for (const d of RES[YEAR].agent.detections.filter(d => d.outcome === "false_alarm")) {
-    const m = pipeMid(d.pipe); if (!m) continue;
-    const k = 8 * s;
-    const x = el("path", { d: `M${m[0] - k} ${m[1] - k}L${m[0] + k} ${m[1] + k}M${m[0] + k} ${m[1] - k}L${m[0] - k} ${m[1] + k}`,
-                           stroke: "var(--fa)", "stroke-width": 3.2 * s, "stroke-linecap": "round", style: "cursor:pointer" }, g);
-    x.addEventListener("mousemove", ev => showTip(ev, `False alarm: ${d.id} sent a crew to ${d.pipe} on ${String(d.detected_at).slice(0, 10)}`));
-    x.addEventListener("mouseleave", hideTip);
-    x.addEventListener("click", () => showFalseAlarm(d));
+function drawLeakMarks(g, y, interactive) {
+  g.replaceChildren();
+  const s = BOX.s;
+  if (interactive) for (const d of RES[y].agent.detections.filter(d => d.outcome === "false_alarm")) {
+    const m = mid(d.pipe); if (!m) continue; const k = 9 * s;
+    const p = el("path", {d: `M${m[0]-k} ${m[1]-k}L${m[0]+k} ${m[1]+k}M${m[0]+k} ${m[1]-k}L${m[0]-k} ${m[1]+k}`, stroke: "var(--mag)", "stroke-width": 3.6 * s, "stroke-linecap": "round", style: "cursor:pointer"}, g);
+    p.addEventListener("mousemove", e => showTip(e, `False alarm: crew sent to ${d.pipe} on ${String(d.detected_at).slice(0, 10)}`));
+    p.addEventListener("mouseleave", hideTip);
+    p.addEventListener("click", () => showFalse(d));
   }
-  for (const L of leaks(YEAR)) {
-    const m = pipeMid(L.pipe); if (!m) continue;
-    const big = (L.peak_m3_per_h || 10) > 40;
-    const r = (big ? 11 : 8) * s;
-    const grp = el("g", { style: "cursor:pointer" }, g);
-    el("circle", { cx: m[0], cy: m[1], r: r * 1.9, fill: COLORS[L.status], opacity: 0.16 }, grp);
-    el("circle", { cx: m[0], cy: m[1], r, fill: L.status === "missed" ? "#fff" : COLORS[L.status],
-                   stroke: L.status === "missed" ? "var(--missed)" : "#fff", "stroke-width": 2.4 * s }, grp);
-    grp.addEventListener("mousemove", ev => showTip(ev, `${L.pipe} · ${L.kind} · ${LABEL[L.status]}`));
+  for (const L of leaks(y)) {
+    const m = mid(L.pipe); if (!m) continue;
+    const r = (L.kind === "abrupt" ? 12 : 9.5) * s, miss = L.status === "missed";
+    const grp = el("g", {style: interactive ? "cursor:pointer" : ""}, g);
+    if (!miss) el("circle", {cx: m[0], cy: m[1], r: r * 2.1, fill: col[L.status], opacity: .18}, grp);
+    el("circle", {cx: m[0], cy: m[1], r, fill: miss ? "var(--land)" : col[L.status], stroke: miss ? "var(--ink)" : "var(--land)", "stroke-opacity": miss ? .5 : 1, "stroke-width": 2.6 * s}, grp);
+    if (interactive && SEL === L.i) el("circle", {cx: m[0], cy: m[1], r: r * 2.4, fill: "none", stroke: "var(--ink)", "stroke-width": 2.4 * s}, grp);
+    grp.addEventListener("mousemove", e => showTip(e, `${L.pipe} · ${L.kind === "abrupt" ? "burst" : "slow leak"} · ${L.status === "claude" ? "found by Claude" : L.status === "rules" ? "found by rules only" : "missed"}`));
     grp.addEventListener("mouseleave", hideTip);
-    grp.addEventListener("click", () => select(L.i));
-    leakEls[L.i] = grp;
+    if (interactive) grp.addEventListener("click", () => select(L.i));
   }
 }
 
-// ---------------- timeline ----------------
-function drawTimeline() {
-  const svg = $("timeline"); svg.replaceChildren();
+function hero() {
+  const a = RES["2019"].agent, r = RES["2019"].rules;
+  $("hFound").textContent = `${a.found} of ${a.leaks}`;
+  const stats = [
+    [`${fmt(a.water_saved_pct, 0)}%`, `of leaked water saved. <i>Rules: ${fmt(r.water_saved_pct, 0)}%</i>`],
+    [`${fmt(a.median_days_to_detect, 0)}d`, `median days to find a leak. <i>Rules: ${fmt(r.median_days_to_detect, 0)} days</i>`],
+    [`${fmt(a.median_location_error_m)} m`, `median distance to the leaking pipe. <i>Rules: ${fmt(r.median_location_error_m)} m</i>`],
+  ];
+  $("stats").innerHTML = stats.map(([b, t]) => `<div class="stat"><b>${esc(b)}</b><span>${t}</span></div>`).join("");
+  drawLeakMarks(baseMap($("hero")), "2019", false);
+  $("ground").textContent = `${a.grounded_work_orders} of ${a.work_orders.length}`;
+}
+
+function compare() {
+  const a = RES["2019"].agent, r = RES["2019"].rules;
+  const rows = [
+    ["Leaks found", "Out of the 23 leaks in 2019. More is better.", a.found, r.found, v => `${v} of 23`],
+    ["Water saved", "Share of leaked water not lost, had crews fixed each leak on the day it was reported.", a.water_saved_pct, r.water_saved_pct, v => `${fmt(v, 1)}%`],
+    ["Days to detect", "Median days from a leak starting to a work order. Shorter is better.", a.median_days_to_detect, r.median_days_to_detect, v => `${fmt(v, 1)} days`],
+    ["Location error", "Median distance along the pipes from the named pipe to the leak. Shorter is better.", a.median_location_error_m, r.median_location_error_m, v => `${fmt(v)} m`],
+  ];
+  $("cmp").innerHTML = rows.map(([t, p, av, rv, f]) => {
+    const mx = Math.max(av, rv);
+    return `<div class="metric"><h3>${esc(t)}</h3><p>${esc(p)}</p>
+      <div class="bar"><label>Claude</label><div class="c" style="width:${Math.max(18, av / mx * 100)}%">${esc(f(av))}</div></div>
+      <div class="bar"><label>Rules</label><div class="r" style="width:${Math.max(18, rv / mx * 100)}%">${esc(f(rv))}</div></div></div>`;
+  }).join("") + `<p class="cap" style="grid-column:1/-1">Each made 1 false alarm. Claude also sent 2 repeat orders for leaks it had already reported. The 2019 run took 122 reviews and 82 minutes on Claude Opus 5.5 via Claude Code.</p>`;
+}
+
+function ticket() {
+  const W = RES["2019"].agent.work_orders, w = W.find(w => w.id === "WO-2019-001") || W[0];
+  const L = leaks("2019").find(l => l.detection_id === w.id);
+  $("ticket").innerHTML = `<div class="thead"><span>Work order ${esc(w.id)}</span><span>Pipe ${esc(w.pipe)}, issued ${esc(w.issued)}</span></div>
+    <div class="tbody"><div class="tmeta"><div>Confidence<b>${esc(w.confidence)}</b></div><div>Urgency<b>${esc(String(w.urgency).replace("_", " "))}</b></div><div>Estimated leak<b>${fmt(w.est_leak_m3_per_h, 1)} m³/h</b></div></div>
+    <p class="sum">${esc(w.summary)}</p><ul>${(w.evidence || []).map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>
+    ${L ? `<div class="tfoot">Outcome: the real burst was on ${esc(L.pipe)}, ${fmt(L.distance_m)} m away, starting ${esc(L.start)}. Claude reported it ${fmt(L.days_to_detect, 1)} days after it began.</div>` : ""}`;
+}
+
+function explore() {
+  document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.y === YEAR));
+  drawLeakMarks(MAPG, YEAR, true);
+  timeline();
+  if (SEL == null) overview();
+}
+
+function overview() {
+  const a = RES[YEAR].agent, r = RES[YEAR].rules;
+  const rows = [["Leaks found", `${a.found} of ${a.leaks}`, `${r.found} of ${r.leaks}`], ["False alarms", a.false_alarms, r.false_alarms],
+    ["Water saved", `${fmt(a.water_saved_pct, 1)}%`, `${fmt(r.water_saved_pct, 1)}%`], ["Days to detect", fmt(a.median_days_to_detect, 1), fmt(r.median_days_to_detect, 1)],
+    ["Location error", `${fmt(a.median_location_error_m)} m`, `${fmt(r.median_location_error_m)} m`]];
+  $("panel").innerHTML = `<h3>${YEAR === "2019" ? "2019, the held-out exam" : "2018, the practice year"}</h3>
+    <p class="m">${YEAR === "2019" ? "The agent was frozen before this year was opened." : "The year the prompt was tuned on. Claude ran through the API here."}</p>
+    <div class="scroll"><table class="score"><thead><tr><th></th><th>Claude</th><th>Rules</th></tr></thead><tbody>${rows.map(x => `<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join("")}</tbody></table></div>
+    <p class="m" style="margin-top:14px">Click a leak on the map or a row in the timeline for its story.</p>`;
+}
+
+function timeline() {
   const Ls = leaks(YEAR).sort((a, b) => a.start.localeCompare(b.start));
-  const W = 1100, left = 150, right = 20, rowH = 22, top = 26;
-  const H = top + Ls.length * rowH + 10;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  const t0 = day(`${YEAR}-01-01`).getTime(), t1 = day(`${YEAR}-12-31`).getTime() + 864e5;
-  const X = (s) => left + (day(s).getTime() - t0) / (t1 - t0) * (W - left - right);
-  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  months.forEach((mo, i) => {
-    const x = X(`${YEAR}-${String(i + 1).padStart(2, "0")}-01`);
-    el("line", { x1: x, x2: x, y1: top - 6, y2: H, stroke: "#eef1f4" }, svg);
-    el("text", { x: x + 4, y: 14, "font-size": 11, fill: "#5b6b78" }, svg).textContent = mo;
-  });
-  Ls.forEach((L, k) => {
-    const y = top + k * rowH;
-    const row = el("g", { class: "tl-row" + (SEL === L.i ? " sel" : "") }, svg);
-    el("rect", { class: "bg", x: 0, y, width: W, height: rowH, fill: "transparent" }, row);
-    const lab = el("text", { x: 8, y: y + 15, "font-size": 12, fill: "#14212b" }, row);
-    lab.textContent = `${L.pipe}  ${L.kind}${L.peak_m3_per_h ? ` · ${fmt(L.peak_m3_per_h)} m³/h` : ""}`;
+  const t0 = dayMs(`${YEAR}-01-01`), t1 = dayMs(`${+YEAR + 1}-01-01`);
+  const X = s => Math.min(100, Math.max(0, (dayMs(s) - t0) / (t1 - t0) * 100));
+  const mo = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const head = `<div class="tlh"><span></span><div class="mo">${mo.map((m, i) => `<span style="left:${X(`${YEAR}-${String(i + 1).padStart(2, "0")}-01`)}%">${m}</span>`).join("")}</div></div>`;
+  $("tl").innerHTML = head + Ls.map(L => {
     const end = L.end || `${YEAR}-12-31`;
-    el("rect", { x: X(L.start), y: y + 8, width: Math.max(3, X(end) - X(L.start)), height: 6, rx: 3,
-                 fill: L.status === "missed" ? "#f1c9c9" : "#cfd8df" }, row);
-    if (L.rules.found) {
-      const x = X(addDays(L.start, L.rules.days_to_detect)), yy = y + 11;
-      el("path", { d: `M${x} ${yy - 6}L${x + 6} ${yy + 5}L${x - 6} ${yy + 5}Z`, fill: "var(--rules)" }, row);
-    }
-    if (L.found) el("circle", { cx: X(addDays(L.start, L.days_to_detect)), cy: y + 11, r: 5.5, fill: "var(--agent)", stroke: "#fff", "stroke-width": 1.5 }, row);
-    row.addEventListener("click", () => select(L.i));
-    row.addEventListener("mousemove", ev => showTip(ev, `${L.pipe}: started ${L.start}. ${LABEL[L.status]}.` +
-      (L.found ? ` Claude: day ${fmt(L.days_to_detect, 1)}.` : "") + (L.rules.found ? ` Rules: day ${fmt(L.rules.days_to_detect, 1)}.` : "")));
-    row.addEventListener("mouseleave", hideTip);
-  });
+    const pin = L.found ? `<i class="pin" style="left:${X(addDays(L.start, L.days_to_detect))}%"></i>` : "";
+    const tri = L.rules.found ? `<i class="tri" style="left:${X(addDays(L.start, L.rules.days_to_detect))}%"></i>` : "";
+    return `<button type="button" class="tlr${SEL === L.i ? " sel" : ""}" data-i="${L.i}"><span class="nm">${esc(L.pipe)}&ensp;${L.kind === "abrupt" ? "burst" : "slow"}${L.peak_m3_per_h ? `, ${fmt(L.peak_m3_per_h)} m³/h` : ""}</span><span class="track"><i class="run${L.status === "missed" ? " miss" : ""}" style="left:${X(L.start)}%;width:${Math.max(.6, X(end) - X(L.start))}%"></i>${tri}${pin}</span></button>`;
+  }).join("");
 }
 
-// ---------------- detail panel ----------------
-function woCard(w, fa) {
-  const box = h("div", "", "wo" + (fa ? " fa" : ""));
-  box.appendChild(h("b", `${w.id} · pipe ${w.pipe} · issued ${w.issued}`));
-  const meta = h("div", `confidence ${w.confidence} · urgency ${String(w.urgency).replace("_", " ")} · est. ${fmt(w.est_leak_m3_per_h, 1)} m³/h · suspected start ${w.suspected_start}`, "meta");
-  box.appendChild(meta);
-  box.appendChild(h("div", w.summary));
-  const ul = h("ul"); (w.evidence || []).forEach(e => ul.appendChild(h("li", e))); box.appendChild(ul);
-  return box;
+function woHtml(w) {
+  return `<div class="wo"><b>${esc(w.id)}, pipe ${esc(w.pipe)}, ${esc(w.issued)}</b>${esc(w.summary)}<ul>${(w.evidence || []).map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
 }
+function backLink() { $("back").addEventListener("click", e => { e.preventDefault(); SEL = null; explore(); }); }
 function select(i) {
-  SEL = i;
+  SEL = i; drawLeakMarks(MAPG, YEAR, true); timeline();
   const L = leaks(YEAR).find(l => l.i === i);
-  Object.entries(leakEls).forEach(([k, g]) => g.style.opacity = (+k === i ? 1 : 0.45));
-  drawTimeline();
-  const P = $("panel"); P.replaceChildren();
-  P.appendChild(h("h3", `Leak on pipe ${L.pipe}`));
-  const pill = h("span", LABEL[L.status], "pill"); pill.style.background = COLORS[L.status];
-  P.appendChild(pill);
-  P.appendChild(h("div", `${L.kind === "abrupt" ? "Burst (abrupt)" : "Slow leak (incipient)"} · started ${L.start}` +
-    (L.end ? ` · ran until ${L.end}` : "") + (L.peak_m3_per_h ? ` · peak ${fmt(L.peak_m3_per_h, 1)} m³/h` : "") +
-    (L.total_m3 ? ` · ${fmt(L.total_m3)} m³ lost if never fixed` : ""), "meta"));
-  const wos = RES[YEAR].agent.work_orders;
-  if (L.found) {
-    const w = wos.find(w => w.id === L.detection_id) || wos.find(w => w.pipe === L.detected_pipe);
-    P.appendChild(h("div", `Claude found it after ${fmt(L.days_to_detect, 1)} days, ${fmt(L.distance_m)} m from the leak:`, "meta"));
-    if (w) P.appendChild(woCard(w));
-  } else {
-    P.appendChild(h("p", "Claude did not issue a work order for this leak.", "empty"));
-  }
-  const r = h("div", "", "rules");
-  r.textContent = L.rules.found
-    ? `Rules baseline: alarm after ${fmt(L.rules.days_to_detect, 1)} days, ${fmt(L.rules.distance_m)} m away.`
-    : "Rules baseline: no alarm for this leak.";
-  P.appendChild(r);
-  if (!L.found && !L.rules.found && L.kind !== "abrupt")
-    P.appendChild(h("p", "Slow leaks like this one change night pressure by millimetres a week, below what either system can separate from noise.", "fine"));
+  const tag = L.status === "claude" ? ["Found by Claude", "var(--mag)"] : L.status === "rules" ? ["Found by rules only", "var(--brown)"] : ["Missed by both", "#5b6b78"];
+  const w = L.found ? RES[YEAR].agent.work_orders.find(w => w.id === L.detection_id) : null;
+  $("panel").innerHTML = `<span class="tag" style="background:${tag[1]}">${tag[0]}</span><h3>${L.kind === "abrupt" ? "Burst" : "Slow leak"} on pipe ${esc(L.pipe)}</h3>
+    <p class="m">Started ${esc(L.start)}${L.end ? `, ran until ${esc(L.end)}` : ""}${L.peak_m3_per_h ? `, peak ${fmt(L.peak_m3_per_h, 1)} m³/h` : ""}.</p>
+    ${L.found ? `<p class="m">Claude reported it after <b>${fmt(L.days_to_detect, 1)} days</b>, ${fmt(L.distance_m)} m from the leak.</p>${w ? woHtml(w) : ""}` : `<p class="m">Claude did not report this leak.</p>`}
+    <div class="rl">${L.rules.found ? `Rules baseline: alarm after ${fmt(L.rules.days_to_detect, 1)} days, ${fmt(L.rules.distance_m)} m away.` : "Rules baseline: no alarm."}</div>
+    <p class="m" style="margin-top:12px"><a href="#explore" id="back">Back to the year's scorecard</a></p>`;
+  backLink();
 }
-function showFalseAlarm(d) {
-  SEL = null; Object.values(leakEls).forEach(g => g.style.opacity = 1); drawTimeline();
-  const P = $("panel"); P.replaceChildren();
-  P.appendChild(h("h3", `False alarm on pipe ${d.pipe}`));
-  const pill = h("span", "Crew sent for nothing", "pill"); pill.style.background = "var(--fa)"; P.appendChild(pill);
-  P.appendChild(h("div", d.nearest_active_leak
-    ? `The nearest running leak was on ${d.nearest_active_leak}, ${fmt(d.distance_m)} m away, beyond the 300 m match radius.`
-    : "No leak was running anywhere near.", "meta"));
+function showFalse(d) {
+  SEL = null; drawLeakMarks(MAPG, YEAR, true); timeline();
   const w = RES[YEAR].agent.work_orders.find(w => w.id === d.id);
-  if (w) P.appendChild(woCard(w, true));
+  $("panel").innerHTML = `<span class="tag" style="background:var(--mag)">False alarm</span><h3>Crew sent to pipe ${esc(d.pipe)}</h3>
+    <p class="m">${d.nearest_active_leak ? `The nearest running leak was on ${esc(d.nearest_active_leak)}, ${fmt(d.distance_m)} m away, beyond the 300 m match radius.` : "No leak was running nearby."}</p>${w ? woHtml(w) : ""}
+    <p class="m"><a href="#explore" id="back">Back to the year's scorecard</a></p>`;
+  backLink();
+}
+
+$("tl").addEventListener("click", e => { const b = e.target.closest(".tlr"); if (b) select(+b.dataset.i); });
+$("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { YEAR = b.dataset.y; SEL = null; explore(); } });
+
+Promise.all([fetch("data/network.json").then(r => r.json()), fetch("data/results.json").then(r => r.json())]).then(([n, r]) => {
+  NET = n; RES = r; LINKS = Object.fromEntries(NET.links.map(l => [l[0], l]));
+  $("tabs").innerHTML = Object.keys(RES).sort().map(y => `<button type="button" id="tab${y}" data-y="${y}" aria-pressed="${y === YEAR}">${y}, ${RES[y].held_out ? "the exam" : "practice"}</button>`).join("");
+  hero(); compare(); ticket();
+  MAPG = baseMap($("map"));
+  explore();
+}).catch(e => { $("stats").textContent = "Could not load the results data."; console.error(e); });
 }
 </script>
 </body>
