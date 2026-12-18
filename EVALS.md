@@ -44,6 +44,12 @@ false alarms in Nov-Dec would not show. `evaluate.py --budget` now enforces a ca
 
 Pending. The agent and the baseline are frozen first, then both run once on 2019.
 
+The 2019 agent runs use Claude Code in headless mode (`scripts/run_claude_code.py`) on a Claude subscription
+instead of the API. The replay, triggers, system prompt and tools are identical to the 2018 API runs. The model
+reaches the tools through the LeakHunter MCP server, with a state file carrying work orders and the baseline
+between reviews. Claude Code chooses its own effort level, and "cost" is the notional API price it reports, not
+money spent.
+
 | System | Found | False alarms | Days to detect | Location error | Water saved | Grounded WOs | Cost |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Rules baseline | | | | | | n/a | $0 |

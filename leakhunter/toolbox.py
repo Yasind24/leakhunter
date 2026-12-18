@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import math
 import re
+from pathlib import Path
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -219,6 +220,23 @@ class Toolbox:
         """Raw sensor readings (pressure | flow | level | demand), downsampled to about 200 points."""
         end_c = min(pd.Timestamp(end), _day(self.as_of) + pd.Timedelta(hours=23, minutes=55))
         return _query_scada(kind, sensors, start, str(end_c), year=self.year)
+
+    # ---------- state (so separate processes, e.g. one MCP server per review, share one run) ----------
+    def save_state(self, path) -> None:
+        state = {"baseline": self.baseline.to_dict(), "baseline_set_on": self.baseline_set_on,
+                 "work_orders": self.work_orders, "acknowledgements": self.acknowledgements, "log": self.log}
+        tmp = Path(str(path) + ".tmp")
+        tmp.write_text(json.dumps(state, default=str))
+        tmp.replace(path)
+
+    def load_state(self, path) -> None:
+        if not Path(path).exists():
+            return
+        state = json.loads(Path(path).read_text())
+        self.baseline = pd.Series(state["baseline"]).reindex(self.D.columns).fillna(0.0)
+        self.baseline_set_on = state["baseline_set_on"]
+        self.work_orders, self.acknowledgements, self.log = (state["work_orders"], state["acknowledgements"],
+                                                             state["log"])
 
     # ---------- dispatch ----------
     TOOL_NAMES = ("system_overview", "night_flow_check", "pressure_residuals", "find_changepoints",

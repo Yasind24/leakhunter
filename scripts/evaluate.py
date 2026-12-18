@@ -2,6 +2,7 @@
 
   python scripts/evaluate.py --year 2018 --who rules
   python scripts/evaluate.py --year 2019 --who agent --model claude-opus-5-5 --effort medium
+  python scripts/evaluate.py --year 2019 --who agent --run-file reports/run_2019_claude-code_opus.json
 
 2019 is the held-out exam: this script is the only code allowed to read data/locked/.
 Results go to reports/results_<year>_<who>[_<model>_<effort>].json
@@ -28,6 +29,7 @@ def main():
     ap.add_argument("--start")
     ap.add_argument("--end")
     ap.add_argument("--budget", type=float, help="stop calling the model once this many USD are spent")
+    ap.add_argument("--run-file", help="score a saved run (e.g. from scripts/run_claude_code.py) instead of running")
     a = ap.parse_args()
 
     extra = {}
@@ -35,8 +37,12 @@ def main():
         detections = baseline.run(a.year)
         tag = f"{a.year}_rules"
     else:
-        from leakhunter.agent import run_year
-        run = run_year(a.year, model=a.model, effort=a.effort, start=a.start, end=a.end, budget_usd=a.budget)
+        if a.run_file:
+            run = json.loads(Path(a.run_file).read_text())
+            a.model, a.effort = f"{run.get('runner', 'api')}-{run['model']}", run["effort"].replace(" ", "-")
+        else:
+            from leakhunter.agent import run_year
+            run = run_year(a.year, model=a.model, effort=a.effort, start=a.start, end=a.end, budget_usd=a.budget)
         detections = [{"pipe": w["pipe"], "detected_at": w["issued"], "id": w["id"], "confidence": w["confidence"]}
                       for w in run["work_orders"]]
         log = run["tool_log"]
@@ -48,7 +54,9 @@ def main():
                  "reviews": len(run["reviews"]), "budget_usd": run["budget_usd"], "skipped_reviews": run["skipped_reviews"],
                  "grounded_work_orders": sum(g["grounded"] for g in grounding), "grounding": grounding,
                  "work_orders": run["work_orders"], "review_log": run["reviews"],
-                 "acknowledgements": run["acknowledgements"]}
+                 "acknowledgements": run["acknowledgements"],
+                 **({"notional_cost_usd": run["notional_cost_usd"], "errors": run["errors"]}
+                    if "notional_cost_usd" in run else {})}
         tag = f"{a.year}_agent_{a.model}_{a.effort}"
         (ROOT / "reports" / f"toollog_{tag}.json").write_text(json.dumps(log, default=str))
 

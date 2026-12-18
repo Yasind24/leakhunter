@@ -78,3 +78,20 @@ def test_grounding_catches_invented_numbers():
     bad = dict(ok, evidence=["night flow up 55 m3/h"])
     assert grounding_check(bad, log)["ungrounded_numbers"] == ["55"]
     assert not grounding_check(dict(ok, est_leak_m3_per_h=40), log)["grounded"]
+
+
+def test_state_survives_between_toolboxes(tmp_path):
+    """run_claude_code.py runs one MCP server per review; work orders and baseline must carry over."""
+    from leakhunter.toolbox import Toolbox
+    state = tmp_path / "state.json"
+    a = Toolbox(year="2018", as_of=pd.Timestamp("2018-03-09"))
+    a.call("acknowledge_shift", {"reason": "test"})
+    a.call("draft_work_order", {"pipe": "p673", "suspected_start": "2018-03-09", "est_leak_m3_per_h": 1.0,
+                                "confidence": "low", "urgency": "routine", "evidence": ["x"], "summary": "y"})
+    a.save_state(state)
+    b = Toolbox(year="2018", as_of=pd.Timestamp("2018-03-10"))
+    b.load_state(state)
+    assert [w["pipe"] for w in b.work_orders] == ["p673"]
+    assert b.call("list_work_orders", {})["work_orders"][0]["id"] == "WO-2018-001"
+    assert (b.baseline - a.baseline).abs().max() < 1e-12
+    assert len(b.log) == len(a.log) + 1
