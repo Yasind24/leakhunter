@@ -43,6 +43,7 @@ def build_model(inp: Path, leaks: pd.DataFrame, stamps: pd.DatetimeIndex):
     n = len(stamps)
     wn.options.time.duration = (n - 1) * STEP_S
     leak_nodes = {}
+    abrupt = []  # (node_name, area, start_step, end_step)
     for i, lk in leaks.iterrows():
         st = stamps.get_indexer([lk.start])[0]
         et = stamps.get_indexer([lk.end])[0]
@@ -70,10 +71,51 @@ def build_model(inp: Path, leaks: pd.DataFrame, stamps: pd.DatetimeIndex):
             node.minimum_pressure = 0
             leak_nodes[node_name] = "demand"
         else:
-            node.add_leak(wn, discharge_coeff=CD, area=area,
-                          start_time=st * STEP_S, end_time=(et + 1) * STEP_S)
+            # Abrupt leaks are added per chunk (see simulate_chunked), with chunk-relative times.
+            abrupt.append((node_name, area, st, et + 1))
             leak_nodes[node_name] = "leak_demand"
-    return wn, leak_nodes
+    return wn, leak_nodes, abrupt
+
+
+def simulate_chunked(wn, abrupt, n_steps: int, chunk_steps: int, fields: dict) -> dict:
+    """Simulate n_steps in chunks to bound memory.
+
+    Each chunk gets the slice of every demand pattern for its window, abrupt leaks with
+    chunk-relative start/end, and the tank level + pump status where the previous chunk ended.
+    fields: {"node": {"pressure": [...], "demand": [...], "leak_demand": [...]}, "link": {"flowrate": [...]}}
+    Returns {(table, field): DataFrame indexed by absolute step}.
+    """
+    full = {name: np.asarray(pat.multipliers, dtype=float) for name, pat in wn.patterns.items()}
+    tank = wn.get_node("T1")
+    pump = wn.get_link("PUMP_1")
+    out = {}
+    s0 = 0
+    while s0 < n_steps:
+        n = min(chunk_steps, n_steps - s0)
+        idx = (np.arange(n + 1) + s0)
+        for name, mult in full.items():
+            wn.get_pattern(name).multipliers = mult[idx % len(mult)].tolist()
+        for node_name, area, st, et in abrupt:
+            node = wn.get_node(node_name)
+            node.remove_leak(wn)
+            a, b = max(st - s0, 0), min(et - s0, n + 1)
+            if a < b:
+                node.add_leak(wn, discharge_coeff=CD, area=area, start_time=a * STEP_S,
+                              end_time=None if et - s0 > n else b * STEP_S)
+        wn.options.time.duration = n * STEP_S
+        wn.reset_initial_values()
+        res = wntr.sim.WNTRSimulator(wn).run_sim()
+        for table, names in fields.items():
+            src = getattr(res, table)
+            for field, cols in names.items():
+                f = src[field][[c for c in cols if c in src[field].columns]].iloc[:n].copy()
+                f.index = np.arange(s0, s0 + n)
+                out.setdefault((table, field), []).append(f)
+        tank.init_level = float(res.node["pressure"]["T1"].iloc[n])
+        pump.initial_status = res.link["status"]["PUMP_1"].iloc[n]
+        s0 += n
+        print(f"  steps {s0}/{n_steps}", flush=True)
+    return {k: pd.concat(v) for k, v in out.items()}
 
 
 def main():
@@ -83,6 +125,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--answers", required=True, help="where to write the leak answer key")
     ap.add_argument("--days", type=int, default=None)
+    ap.add_argument("--chunk-days", type=int, default=7)
     a = ap.parse_args()
 
     cfg = yaml.safe_load(Path(a.config).read_text())
@@ -94,29 +137,32 @@ def main():
     leaks = parse_leaks(cfg)
 
     t0 = time.time()
-    wn, leak_nodes = build_model(Path(a.inp), leaks, stamps)
-    print(f"model built: {len(stamps)} steps, {len(leak_nodes)} active leaks", flush=True)
-    res = wntr.sim.WNTRSimulator(wn).run_sim()
+    wn, leak_nodes, abrupt = build_model(Path(a.inp), leaks, stamps)
+    n = len(stamps)
+    print(f"model built: {n} steps, {len(leak_nodes)} active leaks", flush=True)
+    sensors = lambda key: [str(x) for x in cfg[key]]
+    fields = {
+        "node": {"pressure": sensors("pressure_sensors") + sensors("level_sensors"),
+                 "demand": sensors("amrs") + [k for k, v in leak_nodes.items() if v == "demand"],
+                 "leak_demand": [k for k, v in leak_nodes.items() if v == "leak_demand"]},
+        "link": {"flowrate": sensors("flow_sensors")},
+    }
+    r = simulate_chunked(wn, abrupt, n, a.chunk_days * 288, fields)
     print(f"simulated in {time.time() - t0:.0f}s", flush=True)
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    n = len(stamps)
 
     def frame(df, cols, scale):
-        f = df[[c for c in cols]].iloc[:n].copy() * scale
+        f = df[cols] * scale
         f.index = stamps
         f.index.name = "timestamp"
         return f.round(2)
 
-    p = frame(res.node["pressure"], [str(s) for s in cfg["pressure_sensors"]], 1)  # m
-    d = frame(res.node["demand"], [str(s) for s in cfg["amrs"]], 3600 * 1000)  # L/h
-    q = frame(res.link["flowrate"], [str(s) for s in cfg["flow_sensors"]], 3600)  # m3/h
-    lv = frame(res.node["pressure"], [str(s) for s in cfg["level_sensors"]], 1)  # m (tank level)
-    p.to_parquet(out / "pressures_m.parquet")
-    d.to_parquet(out / "demands_l_per_h.parquet")
-    q.to_parquet(out / "flows_m3_per_h.parquet")
-    lv.to_parquet(out / "levels_m.parquet")
+    frame(r[("node", "pressure")], sensors("pressure_sensors"), 1).to_parquet(out / "pressures_m.parquet")
+    frame(r[("node", "demand")], sensors("amrs"), 3600 * 1000).to_parquet(out / "demands_l_per_h.parquet")
+    frame(r[("link", "flowrate")], sensors("flow_sensors"), 3600).to_parquet(out / "flows_m3_per_h.parquet")
+    frame(r[("node", "pressure")], sensors("level_sensors"), 1).to_parquet(out / "levels_m.parquet")
 
     # Answer key: config rows plus simulated leak outflow summary.
     ans = leaks.copy()
@@ -124,7 +170,7 @@ def main():
     for _, lk in ans.iterrows():
         name = f"{lk["pipe"]}_leaknode"
         if name in leak_nodes:
-            s = res.node[leak_nodes[name]][name].iloc[:n] * 3600
+            s = r[("node", leak_nodes[name])][name] * 3600
             flows.append((round(float(s.max()), 2), round(float(s.sum() * STEP_S / 3600), 1)))
         else:
             flows.append((None, None))
