@@ -19,7 +19,12 @@
    "start": "2018-01-08",
    "found": true,
    "days_to_detect": 17.4,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2018-12-31",
+   "peak_m3_per_h": 6.87,
+   "total_m3": 55956.9,
+   "detected_pipe": "p257",
+   "detection_id": null
   },
   {
    "pipe": "p461",
@@ -27,7 +32,12 @@
    "start": "2018-01-23",
    "found": true,
    "days_to_detect": 39.8,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2018-04-02",
+   "peak_m3_per_h": 30.54,
+   "total_m3": 19580.1,
+   "detected_pipe": "p99",
+   "detection_id": null
   },
   {
    "pipe": "p232",
@@ -35,7 +45,12 @@
    "start": "2018-01-31",
    "found": true,
    "days_to_detect": 4.9,
-   "distance_m": 40
+   "distance_m": 40,
+   "end": "2018-02-10",
+   "peak_m3_per_h": 26.1,
+   "total_m3": 4901.5,
+   "detected_pipe": "p610",
+   "detection_id": null
   },
   {
    "pipe": "p427",
@@ -43,7 +58,12 @@
    "start": "2018-02-13",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2018-12-31",
+   "peak_m3_per_h": 5.11,
+   "total_m3": 31562.2,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p673",
@@ -51,7 +71,12 @@
    "start": "2018-03-05",
    "found": true,
    "days_to_detect": 2.3,
-   "distance_m": 106
+   "distance_m": 106,
+   "end": "2018-03-23",
+   "peak_m3_per_h": 28.42,
+   "total_m3": 12120.5,
+   "detected_pipe": "p75",
+   "detection_id": null
   },
   {
    "pipe": "p810",
@@ -59,7 +84,12 @@
    "start": "2018-07-28",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2018-12-31",
+   "peak_m3_per_h": 6.91,
+   "total_m3": 15064.7,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p628",
@@ -67,7 +97,12 @@
    "start": "2018-05-02",
    "found": true,
    "days_to_detect": 13.4,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2018-05-29",
+   "peak_m3_per_h": 35.38,
+   "total_m3": 15180.2,
+   "detected_pipe": "p143",
+   "detection_id": null
   },
   {
    "pipe": "p538",
@@ -75,7 +110,12 @@
    "start": "2018-05-18",
    "found": true,
    "days_to_detect": 1.6,
-   "distance_m": 39
+   "distance_m": 39,
+   "end": "2018-06-02",
+   "peak_m3_per_h": 32.84,
+   "total_m3": 11597.8,
+   "detected_pipe": "p122",
+   "detection_id": null
   },
   {
    "pipe": "p866",
@@ -83,7 +123,12 @@
    "start": "2018-06-01",
    "found": true,
    "days_to_detect": 2.6,
-   "distance_m": 53
+   "distance_m": 53,
+   "end": "2018-06-12",
+   "peak_m3_per_h": 20.57,
+   "total_m3": 5260.2,
+   "detected_pipe": "p804",
+   "detection_id": null
   },
   {
    "pipe": "p31",
@@ -91,7 +136,12 @@
    "start": "2018-06-28",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2018-08-12",
+   "peak_m3_per_h": 16.21,
+   "total_m3": 8280.2,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p654",
@@ -99,7 +149,12 @@
    "start": "2018-07-05",
    "found": false,
    "days_to_detect": null,
-   "distance_m": null
+   "distance_m": null,
+   "end": "2018-12-31",
+   "peak_m3_per_h": 5.49,
+   "total_m3": 17042.5,
+   "detected_pipe": null,
+   "detection_id": null
   },
   {
    "pipe": "p183",
@@ -107,7 +162,12 @@
    "start": "2018-08-07",
    "found": true,
    "days_to_detect": 1.9,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2018-09-01",
+   "peak_m3_per_h": 16.46,
+   "total_m3": 10009.6,
+   "detected_pipe": "p183",
+   "detection_id": null
   },
   {
    "pipe": "p158",
@@ -115,7 +175,12 @@
    "start": "2018-10-06",
    "found": true,
    "days_to_detect": 1.9,
-   "distance_m": 0
+   "distance_m": 0,
+   "end": "2018-10-23",
+   "peak_m3_per_h": 24.76,
+   "total_m3": 10243.5,
+   "detected_pipe": "p53",
+   "detection_id": null
   },
   {
    "pipe": "p369",
@@ -123,7 +188,12 @@
    "start": "2018-10-26",
    "found": true,
    "days_to_detect": 2.9,
-   "distance_m": 101
+   "distance_m": 101,
+   "end": "2018-11-08",
+   "peak_m3_per_h": 21.05,
+   "total_m3": 6798.9,
+   "detected_pipe": "p408",
+   "detection_id": null
   }
  ],
  "detections": [

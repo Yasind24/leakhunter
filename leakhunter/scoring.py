@@ -59,7 +59,7 @@ def score(detections: list[dict], truth: pd.DataFrame, radius_m: float = MATCH_R
                 outcome = "duplicate"
             else:
                 outcome = "true_positive"
-                matched[best] = {"detected_at": t, "distance_m": best_dist, "pipe": d["pipe"]}
+                matched[best] = {"detected_at": t, "distance_m": best_dist, "pipe": d["pipe"], "id": d.get("id")}
         else:
             outcome = "false_alarm"
         rows.append({**d, "outcome": outcome,
@@ -75,7 +75,11 @@ def score(detections: list[dict], truth: pd.DataFrame, radius_m: float = MATCH_R
         per_leak.append({"pipe": lk["pipe"], "kind": lk["kind"], "start": lk.start.date().isoformat(),
                          "found": m is not None,
                          "days_to_detect": round((m["detected_at"] - lk.start).total_seconds() / 86400, 1) if m else None,
-                         "distance_m": round(m["distance_m"]) if m else None})
+                         "distance_m": round(m["distance_m"]) if m else None,
+                         "end": lk.end.date().isoformat(),
+                         "peak_m3_per_h": float(lk["peak_m3_per_h"]) if "peak_m3_per_h" in lk else None,
+                         "total_m3": float(lk["total_m3"]) if "total_m3" in lk else None,
+                         "detected_pipe": m["pipe"] if m else None, "detection_id": m.get("id") if m else None})
     found = [p for p in per_leak if p["found"]]
     return {
         "leaks": len(truth),
