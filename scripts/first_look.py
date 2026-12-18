@@ -29,9 +29,9 @@ for spine in ("top", "right"):
 
 leaks = leaks.sort_values("start").reset_index(drop=True)
 for i, lk in leaks.iterrows():
-    c = "#c0392b" if lk.kind == "abrupt" else "#e67e22"
+    c = "#c0392b" if lk["kind"] == "abrupt" else "#e67e22"
     ax2.plot([lk.start, lk.end], [i, i], color=c, lw=5, solid_capstyle="butt")
-    ax2.text(lk.end + pd.Timedelta(days=2), i, f"{lk.pipe} ({lk.peak_m3_per_h:.0f} m³/h peak)", va="center", fontsize=8)
+    ax2.text(lk.end + pd.Timedelta(days=2), i, f"{lk["pipe"]} ({lk.peak_m3_per_h:.0f} m³/h peak)", va="center", fontsize=8)
 ax2.set_yticks([])
 ax2.set_ylim(-1, len(leaks))
 ax2.invert_yaxis()
@@ -48,6 +48,6 @@ rows = []
 for _, lk in leaks.iterrows():
     before = mnf[(mnf.index >= lk.start - pd.Timedelta(days=8)) & (mnf.index < lk.start.normalize())].median()
     after = mnf[(mnf.index >= lk.start.normalize() + pd.Timedelta(days=7)) & (mnf.index < lk.start.normalize() + pd.Timedelta(days=14))].median()
-    rows.append(dict(pipe=lk.pipe, kind=lk.kind, start=lk.start.date(), peak_m3h=lk.peak_m3_per_h,
+    rows.append(dict(pipe=lk["pipe"], kind=lk["kind"], start=lk.start.date(), peak_m3h=lk.peak_m3_per_h,
                      mnf_before=round(before, 1), mnf_after=round(after, 1), change=round(after - before, 1)))
 print(pd.DataFrame(rows).to_string(index=False))
