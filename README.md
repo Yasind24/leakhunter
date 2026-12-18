@@ -1,53 +1,116 @@
 # LeakHunter
 
-**A Claude agent that finds leaks in a city water network, explains why, and writes the work order. Scored on a public benchmark where the real leaks are known.**
+**A Claude agent that finds leaks in a city water network, explains why, and writes the work order. Scored against a public benchmark where the real leaks are known.**
 
-Indian cities lose a large share of treated water before it reaches a tap. Finding those losses today means an
-engineer reading night-flow charts and a crew walking pipes with listening sticks. LeakHunter turns that
-detective work into an agent that reasons over sensor data with real hydraulic tools, and abstains when the
-evidence is thin, so nobody digs a dry hole.
+Indian cities lose a large share of treated water before it reaches a tap. Today, finding those losses means an
+engineer reading night-flow charts and a crew walking pipes with listening sticks. LeakHunter turns that detective
+work into an agent. It reasons over sensor data with real hydraulic tools. When the evidence is thin, it abstains,
+so nobody digs a dry hole.
 
-> Status: week 1 of 6. Data pipeline and the first two tools are in. The agent comes in week 4.
+![2018 night flow vs the known leaks](reports/2018_night_flow_vs_leaks.png)
+
+*Night flow rises during the big leaks and falls back after repairs. It tells you **when** and **how much** water is
+lost, never **where**. The pressure tools below find the pipe.*
 
 ## How it works
 
-- **Claude reasons, Python measures.** The agent never eyeballs raw numbers. Every figure in a work order comes
-  from a deterministic tool call, so it can be checked.
-- **Two modes**, mirroring how a non-revenue water (NRW) team works: *reactive* ("pressure just dropped at
-  sensor n54, what's going on?") and *proactive* (a weekly sweep for slow, hidden leaks).
-- **Tools** (served over MCP, coming in week 4):
+**Claude reasons, Python measures.** The agent never eyeballs raw numbers. Every figure in a work order comes from a
+deterministic tool call, and the eval checks that automatically.
 
-| Tool | Status | What it does |
-| --- | --- | --- |
-| `query_scada` | done | Sensor readings for a window, downsampled to about 200 points |
-| `night_flow_check` | done | 2-4 AM net inflow against a baseline; a sustained rise is the classic leak sign |
-| `pressure_residuals` | planned | Measured minus modelled pressure per sensor, via WNTR |
-| `find_changepoints` | planned | When did a residual shift? Estimates leak start |
-| `localise_leak` | planned | Ranks candidate pipes by how well a leak there explains the residuals |
-| `network_context` | planned | Pipe material, diameter, neighbours |
-| `draft_work_order` | planned | Structured work order with confidence and evidence |
+**Two modes, like a real non-revenue water (NRW) team:**
+- *Reactive:* a cheap deterministic alarm wakes the agent the same day. It fires when a pressure sensor has been more
+  than 6 sigma off its baseline for 3 days.
+- *Proactive:* a weekly sweep looks for slow, quiet leaks below the alarm level.
+
+```
+ alarm or weekly sweep ──► Claude agent ──► work order (pipe, start date, size, confidence, evidence)
+                               │  ▲              or "no actionable leak"
+                    tool calls │  │ results
+                               ▼  │
+                  toolbox / MCP server (clock-bound: no data after "today")
+                   │                         │
+           SCADA in DuckDB            L-Town hydraulic model (WNTR / EPANET)
+```
+
+| Tool | What it does |
+| --- | --- |
+| `system_overview` | Today's briefing: night-flow trend, biggest pressure shifts, open work orders |
+| `night_flow_check` | 02:00-04:00 net inflow (tank-corrected) against a baseline |
+| `pressure_residuals` | Each sensor compared with what the other 32 predict; a leak pulls nearby sensors down |
+| `find_changepoints` | When did a sensor (or night flow) shift? |
+| `localise_leak` | Matches the pressure change against simulated 20 m³/h leaks at all 782 junctions and ranks pipes |
+| `network_context` | Pipe size, length, nearest sensors, open work orders nearby |
+| `acknowledge_shift` | Accept a change as the new normal, for example after a repair |
+| `draft_work_order` | Structured work order with confidence, urgency and evidence |
+
+The same toolbox is served over MCP (`leakhunter/mcp_server.py`), so you can investigate from Claude Code or
+Claude Desktop.
 
 ## Data: BattLeDIM L-Town
 
-[BattLeDIM](https://github.com/KIOS-Research/BattLeDIM) simulates "L-Town": 782 junctions, 905 pipes, two
-reservoirs, one tank, 33 pressure sensors, 3 flow sensors and 82 smart meters, at 5-minute resolution.
+[BattLeDIM](https://github.com/KIOS-Research/BattLeDIM) simulates L-Town, a realistic network:
+
+- 782 junctions and 905 pipes
+- two reservoirs and one pumped tank
+- 33 pressure sensors, 3 flow sensors and 82 smart meters
+- readings every 5 minutes
+
+The agent only ever sees the operator's *model* of the network. The "real" network that generated the data stays
+hidden, just like at a utility.
 
 | Year | Leaks | Role |
 | --- | --- | --- |
-| 2018 | 14 | Development: build and tune tools, write prompts |
-| 2019 | 23 | Held-out exam. Answers live in `data/locked/`; only the eval harness may read them |
+| 2018 | 14 | Development: build and tune tools, prompts and thresholds |
+| 2019 | 23 | Held-out exam. Answers live in `data/locked/`, and only `scripts/evaluate.py` reads them |
+
+## Results
+
+See [EVALS.md](EVALS.md) for the full table, method and failure analysis.
+
+Rules-only baseline (same tools, no LLM) on the 2018 development year:
+
+- found 10 of 14 leaks, with 1 false alarm
+- found all 6 bursts in a median of 2 days
+- median location error of 20 m
+- would have saved 60% of the leaked water
+
+It misses the slow, small leaks (5 to 16 m³/h). That is the bar the agent has to beat.
 
 ## Quickstart
 
 ```bash
 uv venv && source .venv/bin/activate
 uv pip install -e ".[dev]"
-scripts/fetch_battledim.sh      # network models + leak configs from the official repo
-scripts/generate_all.sh         # simulate both years with WNTR (about an hour per year)
-pytest
-python scripts/first_look.py    # night flow vs the known 2018 leaks
+scripts/fetch_battledim.sh      # network models and leak configs from the official repo
+scripts/generate_all.sh         # simulate both years with WNTR (about 50 minutes per year)
+pytest                          # 7 tests, no API calls
+
+python scripts/evaluate.py --year 2018 --who rules          # rules baseline
+ant auth login                  # or export ANTHROPIC_API_KEY
+python scripts/demo.py          # watch the agent work the March 2018 burst (one review, a few cents)
+python scripts/evaluate.py --year 2018 --who agent --model claude-opus-5-5 --effort medium
 ```
+
+Use it from Claude Code:
+
+```bash
+LEAKHUNTER_YEAR=2018 LEAKHUNTER_AS_OF=2018-03-09 claude mcp add leakhunter -- python -m leakhunter.mcp_server
+```
+
+## Design notes
+
+- **Why an agent at all?** Bursts are easy: the rules baseline finds them in two days. The hard part is everything
+  around them:
+    - slow leaks that hide in noise for weeks;
+    - telling a growing leak that already has a work order apart from a new one;
+    - recognising repairs;
+    - writing a work order a crew lead trusts.
+  Those are judgement calls over several pieces of evidence, which is where a reasoning model earns its cost.
+- **Why the Messages API with a manual loop?** The eval replays a year day by day. The harness owns the clock, logs
+  every tool call for the grounding check, and caps turns per review.
+- **Why not fine-tune?** The signal lives in hydraulics, not language. A physics model plus tools beats teaching an
+  LLM to read pressure curves, and it stays auditable.
 
 ## Credits
 
-L-Town and BattLeDIM by KIOS CoE, University of Cyprus. See [NOTICE.md](NOTICE.md). Code is MIT.
+L-Town and BattLeDIM are by KIOS CoE, University of Cyprus. See [NOTICE.md](NOTICE.md). Code is MIT.
